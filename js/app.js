@@ -385,6 +385,69 @@
     card.appendChild(note);
   }
 
+
+  function appendBriefingFigure(viewer, slide, index) {
+    if (!slide || !slide.url) return;
+    const fig = document.createElement("figure");
+    fig.className = "briefing-slide";
+    const img = document.createElement("img");
+    img.src = slide.url;
+    img.alt = slide.title || ("第 " + (index + 1) + " 頁");
+    img.decoding = "async";
+    fig.appendChild(img);
+    if (slide.title) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = slide.title;
+      fig.appendChild(cap);
+    }
+    viewer.appendChild(fig);
+  }
+
+  async function resolveBriefingSlideSources(slides) {
+    const client = supabaseClient();
+    const resolved = new Array(slides.length);
+    const pending = [];
+    slides.forEach((slide, i) => {
+      if (!slide) return;
+      const title = slide.title || "";
+      if (slide.url) {
+        resolved[i] = { title, url: slide.url };
+        return;
+      }
+      const path = slide.path;
+      if (!path) return;
+      const bucket = slide.bucket || "workspace-briefings";
+      pending.push(
+        client.storage
+          .from(bucket)
+          .createSignedUrl(path, 3600)
+          .then((res) => {
+            const signed = res && res.data && res.data.signedUrl;
+            if (!res || res.error || !signed) return;
+            resolved[i] = { title, url: signed };
+          })
+          .catch(() => {})
+      );
+    });
+    if (pending.length) await Promise.all(pending);
+    return resolved.filter(Boolean);
+  }
+
+  function appendBriefingViewer(card, page) {
+    const slides = page && Array.isArray(page.briefing_slides) ? page.briefing_slides : [];
+    if (!slides.length) return;
+    const viewer = document.createElement("div");
+    viewer.className = "briefing-viewer";
+    card.appendChild(viewer);
+    Promise.resolve()
+      .then(() => resolveBriefingSlideSources(slides))
+      .then((resolved) => {
+        if (!viewer.isConnected) return;
+        resolved.forEach((slide, i) => appendBriefingFigure(viewer, slide, i));
+      })
+      .catch(() => {});
+  }
+
   function appendPageBody(card, area, page) {
     if (page.body_text) {
       const body = document.createElement("div");
@@ -392,6 +455,7 @@
       body.textContent = page.body_text;
       card.appendChild(body);
     }
+    appendBriefingViewer(card, page);
     const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
     if (decisions.length) {
       const box = document.createElement("div");
