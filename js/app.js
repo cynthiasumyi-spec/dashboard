@@ -37,6 +37,56 @@
     }
   ];
 
+  const ICON_COLORS = ["#E25B45", "#F39357", "#FAC172", "#80D5C8", "#A8DC65"];
+
+  /* Feather-style 24 viewBox stroke-2 paths. The ten 現行主線與 ASO icons match the approved preview exactly. */
+  const PAGE_ICONS = {
+    "859bd55c-258b-5e30-898a-4dabfb3f50df": '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    "df8629f9-fc7f-5f53-bdf9-dcb712d9b9d1": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    "165c107b-795c-5d2e-992f-1993571db52f": '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    "aa837ce6-dfd8-598a-849e-5fe92f08f8d2": '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+    "1f795587-e30f-5525-894e-a4c0f4ce6253": '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    "c0442b58-5d80-5032-bcc6-e1bb60155213": '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+    "be957f27-46f1-5424-b47d-49541fc481e6": '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    "041414e2-d99a-53d3-a4bd-4627f6095c6b": '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    "7206428c-a032-591f-91a8-6b576072f1f3": '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
+    "180e4fff-5a05-5eef-9ceb-47995103f934": '<line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/>',
+    "d7c424bf-adb9-5e0b-83c1-a7a894b177a6": '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    "c359556a-d12c-567b-b80b-f447c15549d9": '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    "c364c4ed-6340-5885-9305-1a8379c10f17": '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    "7acd60af-47ff-5c18-ad35-cd1576a6a664": '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    "89ad7f83-0d06-51ac-b7e4-5edd949cfc94": '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    "99009f75-730c-557b-b234-0227e39e91b7": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+    "41ed326c-c9b4-5f1b-a3e3-f8722099a49b": '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    "54e42ea1-3457-591e-8132-86d9c08fe2cd": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    "f3e3d44e-2aa2-56c8-8c38-fa291bc94a41": '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    "950217fc-65ad-5ebb-a4c8-463605401a96": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    "4c7c1694-adc8-5d26-ac0a-21fdef83fd89": '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/>',
+    "656179cf-a3cd-54d0-8ec2-5b7b86513c6a": '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    "2487d11b-f286-5557-894d-d86bb321a2b6": '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    "03e98d35-ee41-55ec-b13d-ff16f91fe5aa": '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    "d6cb2fac-a879-55ea-8b66-5d25a250b48c": '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    "8fa267fb-efbd-5e52-be0b-01ee904aef94": '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    "2e54e694-70b0-57a0-b012-af1607655de5": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    "de95db41-c068-5f57-9f27-5374f97e10b6": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    "31f97e6a-ab3a-534c-96cf-00f36cf3375e": '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+    "1a8da55a-33ea-589f-9ae3-fc8360d5b4ac": '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    "d13d35d3-2ce1-520a-9ae1-da82bacd2f5c": '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>',
+    "1182f0ba-40bd-53da-8a99-4d5395ba6536": '<polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>',
+    "f448c876-de2b-571c-be87-b1fed910dbbf": '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+    "b5b521cf-75a9-57ca-a827-e74d2b1163a8": '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    "c32addcf-a6df-5332-96d1-70d3e45c130f": '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    "8f7966d5-da71-513b-9096-001960c35fe3": '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+    "28df1338-67f5-5f7a-af65-0afdbe357b2f": '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>',
+    "edbb2b96-c8c0-5a34-9c78-7f00635edfcd": '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+    "13a0350d-9c76-55a1-84b5-e6b2eae7f9f8": '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    "baa2a270-ce70-51cd-a021-558466cbd110": '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    "af9928a2-cc54-5b93-9412-643425551249": '<circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>',
+    "dbb93f21-1a21-5406-8d79-2bde862971ca": '<polyline points="20 6 9 17 4 12"/>'
+  };
+
+  const FALLBACK_ICON = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>';
+
   const views = {
     login: document.getElementById("view-login"),
     gate: document.getElementById("view-gate"),
@@ -233,41 +283,150 @@
     return ((state && state.pages) || []).filter((p) => p.area === areaId);
   }
 
+  function sortPages(pages) {
+    return pages.slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    });
+  }
+
+  function childPages(parentId) {
+    return sortPages(((state && state.pages) || []).filter((p) => p.parent_id === parentId));
+  }
+
+  function pageIntro(pageId) {
+    const map = window.WorkspacePageIntros || {};
+    return map[pageId] || "";
+  }
+
+  function openDecisionCount(pageId) {
+    return ((state && state.decisions) || []).filter((d) => {
+      return d.page_id === pageId && !d.is_ticked && !d.used_at;
+    }).length;
+  }
+
+  function renderAreaNav(currentArea) {
+    const nav = document.getElementById("area-nav");
+    nav.innerHTML = "";
+    const home = document.createElement("a");
+    home.className = "area-nav-home";
+    home.href = "#/";
+    home.textContent = "主頁";
+    nav.appendChild(home);
+    AREAS.forEach((a) => {
+      const link = document.createElement("a");
+      link.href = "#/" + a.id;
+      link.textContent = a.title;
+      if (a.id === currentArea.id) link.classList.add("is-current");
+      nav.appendChild(link);
+    });
+  }
+
+  function renderPageCard(area, page, colorIndex) {
+    const a = document.createElement("a");
+    a.className = "page-card";
+    a.href = "#/" + area.id + "/" + page.id;
+
+    const icon = document.createElement("span");
+    icon.className = "page-card-icon";
+    icon.style.background = ICON_COLORS[colorIndex % ICON_COLORS.length];
+    icon.setAttribute("aria-hidden", "true");
+    const paths = PAGE_ICONS[page.id] || FALLBACK_ICON;
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      paths +
+      "</svg>";
+    a.appendChild(icon);
+
+    const title = document.createElement("span");
+    title.className = "page-card-title";
+    title.textContent = page.title || "";
+    a.appendChild(title);
+
+    const intro = pageIntro(page.id);
+    if (intro) {
+      const line = document.createElement("span");
+      line.className = "page-card-intro";
+      line.textContent = intro;
+      a.appendChild(line);
+    }
+
+    const open = openDecisionCount(page.id);
+    if (open > 0) {
+      const meta = document.createElement("span");
+      meta.className = "page-card-meta";
+      meta.textContent = "需要你回饋 " + open + " 項";
+      a.appendChild(meta);
+    }
+
+    const n = childPages(page.id).length;
+    if (n > 0) {
+      const kids = document.createElement("span");
+      kids.className = "page-card-children";
+      kids.textContent = "內有 " + n + " 頁";
+      a.appendChild(kids);
+    }
+    return a;
+  }
+
+  function renderPageCardGrid(area, pages) {
+    const grid = document.createElement("div");
+    grid.className = "page-cards";
+    pages.forEach((page, i) => {
+      grid.appendChild(renderPageCard(area, page, i));
+    });
+    return grid;
+  }
+
+  function appendCommunityNote(card) {
+    if (!communityIsViewOnly()) return;
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "這一區目前只供查看。";
+    card.appendChild(note);
+  }
+
+  function appendPageBody(card, area, page) {
+    if (page.body_text) {
+      const body = document.createElement("div");
+      body.className = "page-body";
+      body.textContent = page.body_text;
+      card.appendChild(body);
+    }
+    const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
+    if (decisions.length) {
+      const box = document.createElement("div");
+      box.className = "decision-list";
+      decisions.forEach((d) => {
+        const row = document.createElement("div");
+        row.className = "decision";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "check";
+        cb.checked = !!d.is_ticked;
+        cb.setAttribute("aria-label", d.prompt || "需要回饋的決定");
+        const canTick = area.id !== "community" || !communityIsViewOnly();
+        if (!canTick) cb.disabled = true;
+        else cb.addEventListener("change", () => tickDecision(d.id, cb.checked, cb));
+        const t = document.createElement("span");
+        t.className = "decision-title";
+        t.textContent = d.prompt || "";
+        row.appendChild(cb);
+        row.appendChild(t);
+        box.appendChild(row);
+      });
+      card.appendChild(box);
+    }
+  }
+
   function renderArea(route) {
     const area = route.area;
     const title = document.getElementById("area-title");
     const card = document.getElementById("area-card");
     title.textContent = area.title;
     card.innerHTML = "";
-    const kicker = document.createElement("div");
-    kicker.className = "area-kicker";
-    kicker.textContent = area.title;
-    card.appendChild(kicker);
+    renderAreaNav(area);
 
-    if (area.id === "community" && communityIsViewOnly()) {
-      const note = document.createElement("p");
-      note.className = "note";
-      note.textContent = "這一區目前只供查看。";
-      card.appendChild(note);
-    }
-
-    if (area.id === "tasks") {
-      const h = document.createElement("h2");
-      h.textContent = "個人待辦";
-      card.appendChild(h);
-      const list = document.createElement("div");
-      list.className = "todo-list";
-      const todos = (state && state.todos) || [];
-      if (todos.length === 0) {
-        const p = document.createElement("p");
-        p.className = "note";
-        p.textContent = "目前沒有待辦。";
-        card.appendChild(p);
-      } else {
-        todos.forEach((t) => list.appendChild(todoRow(t, true)));
-        card.appendChild(list);
-      }
-    }
+    if (area.id === "community") appendCommunityNote(card);
 
     if (route.pageId) {
       const page = ((state && state.pages) || []).find((p) => p.id === route.pageId);
@@ -290,71 +449,30 @@
         a.textContent = page.link_url;
         card.appendChild(a);
       }
-      if (page.body_text) {
-        const body = document.createElement("div");
-        body.className = "page-body";
-        body.textContent = page.body_text;
-        card.appendChild(body);
-      }
-      const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
-      if (decisions.length) {
-        const box = document.createElement("div");
-        box.className = "decision-list";
-        decisions.forEach((d) => {
-          const row = document.createElement("div");
-          row.className = "decision";
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.className = "check";
-          cb.checked = !!d.is_ticked;
-          cb.setAttribute("aria-label", d.prompt || "需要回饋的決定");
-          const canTick = area.id !== "community" || !communityIsViewOnly();
-          if (!canTick) cb.disabled = true;
-          else cb.addEventListener("change", () => tickDecision(d.id, cb.checked, cb));
-          const t = document.createElement("span");
-          t.className = "decision-title";
-          t.textContent = d.prompt || "";
-          row.appendChild(cb);
-          row.appendChild(t);
-          box.appendChild(row);
-        });
-        card.appendChild(box);
-      } else if (!page.body_text && !page.link_url) {
-        const p = document.createElement("p");
-        p.className = "note";
-        p.textContent = "這一頁還沒有內容。";
-        card.appendChild(p);
+      const children = childPages(page.id);
+      if (children.length) card.appendChild(renderPageCardGrid(area, children));
+      appendPageBody(card, area, page);
+      if (!page.body_text && !page.link_url && !children.length) {
+        const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
+        if (!decisions.length) {
+          const p = document.createElement("p");
+          p.className = "note";
+          p.textContent = "這一頁還沒有內容。";
+          card.appendChild(p);
+        }
       }
       return;
     }
 
-    const pages = areaPages(area.id).filter((p) => !p.parent_id);
-    const list = document.createElement("div");
-    list.className = "page-list";
-    if (pages.length === 0 && area.id !== "tasks") {
+    const pages = sortPages(areaPages(area.id).filter((p) => !p.parent_id));
+    if (pages.length === 0) {
       const p = document.createElement("p");
       p.className = "note";
       p.textContent = "這一區還沒有內容。";
       card.appendChild(p);
       return;
     }
-    pages.forEach((p) => {
-      if (p.link_url && !p.has_body) {
-        const a = document.createElement("a");
-        a.className = "ext-link";
-        a.href = p.link_url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = p.title || p.link_url;
-        list.appendChild(a);
-      } else {
-        const a = document.createElement("a");
-        a.href = "#/" + area.id + "/" + p.id;
-        a.textContent = p.title || "";
-        list.appendChild(a);
-      }
-    });
-    if (pages.length) card.appendChild(list);
+    card.appendChild(renderPageCardGrid(area, pages));
   }
 
   async function tickTodo(id, isDone, box) {
