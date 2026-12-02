@@ -386,6 +386,121 @@
   }
 
 
+  function briefingSlideHtml(slide) {
+    if (!slide) return "";
+    const html = slide.html || slide.markup;
+    return typeof html === "string" ? html : "";
+  }
+
+  function sanitizeBriefingStyle(value) {
+    if (!value) return "";
+    const parts = String(value).split(";");
+    const kept = [];
+    const okName = /^(background|background-color|width|height|margin|margin-top|margin-bottom|margin-left|margin-right|text-align)$/i;
+    const okValue = /^(#([0-9a-f]{3}|[0-9a-f]{6})|var\(--[a-z0-9-]+\)|[0-9]+(\.[0-9]+)?(%|px)?|0|left|right|center|justify|auto)(\s+var\(--[a-z0-9-]+\))?$/i;
+    parts.forEach((part) => {
+      const cut = part.split(":");
+      if (cut.length < 2) return;
+      const name = cut[0].trim();
+      const val = cut.slice(1).join(":").trim();
+      if (!okName.test(name)) return;
+      const tokens = val.split(/\s+/).filter(Boolean);
+      if (!tokens.length) return;
+      if (tokens.every((tok) => okValue.test(tok) || /^var\(--[a-z0-9-]+\)$/i.test(tok))) {
+        kept.push(name + ": " + val);
+      }
+    });
+    return kept.join("; ");
+  }
+
+  function sanitizeBriefingHref(value) {
+    if (!value) return "";
+    const href = String(value).trim();
+    if (href.charAt(0) === "#") return href;
+    if (/^https:\/\//i.test(href)) return href;
+    return "";
+  }
+
+  function sanitizeBriefingHtml(raw) {
+    if (!raw) return "";
+    const allowed = {
+      SECTION: 1, HEADER: 1, FOOTER: 1, DIV: 1, SPAN: 1, P: 1,
+      H1: 1, H2: 1, H3: 1, H4: 1, STRONG: 1, EM: 1, BR: 1, A: 1,
+      ARTICLE: 1, I: 1, UL: 1, OL: 1, LI: 1, TIME: 1
+    };
+    const parse = document.implementation.createHTMLDocument("");
+    parse.body.innerHTML = raw;
+    const walk = (node, into) => {
+      const children = Array.from(node.childNodes);
+      children.forEach((child) => {
+        if (child.nodeType === 3) {
+          into.appendChild(document.createTextNode(child.nodeValue));
+          return;
+        }
+        if (child.nodeType !== 1) return;
+        const tag = child.tagName;
+        if (!allowed[tag]) {
+          walk(child, into);
+          return;
+        }
+        const el = document.createElement(tag.toLowerCase());
+        Array.from(child.attributes).forEach((attr) => {
+          const name = attr.name.toLowerCase();
+          if (name === "class" || name === "id" || name === "title" || name === "aria-label") {
+            el.setAttribute(name, attr.value);
+            return;
+          }
+          if (name === "style") {
+            const safe = sanitizeBriefingStyle(attr.value);
+            if (safe) el.setAttribute("style", safe);
+            return;
+          }
+          if (tag === "A" && name === "href") {
+            const href = sanitizeBriefingHref(attr.value);
+            if (href) el.setAttribute("href", href);
+            return;
+          }
+          if (tag === "A" && name === "target" && attr.value === "_blank") {
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+        if (tag === "A" && el.getAttribute("target") === "_blank" && !el.getAttribute("rel")) {
+          el.setAttribute("rel", "noopener noreferrer");
+        }
+        walk(child, el);
+        into.appendChild(el);
+      });
+    };
+    const box = document.createElement("div");
+    walk(parse.body, box);
+    return box.innerHTML;
+  }
+
+  function appendNativeBriefingSlide(viewer, slide, index) {
+    const html = briefingSlideHtml(slide);
+    if (!html) return false;
+    const fig = document.createElement("figure");
+    fig.className = "briefing-slide is-native";
+    const n = String(index + 1).padStart(2, "0");
+    fig.id = "briefing-slide-" + n;
+    const frame = document.createElement("div");
+    frame.className = "briefing-slide-frame";
+    const hold = document.createElement("div");
+    hold.innerHTML = sanitizeBriefingHtml(html);
+    const section = hold.querySelector("section.slide") || hold.firstElementChild;
+    if (!section) return false;
+    frame.appendChild(section);
+    fig.appendChild(frame);
+    if (slide.title) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = slide.title;
+      fig.appendChild(cap);
+    }
+    viewer.appendChild(fig);
+    return true;
+  }
+
   function appendBriefingFigure(viewer, slide, index) {
     if (!slide || !slide.url) return;
     const fig = document.createElement("figure");
@@ -433,12 +548,33 @@
     return resolved.filter(Boolean);
   }
 
+  function pageHasNativeBriefing(page) {
+    const slides = page && Array.isArray(page.briefing_slides) ? page.briefing_slides : [];
+    return slides.some((slide) => briefingSlideHtml(slide));
+  }
+
   function appendBriefingViewer(card, page) {
     const slides = page && Array.isArray(page.briefing_slides) ? page.briefing_slides : [];
     if (!slides.length) return;
     const viewer = document.createElement("div");
     viewer.className = "briefing-viewer";
     card.appendChild(viewer);
+    const hasNative = slides.some((slide) => briefingSlideHtml(slide));
+    if (hasNative) {
+      slides.forEach((slide, i) => {
+        if (briefingSlideHtml(slide)) appendNativeBriefingSlide(viewer, slide, i);
+        else if (slide && (slide.url || slide.path)) {
+          Promise.resolve()
+            .then(() => resolveBriefingSlideSources([slide]))
+            .then((resolved) => {
+              if (!viewer.isConnected || !resolved[0]) return;
+              appendBriefingFigure(viewer, resolved[0], i);
+            })
+            .catch(() => {});
+        }
+      });
+      return;
+    }
     Promise.resolve()
       .then(() => resolveBriefingSlideSources(slides))
       .then((resolved) => {
@@ -449,7 +585,7 @@
   }
 
   function appendPageBody(card, area, page) {
-    if (page.body_text) {
+    if (page.body_text && !pageHasNativeBriefing(page)) {
       const body = document.createElement("div");
       body.className = "page-body";
       body.textContent = page.body_text;
@@ -502,7 +638,7 @@
       const h = document.createElement("h2");
       h.textContent = page.title || "";
       card.appendChild(h);
-      if (page.link_url) {
+      if (page.link_url && !pageHasNativeBriefing(page)) {
         const a = document.createElement("a");
         a.className = "ext-link";
         a.href = page.link_url;
@@ -514,7 +650,8 @@
       const children = childPages(page.id);
       if (children.length) card.appendChild(renderPageCardGrid(area, children));
       appendPageBody(card, area, page);
-      if (!page.body_text && !page.link_url && !children.length) {
+      const hasBriefing = Array.isArray(page.briefing_slides) && page.briefing_slides.length > 0;
+      if (!page.body_text && !page.link_url && !children.length && !hasBriefing) {
         const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
         if (!decisions.length) {
           const p = document.createElement("p");
