@@ -860,7 +860,7 @@ a.cat:focus-visible {
 .sign-out,
 .header h1 a {
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
 }
 
 .area-nav a:not(.is-current):hover,
