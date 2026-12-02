@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bricks工作空間</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div id="app">
+
+    <div id="view-login" hidden>
+      <div class="stage">
+        <div class="shell">
+          <div class="cover"><img src="assets/omoide003.jpg" alt="" /></div>
+          <main class="main">
+            <header class="header">
+              <div class="header-left">
+                <h1><img src="assets/bricks-app-icon.png" alt="" width="32" height="32" />Bricks工作空間</h1>
+              </div>
+              <div class="datetime">
+                <div class="date-block">
+                  <div class="dow" data-clock="dow"></div>
+                  <div class="date-line" data-clock="date"></div>
+                  <div class="tz">香港時間</div>
+                </div>
+                <div class="time" data-clock="time"></div>
+              </div>
+            </header>
+            <article class="card login-card">
+              <h2>登入</h2>
+              <p class="login-lead">請以你的使用者名稱和密碼登入。登入後才可查看內容。</p>
+              <form id="login-form" class="login-form" autocomplete="on" novalidate>
+                <label>使用者名稱
+                  <input type="text" name="username" autocomplete="username" required />
+                </label>
+                <label>密碼
+                  <input type="password" name="password" autocomplete="current-password" required />
+                </label>
+                <p id="login-error" class="login-error" role="alert"></p>
+                <button type="submit" class="login-submit">登入</button>
+              </form>
+            </article>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-gate" hidden>
+      <div class="stage">
+        <div class="shell">
+          <div class="cover"><img src="assets/omoide003.jpg" alt="" /></div>
+          <main class="main">
+            <header class="header">
+              <div class="header-left">
+                <h1><img src="assets/bricks-app-icon.png" alt="" width="32" height="32" />Bricks工作空間</h1>
+              </div>
+              <div class="datetime">
+                <div class="date-block">
+                  <div class="dow" data-clock="dow"></div>
+                  <div class="date-line" data-clock="date"></div>
+                  <div class="tz">香港時間</div>
+                </div>
+                <div class="time" data-clock="time"></div>
+              </div>
+            </header>
+            <article class="card gate-msg">
+              <h2>還不能查看內容</h2>
+              <p>這個帳號目前還不能查看工作空間內容。</p>
+              <div class="session-tools">
+                <button type="button" class="sign-out" data-sign-out>登出</button>
+              </div>
+            </article>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-home" hidden>
+      <div class="stage">
+        <div class="shell">
+          <div class="cover"><img src="assets/omoide003.jpg" alt="" /></div>
+          <main class="main">
+            <header class="header">
+              <div class="header-left">
+                <h1><a href="#/"><img src="assets/bricks-app-icon.png" alt="" width="32" height="32" />Bricks工作空間</a></h1>
+                <p class="latest" id="home-summary"></p>
+              </div>
+              <div class="datetime">
+                <div class="date-block">
+                  <div class="dow" data-clock="dow"></div>
+                  <div class="date-line" data-clock="date"></div>
+                  <div class="tz">香港時間</div>
+                </div>
+                <div class="time" data-clock="time"></div>
+              </div>
+            </header>
+
+            <section class="kpis" aria-label="現況摘要">
+              <article class="card">
+                <h2>本週首次下載</h2>
+                <div class="window" id="first-window"></div>
+                <div class="kpi-body">
+                  <div class="ring" id="first-ring" aria-hidden="true"></div>
+                  <div class="kpi-copy">
+                    <ul class="legend" id="first-legend"></ul>
+                    <p class="note" id="first-wow"></p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card kpi-slim">
+                <h2>真正在使用</h2>
+                <div class="window" id="active-window"></div>
+                <div class="kpi-num" id="active-num"></div>
+                <p class="unknown" id="active-unknown"></p>
+                <p class="note" id="active-note"></p>
+              </article>
+
+              <article class="card kpi-slim">
+                <h2>總付費人數</h2>
+                <div class="window" id="paid-window"></div>
+                <div class="kpi-num" id="paid-num"></div>
+                <p class="note" id="paid-note"></p>
+              </article>
+            </section>
+
+            <section class="mid">
+              <article class="card regions">
+                <h2>前五地區</h2>
+                <div class="window" id="top-window"></div>
+                <div class="bars" id="top-bars"></div>
+                <p class="note" id="top-note"></p>
+              </article>
+
+              <article class="card region-trend">
+                <h2>地區首次下載變化</h2>
+                <div class="window" id="trend-window"></div>
+                <svg class="trend-chart" id="trend-chart" viewBox="0 0 328 200" role="img" aria-label="地區首次下載變化"></svg>
+                <div class="trend-legend" id="trend-legend"></div>
+              </article>
+
+              <article class="card todos">
+                <div class="todos-head">
+                  <h2>個人待辦</h2>
+                  <span class="todos-status" id="todo-status"></span>
+                </div>
+                <div class="todo-list" id="todo-list"></div>
+                <p class="todo-more" id="todo-more"></p>
+              </article>
+            </section>
+
+            <section class="tray" aria-label="分頁">
+              <div class="cards-row">
+                <a class="cat" href="#/current">
+                  <div class="cat-icon" style="background:#E25B45" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+                  <h3>現行主線與 ASO</h3>
+                  <p>時間表、硬牆；商店頁、命名、關鍵字、文案、截圖文案等。</p>
+                </a>
+                <a class="cat" href="#/reports">
+                  <div class="cat-icon" style="background:#F39357" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
+                  <h3>報告</h3>
+                  <p>定位、Premium、定價、市場、競品、<span class="nobr">App Store Brief</span>。</p>
+                </a>
+                <a class="cat" href="#/tasks">
+                  <div class="cat-icon" style="background:#FAC172" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                  <h3>任務與行事</h3>
+                  <p>團隊任務追蹤、行動日曆。</p>
+                </a>
+                <a class="cat" href="#/community">
+                  <div class="cat-icon" style="background:#80D5C8" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                  <h3>社群</h3>
+                  <p>社交媒體、社群日曆。</p>
+                </a>
+                <a class="cat" href="#/other">
+                  <div class="cat-icon" style="background:#A8DC65" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
+                  <h3>其他</h3>
+                  <p>封存、網站、狀態說明。</p>
+                </a>
+              </div>
+            </section>
+            <div class="session-tools">
+              <button type="button" class="sign-out" data-sign-out>登出</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-area" hidden>
+      <div class="stage">
+        <div class="shell is-inner">
+          <div class="cover"><img src="assets/omoide003.jpg" alt="" /></div>
+          <main class="main">
+            <header class="header">
+              <div class="header-left">
+                <h1><a href="#/"><img src="assets/bricks-app-icon.png" alt="" width="32" height="32" />Bricks工作空間</a></h1>
+                <p class="latest" id="area-title"></p>
+              </div>
+              <div class="datetime">
+                <div class="date-block">
+                  <div class="dow" data-clock="dow"></div>
+                  <div class="date-line" data-clock="date"></div>
+                  <div class="tz">香港時間</div>
+                </div>
+                <div class="time" data-clock="time"></div>
+              </div>
+            </header>
+            <div class="area-stack">
+              <article class="card" id="area-card"></article>
+            </div>
+            <div class="session-tools">
+              <button type="button" class="sign-out" data-sign-out>登出</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
