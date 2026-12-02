@@ -987,7 +987,7 @@ a.cat:focus-visible {
   background: #ffffff;
 }
 .briefing-viewer .briefing-slide-frame > .slide {
-  transform: scale(calc(100cqw / 1440));
+  transform: scale(calc(100cqw / 1440px));
   transform-origin: top left;
 }
 .briefing-viewer a.briefing-link {
