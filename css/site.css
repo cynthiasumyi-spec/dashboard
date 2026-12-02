@@ -850,3 +850,59 @@ a.cat:focus-visible {
 }
 
 [hidden] { display: none !important; }
+
+/* Hover affordance — modest lift, short ease, no flash.
+   Five brand colours only. .is-current keeps its orange bar and does not jump.
+   .demo-hover mirrors :hover for local screenshots; may be omitted when publishing. */
+.area-nav a,
+.page-card,
+.cat,
+.sign-out,
+.header h1 a {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.area-nav a:not(.is-current):hover,
+.area-nav a:not(.is-current).demo-hover {
+  transform: translateY(-1px);
+}
+.area-nav a:not(.is-current):hover::before,
+.area-nav a:not(.is-current).demo-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 20px;
+  background: rgba(40, 41, 39, 0.32);
+  border-radius: 99px;
+}
+.area-nav a.area-nav-home:hover,
+.area-nav a.area-nav-home.demo-hover {
+  color: var(--ink);
+}
+
+.page-card:hover,
+.page-card.demo-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(40, 40, 36, 0.10);
+}
+
+.cat:hover,
+.cat.demo-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(40, 40, 36, 0.10);
+}
+
+.sign-out:hover,
+.sign-out.demo-hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.header h1 a:hover,
+.header h1 a.demo-hover {
+  transform: translateY(-1px);
+}

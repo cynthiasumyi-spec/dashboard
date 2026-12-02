@@ -420,9 +420,7 @@
 
   function renderArea(route) {
     const area = route.area;
-    const title = document.getElementById("area-title");
     const card = document.getElementById("area-card");
-    title.textContent = area.title;
     card.innerHTML = "";
     renderAreaNav(area);
 
