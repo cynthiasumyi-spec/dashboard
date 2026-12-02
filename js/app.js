@@ -477,6 +477,40 @@
     return box.innerHTML;
   }
 
+
+  function syncNativeBriefingScale(frame) {
+    const slide = frame && frame.querySelector(":scope > .slide");
+    if (!frame || !slide) return;
+    const width = frame.clientWidth;
+    if (!width) return;
+    slide.style.transform = "scale(" + (width / 1440) + ")";
+    slide.style.transformOrigin = "top left";
+  }
+
+  function observeNativeBriefingScale(frame) {
+    if (!frame || typeof ResizeObserver === "undefined") {
+      syncNativeBriefingScale(frame);
+      return;
+    }
+    const ro = new ResizeObserver(() => syncNativeBriefingScale(frame));
+    ro.observe(frame);
+    syncNativeBriefingScale(frame);
+  }
+
+  function bindBriefingJumpLinks(viewer) {
+    if (!viewer || viewer.dataset.jumpsBound) return;
+    viewer.dataset.jumpsBound = "1";
+    viewer.addEventListener("click", (event) => {
+      const link = event.target.closest("a.briefing-link");
+      if (!link || !viewer.contains(link)) return;
+      const href = link.getAttribute("href") || "";
+      if (href.indexOf("#briefing-slide-") !== 0) return;
+      event.preventDefault();
+      const target = document.getElementById(href.slice(1));
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   function appendNativeBriefingSlide(viewer, slide, index) {
     const html = briefingSlideHtml(slide);
     if (!html) return false;
@@ -492,6 +526,7 @@
     if (!section) return false;
     frame.appendChild(section);
     fig.appendChild(frame);
+    observeNativeBriefingScale(frame);
     if (slide.title) {
       const cap = document.createElement("figcaption");
       cap.textContent = slide.title;
@@ -561,6 +596,7 @@
     card.appendChild(viewer);
     const hasNative = slides.some((slide) => briefingSlideHtml(slide));
     if (hasNative) {
+      bindBriefingJumpLinks(viewer);
       slides.forEach((slide, i) => {
         if (briefingSlideHtml(slide)) appendNativeBriefingSlide(viewer, slide, i);
         else if (slide && (slide.url || slide.path)) {
