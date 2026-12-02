@@ -906,3 +906,29 @@ a.cat:focus-visible {
 .header h1 a.demo-hover {
   transform: translateY(-1px);
 }
+
+
+/* Briefing viewer: stacked approved slides, no redesign. Images come from
+   authenticated workspace state (page.briefing_slides), never from this repo. */
+.briefing-viewer {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.briefing-slide {
+  margin: 0;
+}
+.briefing-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.briefing-slide figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  word-break: keep-all;
+  line-break: strict;
+}
