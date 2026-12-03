@@ -4416,3 +4416,648 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row .t
 .briefing-viewer .pos-10 .slide-lead {
   margin-top: 6px;
 }
+
+
+/* ===== Premium typography briefing (appended; do not edit viewing stack or positioning block above) ===== */
+
+/* Premium briefing content styles only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the byte-identical site.css / app.js stack. */
+
+.briefing-viewer .prm .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .prm-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+}
+
+.briefing-viewer .prm-band.is-tight {
+  gap: 12px;
+  padding: 18px 22px 18px;
+}
+
+/* §13: little content — centre the cluster in the full-width beige band */
+.briefing-viewer .prm-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .prm-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px 18px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .prm-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .prm-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .prm-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .prm-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .prm-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .prm-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .prm-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .prm-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .prm-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .prm-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .prm-card .support {
+  margin-top: 6px;
+}
+
+/* Short cards / stacked column: same width, centred, not stretched tall */
+.briefing-viewer .prm-short-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.briefing-viewer .prm-short-row .prm-card {
+  flex: 0 0 400px;
+  width: 400px;
+  max-width: 400px;
+}
+
+.briefing-viewer .prm-card-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 14px;
+}
+
+.briefing-viewer .prm-card-stack .prm-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+}
+
+.briefing-viewer .prm-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+.briefing-viewer .prm-grid-2.is-narrow {
+  flex: 0 0 auto;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .prm-cluster {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.briefing-viewer .prm-cluster .prm-grid-2.is-narrow {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.briefing-viewer .prm-01 .prm-card-stack {
+  max-width: 900px;
+  gap: 20px;
+}
+
+.briefing-viewer .prm-card .prm-flow {
+  margin: 2px 0 10px;
+  width: 100%;
+}
+
+.briefing-viewer .prm-card .prm-flow .step {
+  background: #f1eee8;
+}
+
+.briefing-viewer .prm-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+/* Typography on beige */
+.briefing-viewer .prm-quote {
+  text-align: center;
+  padding: 4px 24px 0;
+}
+
+.briefing-viewer .prm-quote .band-label { margin-bottom: 8px; }
+
+.briefing-viewer .prm-quote .line {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-sentence {
+  text-align: left;
+}
+
+.briefing-viewer .prm-band.is-sparse .prm-sentence {
+  width: 100%;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .prm-sentence .band-label { margin-bottom: 6px; }
+
+.briefing-viewer .prm-sentence .line {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-type { min-width: 0; }
+.briefing-viewer .prm-type .band-label { margin-bottom: 8px; }
+
+.briefing-viewer .prm-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  align-items: start;
+  padding: 7px 0;
+}
+
+.briefing-viewer .prm-rule.is-wide {
+  grid-template-columns: 120px 1fr;
+}
+
+.briefing-viewer .prm-rule + .prm-rule {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prm-rule .idx {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ae9d7a;
+  line-height: 1.55;
+}
+
+.briefing-viewer .prm-rule .txt {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-rule .txt strong { font-weight: 700; }
+
+.briefing-viewer .prm-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.briefing-viewer .prm-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+
+.briefing-viewer .prm-status strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Current-direction flow */
+.briefing-viewer .prm-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 4px 0 2px;
+}
+
+.briefing-viewer .prm-flow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.briefing-viewer .prm-flow .step {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.briefing-viewer .prm-flow .arrow {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1;
+}
+
+.briefing-viewer .prm-hold {
+  text-align: center;
+  padding: 2px 16px 0;
+}
+
+.briefing-viewer .prm-hold .line {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* A–E comparison typography */
+.briefing-viewer .prm-compare {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .prm-compare-head,
+.briefing-viewer .prm-compare-row {
+  display: grid;
+  grid-template-columns: 150px 150px 1.2fr 1.1fr 120px;
+  gap: 8px 16px;
+  align-items: start;
+}
+
+.briefing-viewer .prm-compare-head {
+  padding-bottom: 6px;
+}
+
+.briefing-viewer .prm-compare-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prm-compare-row {
+  padding: 8px 0;
+}
+
+.briefing-viewer .prm-compare-row + .prm-compare-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prm-compare-row .name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.briefing-viewer .prm-compare-row .cell {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-compare-row .st {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  line-height: 1.45;
+}
+
+/* Last page */
+.briefing-viewer .prm-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 22px 12px;
+}
+
+.briefing-viewer .prm-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  justify-content: center;
+}
+
+.briefing-viewer .prm-close-list .prm-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .prm-close-list .prm-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .prm-close-list .prm-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .prm-extra {
+  flex: 0 0 auto;
+  padding-top: 8px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prm-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .prm-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .prm-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prm-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .prm-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .prm-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .prm-extra-cols .point {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.briefing-viewer .prm-extra-cols .support {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.briefing-viewer .prm-log .band-label { margin-bottom: 6px; }
+
+.briefing-viewer .prm-log-row {
+  display: grid;
+  grid-template-columns: 150px 90px 1fr;
+  gap: 6px 12px;
+  padding: 3px 0;
+  align-items: start;
+}
+
+.briefing-viewer .prm-log-row + .prm-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prm-log-row .when,
+.briefing-viewer .prm-log-row .ver,
+.briefing-viewer .prm-log-row .what {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.briefing-viewer .prm-log-row .when,
+.briefing-viewer .prm-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prm-07 .slide-lead { margin-top: 6px; }
+
+/* —— Portrait phone reflow —— */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm .slide-body {
+  padding-bottom: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  padding: 16px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-quote .line {
+  font-size: 18px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-sentence .line {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-band.is-sparse .prm-sentence,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-card-stack,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-grid-2.is-narrow,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-cluster {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-01 .prm-card-stack {
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-short-row {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-short-row .prm-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+/* Stacked cards: one shared column width, centred, not uneven shrink-wrap */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-card-stack {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: stretch;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-card-stack .prm-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-extra-cols,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-compare-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-grid-2 .prm-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-grid-3 .prm-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-close-list .prm-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-flow {
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-flow .arrow {
+  transform: rotate(90deg);
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-flow .step {
+  max-width: 280px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-rule.is-wide {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-rule .txt,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-compare-row .cell {
+  font-size: 15px;
+}
