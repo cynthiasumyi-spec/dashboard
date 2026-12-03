@@ -3392,3 +3392,228 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .extra-cols 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close {
   justify-content: flex-start;
 }
+
+
+/* In-briefing directory. Scoped to html.is-briefing-fullscreen. Desktop and
+   landscape (reflow off): a persistent left typography list, 240px, white,
+   with the same current-item bar as the site area nav (orange #E25B45, not a
+   new colour). The slide is uniformly scaled in the remaining area. Portrait
+   reflow: a 目錄 button opens a list; the content column stays full width.
+   Hover stays 0.12s. No beige sidebar. */
+html.is-briefing-fullscreen #view-area .briefing-deck {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir {
+  flex: 0 0 240px;
+  width: 240px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+  padding: 16px 10px 16px 16px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-toggle,
+html.is-briefing-fullscreen #view-area .briefing-dir-backdrop,
+html.is-briefing-fullscreen #view-area .briefing-dir-head {
+  display: none;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-panel {
+  display: block;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link {
+  position: relative;
+  display: block;
+  padding: 10px 12px 10px 18px;
+  border-radius: 0;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: color 0.12s ease;
+  word-break: keep-all;
+  line-break: strict;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:hover,
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:focus-visible,
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link.demo-hover {
+  text-decoration: none;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:not(.is-current):hover,
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:not(.is-current).demo-hover {
+  color: var(--ink);
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:not(.is-current):hover::before,
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:not(.is-current).demo-hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 1.1em;
+  background: rgba(40, 41, 39, 0.32);
+  border-radius: 99px;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link.is-current {
+  font-weight: 700;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link.is-current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 1.1em;
+  background: var(--orange);
+  border-radius: 99px;
+}
+html.is-briefing-fullscreen #view-area .briefing-dir-list a.briefing-link:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+html.is-briefing-fullscreen #view-area .briefing-deck > .briefing-viewer {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+}
+
+/* Portrait phone: no persistent left column. 目錄 is a button; the list is an overlay. */
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-deck {
+  display: block;
+  position: relative;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir {
+  flex: none;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: transparent;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-deck > .briefing-viewer {
+  width: 100%;
+  height: 100%;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  z-index: 30;
+  margin: 0;
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: color 0.12s ease, box-shadow 0.12s ease;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-toggle:hover,
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-toggle:focus-visible {
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-toggle:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  background: rgba(40, 40, 36, 0.16);
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-panel {
+  display: none;
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  max-height: calc(100% - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  z-index: 32;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 16px 16px 20px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-deck.is-dir-open .briefing-dir-backdrop,
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-deck.is-dir-open .briefing-dir-panel {
+  display: block;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-deck.is-dir-open .briefing-dir-panel {
+  display: flex;
+  flex-direction: column;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex: 0 0 auto;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-close {
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-close:hover,
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-close:focus-visible {
+  color: var(--ink);
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-close:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-list {
+  flex: 1 1 auto;
+}
