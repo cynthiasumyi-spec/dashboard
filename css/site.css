@@ -2852,3 +2852,543 @@ a.cat:focus-visible {
   margin-left: auto;
   margin-right: auto;
 }
+
+
+/* Full-window native briefing. Scoped to html.is-briefing-fullscreen so the
+   homepage, other area pages, login, 0.12s hover, and layout-F locks stay
+   unchanged. No additional brand colour. */
+html.is-briefing-fullscreen,
+html.is-briefing-fullscreen body {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+html.is-briefing-fullscreen #app,
+html.is-briefing-fullscreen #view-area,
+html.is-briefing-fullscreen #view-area .stage,
+html.is-briefing-fullscreen #view-area .shell,
+html.is-briefing-fullscreen #view-area .main,
+html.is-briefing-fullscreen #view-area .area-body,
+html.is-briefing-fullscreen #view-area .area-main {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+}
+html.is-briefing-fullscreen #view-area .stage,
+html.is-briefing-fullscreen #view-area .shell {
+  overflow: hidden;
+  background: #ffffff;
+}
+html.is-briefing-fullscreen #view-area .cover,
+html.is-briefing-fullscreen #view-area .header,
+html.is-briefing-fullscreen #view-area .area-nav,
+html.is-briefing-fullscreen #view-area .session-tools,
+html.is-briefing-fullscreen #view-area .area-main > h2,
+html.is-briefing-fullscreen #view-area .area-main > .ext-link,
+html.is-briefing-fullscreen #view-area .area-main > .page-body {
+  display: none;
+}
+html.is-briefing-fullscreen #view-area .main {
+  padding: 0;
+  gap: 0;
+  background: #ffffff;
+}
+html.is-briefing-fullscreen #view-area .area-body {
+  display: block;
+  margin: 0;
+  gap: 0;
+}
+html.is-briefing-fullscreen #view-area .briefing-viewer {
+  margin: 0;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #ffffff;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+html.is-briefing-fullscreen #view-area .briefing-viewer::-webkit-scrollbar {
+  display: none;
+}
+html.is-briefing-fullscreen #view-area .briefing-viewer .briefing-slide.is-native {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 100%;
+  flex: 0 0 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+html.is-briefing-fullscreen #view-area .briefing-viewer .briefing-slide.is-native > figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+html.is-briefing-fullscreen #view-area .briefing-viewer .briefing-slide-frame {
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.is-briefing-fullscreen #view-area .briefing-viewer {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Portrait phone reflow. Only when html also has is-briefing-reflow, which JS
+   sets when the briefing is open and the viewport is portrait and at most
+   700px wide (covers 375×667, 390×844, 430×932, and 500×852). Desktop,
+   landscape phones, and windows wider than 700px keep the 1440×900 uniform
+   scale above. No sixth brand colour. Hover stays 0.12s. */
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-viewer .briefing-slide.is-native {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-viewer .briefing-slide-frame {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: none;
+  box-shadow: none;
+  -webkit-overflow-scrolling: touch;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: #ffffff;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .chrome-left,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .chrome-right {
+  flex-wrap: wrap;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .chrome-title {
+  text-align: center;
+  width: 100%;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide-body {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 16px 16px 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  justify-content: flex-start;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide-foot {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  display: block;
+  padding: 8px 16px 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide-title {
+  font-size: 26px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .slide-lead {
+  max-width: none;
+  font-size: 15px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .nowrap {
+  white-space: normal;
+}
+
+/* Full-width beige/colour bands; cards stay inside the band. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .panel.is-field,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .map,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .markets,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .funnel,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s4 .funnel.funnel-rates,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ship,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .stack,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .parts {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  padding: 16px 16px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .parts {
+  padding: 0;
+  gap: 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s1 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s2 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s3 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s4 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s5 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s8 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s9 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s10 .slide-body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s11 .slide-body {
+  padding-bottom: 12px;
+}
+
+/* Slide 1: stack hero metrics; drop vertical rules. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero {
+  gap: 12px;
+  margin-top: 12px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .purpose,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .direction,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .focus {
+  padding: 16px 18px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dir-dates {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-col {
+  padding: 14px 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-col + .hero-col {
+  border-top: 1px solid var(--line);
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-col + .hero-col::before {
+  content: none;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-col .num {
+  font-size: 64px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .hero-date {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+/* Slide 2: vertical timeline; stack map nodes. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .timeline-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .timeline-track::before {
+  left: 6px;
+  right: auto;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  height: auto;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-item {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 8px 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-dot {
+  margin-bottom: 0;
+  margin-top: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s2 .map-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .map-grid {
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+  max-width: none;
+  gap: 12px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .node {
+  padding: 16px 18px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .node .pair {
+  grid-template-columns: 1fr;
+}
+
+/* Slide 3: stack hero and chart; wrap bar labels. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .markets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .mkt-hero .num {
+  font-size: 64px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s3 .meaning {
+  grid-column: auto;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .bar-row {
+  grid-template-columns: 56px minmax(0, 1fr) 32px;
+  gap: 8px 10px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .bar-oct {
+  grid-column: 1 / -1;
+  padding-left: 66px;
+}
+
+/* Slide 4: stack funnel; each market becomes a labeled card. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .funnel,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s4 .funnel.funnel-rates {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .rate-grid {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .rate-item .now {
+  font-size: 28px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-jp-nums {
+  grid-template-columns: 1fr;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .funnel-rates .fun-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 16px 14px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  border-top: none;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row + .fun-row {
+  border-top: none;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-name {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row .fbar-wrap {
+  grid-template-columns: minmax(0, 1fr) 1fr 36px;
+  align-items: center;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row .fbar-wrap::before {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.35;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row .fbar-wrap:nth-child(2)::before { content: "商店曝光"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row .fbar-wrap:nth-child(3)::before { content: "產品頁瀏覽"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fun-row .fbar-wrap:nth-child(4)::before { content: "首次下載"; }
+
+/* Slide 5: stack ship columns; vertical watch track. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s5 .ship-top,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ship-top {
+  grid-template-columns: 1fr;
+  max-width: none;
+  gap: 12px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ship-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dec-wrap {
+  padding: 16px 18px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ship-card h3 {
+  font-size: 26px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .watch-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .watch-track::before {
+  left: 6px;
+  right: auto;
+  top: 8px;
+  bottom: 8px;
+  width: 1.5px;
+  height: auto;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .watch-item {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* Slide 6 (class s7): stack findings; typography bands stay full width. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .part-a,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .part-b,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s8 .cards-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s11 .cards-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s9 .align-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close-work {
+  max-width: none;
+  width: 100%;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .findings,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .landed,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .cols {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .part-b {
+  padding: 16px 16px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .part-b .part-label {
+  text-align: left;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s7 .finding {
+  padding: 16px 18px 16px;
+}
+
+/* Slide 7 (class s8) and slide 10 (s11): short metric cards centered, not stretched. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cards-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cards-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cards-4,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s8 .cards-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s11 .cards-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .align-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s9 .align-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s8 .cards-3 .card {
+  width: 100%;
+  max-width: 340px;
+  padding: 16px 18px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s11 .cards-3 .card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s9 .align-list .item,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close-item {
+  width: 100%;
+  max-width: 400px;
+  padding: 16px 18px 16px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .card .num {
+  font-size: 48px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .step-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .log-row {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+/* Slide 9 (class s10): snapshot table becomes labeled rows, no horizontal scroll. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row.is-total {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 14px 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > :first-child {
+  text-align: left;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  font-size: 15px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n::before {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+  flex: 1 1 auto;
+  text-align: left;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n:nth-child(2)::before { content: "9 月首次下載"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n:nth-child(3)::before { content: "上架至今"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n:nth-child(4)::before { content: "評論"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n:nth-child(5)::before { content: "搜尋曝光 9月21日至10月1日"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .p1-row > .p1-n:nth-child(6)::before { content: "搜尋產品頁瀏覽"; }
+
+/* Slide 11 (class s6): typography additional-info columns stack; stay typography, not cards. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .extra-cols {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .s6 .close {
+  justify-content: flex-start;
+}

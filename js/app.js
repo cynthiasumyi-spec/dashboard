@@ -122,9 +122,13 @@
       el.hidden = !on;
       el.setAttribute("aria-hidden", on ? "false" : "true");
     });
+    if (name !== "area") setNativeBriefingMode(false);
     const shell = document.querySelector("#view-" + name + " .shell");
     if (shell) {
       shell.classList.toggle("is-inner", name === "area");
+    }
+    if (name === "area" && isNativeBriefingMode()) {
+      requestAnimationFrame(syncAllNativeBriefingScales);
     }
     WorkspaceClock.start(document.getElementById("app"));
   }
@@ -168,6 +172,7 @@
   }
 
   function renderHome(data) {
+    setNativeBriefingMode(false);
     const home = data && data.home ? data.home : null;
     const summary = home && home.summary_text ? home.summary_text : "";
     setText("#home-summary", summary);
@@ -478,23 +483,116 @@
   }
 
 
+  function setNativeBriefingMode(on) {
+    const root = document.documentElement;
+    const body = document.body;
+    if (root) root.classList.toggle("is-briefing-fullscreen", !!on);
+    if (body) body.classList.toggle("is-briefing-fullscreen", !!on);
+    if (!on) {
+      if (root) root.classList.remove("is-briefing-reflow");
+      if (body) body.classList.remove("is-briefing-reflow");
+      return;
+    }
+    syncBriefingReflowClass();
+    syncAllNativeBriefingScales();
+  }
+
+  /* Portrait phone reflow: width <= 700px and height >= width.
+     Covers 375×667, 390×844, 430×932, and 500×852. Landscape and wider
+     windows keep the 1440×900 uniform scale. */
+  function briefingReflowViewport(size) {
+    const view = size || briefingViewportSize();
+    return view.w <= 700 && view.h >= view.w;
+  }
+
+  function syncBriefingReflowClass() {
+    const on = isNativeBriefingMode() && briefingReflowViewport();
+    const root = document.documentElement;
+    const body = document.body;
+    if (root) root.classList.toggle("is-briefing-reflow", on);
+    if (body) body.classList.toggle("is-briefing-reflow", on);
+    return on;
+  }
+
+  function isNativeBriefingMode() {
+    return !!(document.documentElement && document.documentElement.classList.contains("is-briefing-fullscreen"));
+  }
+
+  function briefingViewportSize() {
+    const vv = window.visualViewport;
+    if (isNativeBriefingMode() && vv && vv.width && vv.height) {
+      return { w: vv.width, h: vv.height };
+    }
+    return { w: window.innerWidth, h: window.innerHeight };
+  }
+
   function syncNativeBriefingScale(frame) {
     const slide = frame && frame.querySelector(":scope > .slide");
     if (!frame || !slide) return;
+    if (isNativeBriefingMode()) {
+      const size = briefingViewportSize();
+      if (briefingReflowViewport(size)) {
+        frame.style.width = "";
+        frame.style.height = "";
+        slide.style.transform = "";
+        slide.style.transformOrigin = "";
+        return;
+      }
+      const scale = Math.min(size.w / 1440, size.h / 900);
+      if (!scale || !isFinite(scale)) return;
+      frame.style.width = (1440 * scale) + "px";
+      frame.style.height = (900 * scale) + "px";
+      slide.style.transform = "scale(" + scale + ")";
+      slide.style.transformOrigin = "top left";
+      return;
+    }
+    frame.style.width = "";
+    frame.style.height = "";
     const width = frame.clientWidth;
     if (!width) return;
     slide.style.transform = "scale(" + (width / 1440) + ")";
     slide.style.transformOrigin = "top left";
   }
 
+  function syncAllNativeBriefingScales() {
+    if (isNativeBriefingMode()) syncBriefingReflowClass();
+    document.querySelectorAll(".briefing-slide-frame").forEach((frame) => {
+      syncNativeBriefingScale(frame);
+    });
+  }
+
+  function bindBriefingViewportSync() {
+    if (bindBriefingViewportSync.bound) return;
+    bindBriefingViewportSync.bound = true;
+    window.addEventListener("resize", syncAllNativeBriefingScales);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncAllNativeBriefingScales);
+    }
+  }
+
   function observeNativeBriefingScale(frame) {
+    bindBriefingViewportSync();
     if (!frame || typeof ResizeObserver === "undefined") {
       syncNativeBriefingScale(frame);
       return;
     }
     const ro = new ResizeObserver(() => syncNativeBriefingScale(frame));
-    ro.observe(frame);
+    const host = frame.parentElement || frame;
+    ro.observe(host);
     syncNativeBriefingScale(frame);
+  }
+
+  function scrollBriefingSlideIntoView(viewer, target) {
+    if (!target) return;
+    const page = target.querySelector(".slide");
+    if (page) page.scrollTop = 0;
+    const scroller = viewer && viewer.contains(target) ? viewer : target;
+    if (scroller === target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    scroller.scrollTo({ top: top, behavior: "smooth" });
   }
 
   function bindBriefingJumpLinks(viewer) {
@@ -507,7 +605,68 @@
       if (href.indexOf("#briefing-slide-") !== 0) return;
       event.preventDefault();
       const target = document.getElementById(href.slice(1));
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target) scrollBriefingSlideIntoView(viewer, target);
+    });
+  }
+
+  function bindInSlideHomeCrumb(section) {
+    if (!section) return;
+    const product = section.querySelector(".slide-chrome .chrome-product");
+    if (!product || product.tagName === "A" || product.closest("a")) return;
+    const a = document.createElement("a");
+    a.className = (product.className || "chrome-product") + " briefing-link";
+    a.href = "#/";
+    a.setAttribute("aria-label", "返回主頁");
+    a.textContent = product.textContent;
+    product.replaceWith(a);
+  }
+
+  function currentBriefingSlideIndex(viewer) {
+    const slides = Array.from(viewer.querySelectorAll(".briefing-slide"));
+    if (!slides.length) return 0;
+    const mid = viewer.getBoundingClientRect().top + (viewer.clientHeight / 2);
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, i) => {
+      const rect = slide.getBoundingClientRect();
+      const dist = Math.abs((rect.top + rect.height / 2) - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  function bindBriefingKeyboard(viewer) {
+    if (!viewer || viewer.dataset.keysBound) return;
+    viewer.dataset.keysBound = "1";
+    document.addEventListener("keydown", (event) => {
+      if (!isNativeBriefingMode() || !viewer.isConnected) return;
+      const tag = event.target && event.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const slides = Array.from(viewer.querySelectorAll(".briefing-slide"));
+      if (!slides.length) return;
+      const index = currentBriefingSlideIndex(viewer);
+      let next = -1;
+      if (event.key === "ArrowDown" || event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        next = Math.min(slides.length - 1, index + 1);
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        next = Math.max(0, index - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        next = 0;
+      } else if (event.key === "End") {
+        event.preventDefault();
+        next = slides.length - 1;
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        location.hash = "#/";
+        return;
+      }
+      if (next >= 0 && next !== index) scrollBriefingSlideIntoView(viewer, slides[next]);
     });
   }
 
@@ -525,6 +684,7 @@
     const section = hold.querySelector("section.slide") || hold.firstElementChild;
     if (!section) return false;
     frame.appendChild(section);
+    bindInSlideHomeCrumb(section);
     fig.appendChild(frame);
     observeNativeBriefingScale(frame);
     if (slide.title) {
@@ -597,6 +757,7 @@
     const hasNative = slides.some((slide) => briefingSlideHtml(slide));
     if (hasNative) {
       bindBriefingJumpLinks(viewer);
+      bindBriefingKeyboard(viewer);
       slides.forEach((slide, i) => {
         if (briefingSlideHtml(slide)) appendNativeBriefingSlide(viewer, slide, i);
         else if (slide && (slide.url || slide.path)) {
@@ -609,6 +770,7 @@
             .catch(() => {});
         }
       });
+      requestAnimationFrame(syncAllNativeBriefingScales);
       return;
     }
     Promise.resolve()
@@ -665,12 +827,14 @@
     if (route.pageId) {
       const page = ((state && state.pages) || []).find((p) => p.id === route.pageId);
       if (!page) {
+        setNativeBriefingMode(false);
         const p = document.createElement("p");
         p.className = "note";
         p.textContent = "這一頁還沒有內容。";
         card.appendChild(p);
         return;
       }
+      setNativeBriefingMode(pageHasNativeBriefing(page));
       const h = document.createElement("h2");
       h.textContent = page.title || "";
       card.appendChild(h);
@@ -699,6 +863,7 @@
       return;
     }
 
+    setNativeBriefingMode(false);
     const pages = sortPages(areaPages(area.id).filter((p) => !p.parent_id));
     if (pages.length === 0) {
       const p = document.createElement("p");
@@ -828,6 +993,10 @@
   }
 
   async function onSignOut() {
+    if (window.WorkspacePreview && window.WorkspacePreview.enabled) {
+      location.hash = "#/";
+      return;
+    }
     await supabaseClient().auth.signOut({ scope: "local" });
     session = null;
     allowed = false;
@@ -859,6 +1028,21 @@
       btn.addEventListener("click", onSignOut);
     });
     window.addEventListener("hashchange", onHash);
+
+    if (window.WorkspacePreviewReady && typeof window.WorkspacePreviewReady.then === "function") {
+      try { await window.WorkspacePreviewReady; } catch (err) {}
+    }
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled) {
+      session = { preview: true };
+      allowed = true;
+      state = preview.state || { home: null, todos: [], pages: [], decisions: [] };
+      if (preview.defaultHash && !location.hash) {
+        history.replaceState(null, "", preview.defaultHash);
+      }
+      onHash();
+      return;
+    }
 
     const cfg = window.WorkspaceConfig || {};
     if (!cfg.supabaseUrl || !cfg.supabasePublishableKey) {
