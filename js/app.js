@@ -511,6 +511,11 @@
     const body = document.body;
     if (root) root.classList.toggle("is-briefing-reflow", on);
     if (body) body.classList.toggle("is-briefing-reflow", on);
+    if (!on) {
+      document.querySelectorAll(".briefing-deck").forEach((deck) => {
+        closeBriefingDirectory(deck);
+      });
+    }
     return on;
   }
 
@@ -526,6 +531,17 @@
     return { w: window.innerWidth, h: window.innerHeight };
   }
 
+  function briefingStageSize(size) {
+    const view = size || briefingViewportSize();
+    if (!isNativeBriefingMode() || briefingReflowViewport(view)) return view;
+    const viewer = document.querySelector("#view-area .briefing-viewer");
+    if (!viewer) return view;
+    const width = viewer.clientWidth;
+    const height = viewer.clientHeight;
+    if (width > 0 && height > 0) return { w: width, h: height };
+    return view;
+  }
+
   function syncNativeBriefingScale(frame) {
     const slide = frame && frame.querySelector(":scope > .slide");
     if (!frame || !slide) return;
@@ -538,7 +554,8 @@
         slide.style.transformOrigin = "";
         return;
       }
-      const scale = Math.min(size.w / 1440, size.h / 900);
+      const stage = briefingStageSize(size);
+      const scale = Math.min(stage.w / 1440, stage.h / 900);
       if (!scale || !isFinite(scale)) return;
       frame.style.width = (1440 * scale) + "px";
       frame.style.height = (900 * scale) + "px";
@@ -595,18 +612,111 @@
     scroller.scrollTo({ top: top, behavior: "smooth" });
   }
 
-  function bindBriefingJumpLinks(viewer) {
-    if (!viewer || viewer.dataset.jumpsBound) return;
-    viewer.dataset.jumpsBound = "1";
-    viewer.addEventListener("click", (event) => {
+  function bindBriefingJumpLinks(root, viewer) {
+    if (!root || root.dataset.jumpsBound) return;
+    root.dataset.jumpsBound = "1";
+    const scroller = viewer || root;
+    root.addEventListener("click", (event) => {
       const link = event.target.closest("a.briefing-link");
-      if (!link || !viewer.contains(link)) return;
+      if (!link || !root.contains(link)) return;
       const href = link.getAttribute("href") || "";
       if (href.indexOf("#briefing-slide-") !== 0) return;
       event.preventDefault();
       const target = document.getElementById(href.slice(1));
-      if (target) scrollBriefingSlideIntoView(viewer, target);
+      if (!target) return;
+      scrollBriefingSlideIntoView(scroller, target);
+      closeBriefingDirectory(root);
+      updateBriefingDirectoryCurrent(root, scroller);
     });
+  }
+
+  function closeBriefingDirectory(root) {
+    const deck = root && root.classList && root.classList.contains("briefing-deck")
+      ? root
+      : (root && root.closest ? root.closest(".briefing-deck") : null);
+    if (!deck) return;
+    deck.classList.remove("is-dir-open");
+    const toggle = deck.querySelector(".briefing-dir-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  }
+
+  function updateBriefingDirectoryCurrent(root, viewer) {
+    const deck = root && root.classList && root.classList.contains("briefing-deck")
+      ? root
+      : (root && root.closest ? root.closest(".briefing-deck") : null);
+    const scroller = viewer || (deck && deck.querySelector(".briefing-viewer"));
+    if (!deck || !scroller) return;
+    const index = currentBriefingSlideIndex(scroller);
+    deck.querySelectorAll(".briefing-dir-list a.briefing-link").forEach((link, i) => {
+      const on = i === index;
+      link.classList.toggle("is-current", on);
+      if (on) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function buildBriefingDirectory(slides) {
+    const nav = document.createElement("nav");
+    nav.className = "briefing-dir";
+    nav.setAttribute("aria-label", "本報告頁次");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "briefing-dir-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "briefing-dir-list");
+    toggle.textContent = "目錄";
+    const backdrop = document.createElement("div");
+    backdrop.className = "briefing-dir-backdrop";
+    const panel = document.createElement("div");
+    panel.className = "briefing-dir-panel";
+    const head = document.createElement("div");
+    head.className = "briefing-dir-head";
+    const label = document.createElement("p");
+    label.className = "briefing-dir-label";
+    label.textContent = "目錄";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "briefing-dir-close";
+    close.textContent = "關閉";
+    head.appendChild(label);
+    head.appendChild(close);
+    const list = document.createElement("div");
+    list.className = "briefing-dir-list";
+    list.id = "briefing-dir-list";
+    slides.forEach((slide, i) => {
+      const a = document.createElement("a");
+      a.className = "briefing-link";
+      a.href = "#briefing-slide-" + String(i + 1).padStart(2, "0");
+      a.textContent = slide && slide.title ? slide.title : ("第 " + (i + 1) + " 頁");
+      list.appendChild(a);
+    });
+    panel.appendChild(head);
+    panel.appendChild(list);
+    nav.appendChild(toggle);
+    nav.appendChild(backdrop);
+    nav.appendChild(panel);
+    return nav;
+  }
+
+  function bindBriefingDirectory(deck, viewer) {
+    if (!deck || !viewer || deck.dataset.dirBound) return;
+    deck.dataset.dirBound = "1";
+    const toggle = deck.querySelector(".briefing-dir-toggle");
+    const close = deck.querySelector(".briefing-dir-close");
+    const backdrop = deck.querySelector(".briefing-dir-backdrop");
+    function openDir() {
+      deck.classList.add("is-dir-open");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+    }
+    function toggleDir() {
+      if (deck.classList.contains("is-dir-open")) closeBriefingDirectory(deck);
+      else openDir();
+    }
+    if (toggle) toggle.addEventListener("click", toggleDir);
+    if (close) close.addEventListener("click", () => closeBriefingDirectory(deck));
+    if (backdrop) backdrop.addEventListener("click", () => closeBriefingDirectory(deck));
+    viewer.addEventListener("scroll", () => updateBriefingDirectoryCurrent(deck, viewer), { passive: true });
+    updateBriefingDirectoryCurrent(deck, viewer);
   }
 
   function bindInSlideHomeCrumb(section) {
@@ -645,6 +755,13 @@
       if (!isNativeBriefingMode() || !viewer.isConnected) return;
       const tag = event.target && event.target.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (event.target && event.target.closest && event.target.closest(".briefing-dir")) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          location.hash = "#/";
+        }
+        return;
+      }
       const slides = Array.from(viewer.querySelectorAll(".briefing-slide"));
       if (!slides.length) return;
       const index = currentBriefingSlideIndex(viewer);
@@ -666,7 +783,10 @@
         location.hash = "#/";
         return;
       }
-      if (next >= 0 && next !== index) scrollBriefingSlideIntoView(viewer, slides[next]);
+      if (next >= 0 && next !== index) {
+        scrollBriefingSlideIntoView(viewer, slides[next]);
+        updateBriefingDirectoryCurrent(viewer, viewer);
+      }
     });
   }
 
@@ -753,10 +873,15 @@
     if (!slides.length) return;
     const viewer = document.createElement("div");
     viewer.className = "briefing-viewer";
-    card.appendChild(viewer);
     const hasNative = slides.some((slide) => briefingSlideHtml(slide));
     if (hasNative) {
-      bindBriefingJumpLinks(viewer);
+      const deck = document.createElement("div");
+      deck.className = "briefing-deck";
+      deck.appendChild(buildBriefingDirectory(slides));
+      deck.appendChild(viewer);
+      card.appendChild(deck);
+      bindBriefingJumpLinks(deck, viewer);
+      bindBriefingDirectory(deck, viewer);
       bindBriefingKeyboard(viewer);
       slides.forEach((slide, i) => {
         if (briefingSlideHtml(slide)) appendNativeBriefingSlide(viewer, slide, i);
@@ -770,9 +895,13 @@
             .catch(() => {});
         }
       });
-      requestAnimationFrame(syncAllNativeBriefingScales);
+      requestAnimationFrame(function () {
+        syncAllNativeBriefingScales();
+        updateBriefingDirectoryCurrent(deck, viewer);
+      });
       return;
     }
+    card.appendChild(viewer);
     Promise.resolve()
       .then(() => resolveBriefingSlideSources(slides))
       .then((resolved) => {
