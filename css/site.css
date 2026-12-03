@@ -3617,3 +3617,725 @@ html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-close:fo
 html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-list {
   flex: 1 1 auto;
 }
+
+
+/* ===== Positioning briefing content styles (appended; do not edit the viewing stack above) ===== */
+/* Positioning briefing content styles only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the byte-identical site.css / app.js stack. */
+
+.briefing-viewer .pos .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .pos-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+}
+
+.briefing-viewer .pos-band.is-tight {
+  gap: 12px;
+  padding: 18px 22px 18px;
+}
+
+/* —— Cards: white, 28px, title bar 5px matching title colour —— */
+.briefing-viewer .pos-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px 18px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .pos-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .pos-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .pos-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .pos-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .pos-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .pos-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .pos-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .pos-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .pos-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .pos-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .pos-card .support {
+  margin-top: 6px;
+}
+
+/* —— Short cards: do not stretch; centre in the full-width band —— */
+.briefing-viewer .pos-short-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.briefing-viewer .pos-short-row .pos-card {
+  flex: 0 0 400px;
+  width: 400px;
+  max-width: 400px;
+}
+
+.briefing-viewer .pos-short-row.is-narrow .pos-card {
+  flex: 0 0 360px;
+  width: 360px;
+  max-width: 360px;
+}
+
+.briefing-viewer .pos-card-row-3 {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+}
+
+.briefing-viewer .pos-card-row-3 .pos-card {
+  flex: 0 1 360px;
+  width: 360px;
+  max-width: 360px;
+}
+
+.briefing-viewer .pos-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+.briefing-viewer .pos-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+.briefing-viewer .pos-grid-2.is-centered {
+  justify-content: center;
+}
+
+.briefing-viewer .pos-grid-2.is-centered .pos-card {
+  max-width: 520px;
+  justify-self: center;
+  width: 100%;
+}
+
+/* —— Typography on beige (not cards). Rules/numbers use #ae9d7a —— */
+.briefing-viewer .pos-quote {
+  text-align: center;
+  padding: 4px 24px 0;
+}
+
+.briefing-viewer .pos-quote .band-label {
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .pos-quote .line {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-sentence {
+  text-align: left;
+  padding: 0 8px;
+}
+
+.briefing-viewer .pos-sentence .band-label {
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .pos-sentence .line {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-type {
+  min-width: 0;
+}
+
+.briefing-viewer .pos-type .band-label {
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .pos-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  align-items: start;
+  padding: 7px 0;
+}
+
+.briefing-viewer .pos-rule + .pos-rule {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .pos-rule .idx {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ae9d7a;
+  line-height: 1.55;
+}
+
+.briefing-viewer .pos-rule .txt {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-rule .txt strong {
+  font-weight: 700;
+}
+
+.briefing-viewer .pos-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.briefing-viewer .pos-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* —— Overview: six-pillar relationship row —— */
+.briefing-viewer .pos-overview {
+  width: 100%;
+}
+
+.briefing-viewer .pos-overview .band-label {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.briefing-viewer .pos-pillars {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  position: relative;
+}
+
+.briefing-viewer .pos-pillar {
+  --title-accent: #E25B45;
+  flex: 0 0 180px;
+  width: 180px;
+  max-width: 180px;
+  text-align: center;
+  padding: 6px 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.briefing-viewer .pos-pillar.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .pos-pillar.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .pos-pillar.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .pos-pillar.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .pos-pillar.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .pos-pillar .num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  background: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .pos-pillar .name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-pillar .out {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* —— 是／不是 typography pairs —— */
+.briefing-viewer .pos-versus {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .pos-versus-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  padding: 10px 0;
+  align-items: start;
+}
+
+.briefing-viewer .pos-versus-row + .pos-versus-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .pos-is .lbl,
+.briefing-viewer .pos-isnt .lbl {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .pos-is .txt,
+.briefing-viewer .pos-isnt .txt {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-is .txt strong,
+.briefing-viewer .pos-isnt .txt strong {
+  font-weight: 700;
+}
+
+/* —— Monetization flow —— */
+.briefing-viewer .pos-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 4px 0 2px;
+}
+
+.briefing-viewer .pos-flow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.briefing-viewer .pos-flow .step {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.briefing-viewer .pos-flow .arrow {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1;
+}
+
+.briefing-viewer .pos-hold {
+  text-align: center;
+  padding: 2px 16px 0;
+}
+
+.briefing-viewer .pos-hold .line {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-facts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px 24px;
+  width: 100%;
+}
+
+.briefing-viewer .pos-fact .lbl {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .pos-fact .txt {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* —— Old vs new typography rows —— */
+.briefing-viewer .pos-diff {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .pos-diff-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  padding: 8px 0;
+  align-items: start;
+}
+
+.briefing-viewer .pos-diff-row + .pos-diff-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .pos-diff-row .lbl {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .pos-diff-row .txt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-diff-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  padding-bottom: 6px;
+}
+
+.briefing-viewer .pos-diff-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ae9d7a;
+}
+
+/* —— Last page —— */
+.briefing-viewer .pos-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 22px 12px;
+}
+
+.briefing-viewer .pos-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  justify-content: center;
+}
+
+.briefing-viewer .pos-close-list .pos-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .pos-close-list .pos-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .pos-close-list .pos-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .pos-extra {
+  flex: 0 0 auto;
+  padding-top: 8px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .pos-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .pos-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .pos-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .pos-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .pos-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .pos-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .pos-extra-cols .point {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.briefing-viewer .pos-extra-cols .support {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.briefing-viewer .pos-log .band-label {
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .pos-log-row {
+  display: grid;
+  grid-template-columns: 150px 70px 1fr;
+  gap: 6px 12px;
+  padding: 3px 0;
+  align-items: start;
+}
+
+.briefing-viewer .pos-log-row + .pos-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .pos-log-row .when,
+.briefing-viewer .pos-log-row .ver,
+.briefing-viewer .pos-log-row .what {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.briefing-viewer .pos-log-row .when,
+.briefing-viewer .pos-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+/* —— Status typography line —— */
+.briefing-viewer .pos-status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+
+.briefing-viewer .pos-status strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* —— Portrait phone reflow —— */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos .slide-body {
+  padding-bottom: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  padding: 16px;
+  gap: 14px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-quote .line {
+  font-size: 18px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-sentence .line {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-short-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-card-row-3 {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-short-row .pos-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-short-row.is-narrow .pos-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-card-row-3 .pos-card {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-facts-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-extra-cols,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-versus-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-grid-2.is-centered .pos-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-grid-3 .pos-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-close-list .pos-card {
+  max-width: 400px;
+  width: auto;
+  justify-self: center;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-pillars {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-pillar {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 320px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-flow {
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-flow .arrow {
+  transform: rotate(90deg);
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-flow .step {
+  max-width: 280px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-rule .txt,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-is .txt,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-isnt .txt {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row .txt {
+  font-size: 14px;
+}
+
+.briefing-viewer .pos-10 .slide-lead {
+  margin-top: 6px;
+}
