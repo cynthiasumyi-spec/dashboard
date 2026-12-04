@@ -517,6 +517,14 @@
     return "";
   }
 
+  function sanitizeBriefingDataLabel(value) {
+    if (!value) return "";
+    const text = String(value);
+    if (text.length > 120) return "";
+    if (text.indexOf("<") !== -1 || text.indexOf(">") !== -1) return "";
+    return text;
+  }
+
   function sanitizeBriefingHtml(raw) {
     if (!raw) return "";
     const allowed = {
@@ -544,6 +552,11 @@
           const name = attr.name.toLowerCase();
           if (name === "class" || name === "id" || name === "title" || name === "aria-label") {
             el.setAttribute(name, attr.value);
+            return;
+          }
+          if (name === "data-label") {
+            const label = sanitizeBriefingDataLabel(attr.value);
+            if (label) el.setAttribute("data-label", label);
             return;
           }
           if (name === "style") {
