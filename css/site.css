@@ -5366,3 +5366,715 @@ html:not(.is-briefing-fullscreen) #view-login .header {
     gap: 12px;
   }
 }
+
+
+/* ===== Pricing typography briefing (appended; do not edit viewing stack, typography briefing blocks, or homepage phone reflow above) ===== */
+
+/* Pricing briefing content styles only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the byte-identical site.css / app.js stack. */
+
+.briefing-viewer .prc .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .prc-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+}
+
+.briefing-viewer .prc-band.is-tight {
+  gap: 12px;
+  padding: 16px 22px 16px;
+}
+
+/* §13: little content — centre the cluster in the full-width beige band */
+.briefing-viewer .prc-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .prc-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px 18px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .prc-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .prc-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .prc-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .prc-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .prc-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .prc-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .prc-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .prc-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .prc-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .prc-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .prc-card .support { margin-top: 6px; }
+
+/* Short cards / stacked column: same width, centred, not stretched tall */
+.briefing-viewer .prc-short-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.briefing-viewer .prc-short-row .prc-card {
+  flex: 0 0 400px;
+  width: 400px;
+  max-width: 400px;
+}
+
+.briefing-viewer .prc-card-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 14px;
+}
+
+.briefing-viewer .prc-card-stack .prc-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+}
+
+.briefing-viewer .prc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+.briefing-viewer .prc-grid-2.is-narrow {
+  flex: 0 0 auto;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .prc-cluster {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.briefing-viewer .prc-cluster .prc-grid-2.is-narrow {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.briefing-viewer .prc-01 .prc-card-stack {
+  max-width: 900px;
+  gap: 20px;
+}
+
+.briefing-viewer .prc-card .prc-flow {
+  margin: 2px 0 10px;
+  width: 100%;
+}
+
+.briefing-viewer .prc-card .prc-flow .step {
+  background: #f1eee8;
+}
+
+.briefing-viewer .prc-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px 16px;
+  width: 100%;
+}
+
+/* Typography on beige */
+.briefing-viewer .prc-type { min-width: 0; }
+.briefing-viewer .prc-type .band-label { margin-bottom: 6px; }
+
+.briefing-viewer .prc-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.briefing-viewer .prc-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .prc-status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+
+.briefing-viewer .prc-status strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Current-direction flow */
+.briefing-viewer .prc-flow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.briefing-viewer .prc-flow .step {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.briefing-viewer .prc-flow .arrow {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1;
+}
+
+/* Price / compare typography tables */
+.briefing-viewer .prc-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .prc-table-head,
+.briefing-viewer .prc-table-row {
+  display: grid;
+  gap: 8px 14px;
+  align-items: start;
+}
+
+.briefing-viewer .prc-table-head {
+  padding-bottom: 6px;
+}
+
+.briefing-viewer .prc-table-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prc-table-row {
+  padding: 7px 0;
+}
+
+.briefing-viewer .prc-table-row + .prc-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-table-row .name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.briefing-viewer .prc-table-row .cell {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .prc-table-row .cell strong {
+  font-weight: 700;
+}
+
+.briefing-viewer .prc-table.is-prices .prc-table-head,
+.briefing-viewer .prc-table.is-prices .prc-table-row {
+  grid-template-columns: 1.15fr 1.15fr 1.25fr 0.7fr 1.35fr;
+}
+
+.briefing-viewer .prc-table.is-compare .prc-table-head,
+.briefing-viewer .prc-table.is-compare .prc-table-row {
+  grid-template-columns: 1.1fr 0.9fr 0.95fr 0.95fr 1.1fr 1fr;
+}
+
+.briefing-viewer .prc-table.is-options .prc-table-head,
+.briefing-viewer .prc-table.is-options .prc-table-row {
+  grid-template-columns: 160px 90px 1fr;
+}
+
+.briefing-viewer .prc-table-row .st {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  line-height: 1.45;
+}
+
+/* Free / Pro historical matrix */
+.briefing-viewer .prc-matrix-head,
+.briefing-viewer .prc-matrix-row {
+  display: grid;
+  grid-template-columns: 140px 1.15fr 1fr;
+  gap: 8px 14px;
+  align-items: start;
+}
+
+.briefing-viewer .prc-matrix-head {
+  padding-bottom: 6px;
+}
+
+.briefing-viewer .prc-matrix-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prc-matrix-row {
+  padding: 6px 0;
+}
+
+.briefing-viewer .prc-matrix-row + .prc-matrix-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-matrix-row .name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.briefing-viewer .prc-matrix-row .cell {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Paywall typography list */
+.briefing-viewer .prc-pay-head,
+.briefing-viewer .prc-pay-row {
+  display: grid;
+  grid-template-columns: 36px 1.15fr 1.45fr;
+  gap: 6px 12px;
+  align-items: start;
+}
+
+.briefing-viewer .prc-pay-head {
+  padding-bottom: 4px;
+}
+
+.briefing-viewer .prc-pay-head span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prc-pay-row {
+  padding: 4px 0;
+}
+
+.briefing-viewer .prc-pay-row + .prc-pay-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-pay-row .idx {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ae9d7a;
+  line-height: 1.4;
+}
+
+.briefing-viewer .prc-pay-row .trig,
+.briefing-viewer .prc-pay-row .ttl {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.briefing-viewer .prc-pay-row .ttl {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Rule typography */
+.briefing-viewer .prc-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 10px;
+  align-items: start;
+  padding: 6px 0;
+}
+
+.briefing-viewer .prc-rule.is-wide {
+  grid-template-columns: 132px 1fr;
+}
+
+.briefing-viewer .prc-rule + .prc-rule {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-rule .idx {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: #ae9d7a;
+  line-height: 1.55;
+}
+
+.briefing-viewer .prc-rule .txt {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.briefing-viewer .prc-rule .txt strong { font-weight: 700; }
+
+/* Last page */
+.briefing-viewer .prc-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 22px 12px;
+}
+
+.briefing-viewer .prc-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  justify-content: center;
+}
+
+.briefing-viewer .prc-close-list .prc-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .prc-close-list .prc-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .prc-close-list .prc-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .prc-extra {
+  flex: 0 0 auto;
+  padding-top: 8px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .prc-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .prc-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prc-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .prc-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .prc-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .prc-extra-cols .point {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.briefing-viewer .prc-extra-cols .support {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.briefing-viewer .prc-log .band-label { margin-bottom: 6px; }
+
+.briefing-viewer .prc-log-row {
+  display: grid;
+  grid-template-columns: 150px 90px 1fr;
+  gap: 6px 12px;
+  padding: 3px 0;
+  align-items: start;
+}
+
+.briefing-viewer .prc-log-row + .prc-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .prc-log-row .when,
+.briefing-viewer .prc-log-row .ver,
+.briefing-viewer .prc-log-row .what {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.briefing-viewer .prc-log-row .when,
+.briefing-viewer .prc-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .prc-07 .slide-lead { margin-top: 6px; }
+
+.briefing-viewer .prc-02 .slide-lead,
+.briefing-viewer .prc-03 .slide-lead,
+.briefing-viewer .prc-04 .slide-lead,
+.briefing-viewer .prc-05 .slide-lead,
+.briefing-viewer .prc-06 .slide-lead {
+  margin-top: 4px;
+}
+
+/* —— Portrait phone reflow —— */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc .slide-body {
+  padding-bottom: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  padding: 16px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-band.is-sparse .prc-sentence,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-card-stack,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-grid-2.is-narrow,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-cluster {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-01 .prc-card-stack {
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-short-row {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-short-row .prc-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-card-stack {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: stretch;
+  gap: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-card-stack .prc-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: none;
+  align-self: stretch;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-extra-cols,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-table-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-matrix-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-matrix-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-grid-2 .prc-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-grid-3 .prc-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-close-list .prc-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-flow {
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-flow .arrow {
+  transform: rotate(90deg);
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-flow .step {
+  max-width: 280px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-rule.is-wide {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-rule .txt,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-table-row .cell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-matrix-row .cell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-row .trig,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-row .ttl {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-matrix-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-row .idx::after {
+  content: " · ";
+  font-weight: 700;
+}
