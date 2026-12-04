@@ -309,6 +309,96 @@
     }).length;
   }
 
+
+  /* Area phone directory overlay (live inject). Portrait only via CSS.
+     Classes are area-dir-*; does not use briefing-dir-* or is-briefing-reflow. */
+  let areaDirBound = false;
+
+  function isAreaPortrait() {
+    return window.innerWidth <= 700 && window.innerHeight >= window.innerWidth;
+  }
+
+  function areaView() {
+    return document.getElementById("view-area");
+  }
+
+  function setAreaDirOpen(on) {
+    const view = areaView();
+    if (!view) return;
+    view.classList.toggle("is-area-dir-open", !!on);
+    const toggle = view.querySelector(".area-dir-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+
+  function closeAreaDir() {
+    setAreaDirOpen(false);
+  }
+
+  function toggleAreaDir() {
+    const view = areaView();
+    if (!view) return;
+    setAreaDirOpen(!view.classList.contains("is-area-dir-open"));
+  }
+
+  function ensureAreaDirHead(nav) {
+    if (!nav || nav.querySelector(".area-dir-head")) return;
+    const head = document.createElement("div");
+    head.className = "area-dir-head";
+    const label = document.createElement("p");
+    label.className = "area-dir-label";
+    label.textContent = "目錄";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "area-dir-close";
+    close.textContent = "關閉";
+    close.addEventListener("click", closeAreaDir);
+    head.appendChild(label);
+    head.appendChild(close);
+    nav.insertBefore(head, nav.firstChild);
+  }
+
+  function ensureAreaDirChrome() {
+    const view = areaView();
+    if (!view) return;
+    const header = view.querySelector(".header");
+    const nav = document.getElementById("area-nav");
+    if (header && !header.querySelector(".area-dir-toggle")) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "area-dir-toggle";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "area-nav");
+      toggle.textContent = "目錄";
+      toggle.addEventListener("click", function (event) {
+        event.preventDefault();
+        toggleAreaDir();
+      });
+      header.appendChild(toggle);
+    }
+    if (!view.querySelector(":scope > .area-dir-backdrop")) {
+      const backdrop = document.createElement("div");
+      backdrop.className = "area-dir-backdrop";
+      backdrop.addEventListener("click", closeAreaDir);
+      view.insertBefore(backdrop, view.firstChild);
+    }
+    if (nav) ensureAreaDirHead(nav);
+    if (!areaDirBound) {
+      areaDirBound = true;
+      window.addEventListener("resize", function () {
+        if (!isAreaPortrait()) closeAreaDir();
+      });
+      window.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeAreaDir();
+      });
+      if (nav) {
+        nav.addEventListener("click", function (event) {
+          const link = event.target && event.target.closest ? event.target.closest("a") : null;
+          if (link) closeAreaDir();
+        });
+      }
+    }
+  }
+
   function renderAreaNav(currentArea) {
     const nav = document.getElementById("area-nav");
     nav.innerHTML = "";
@@ -324,6 +414,7 @@
       if (a.id === currentArea.id) link.classList.add("is-current");
       nav.appendChild(link);
     });
+    ensureAreaDirChrome();
   }
 
   function renderPageCard(area, page, colorIndex) {
