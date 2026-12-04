@@ -5061,3 +5061,308 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-rule .txt,
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-compare-row .cell {
   font-size: 15px;
 }
+
+
+/* ===== Homepage phone reflow and homepage-only clock (appended; do not edit viewing stack or typography briefing blocks above) ===== */
+
+/* ===== Homepage phone reflow (appended; do not edit viewing stack or typography briefing blocks above) =====
+   Preview-only stylesheet, loaded after the live site.css copy.
+   All rules are under html:not(.is-briefing-fullscreen) so typography
+   briefing canvas, 240px directory, and is-briefing-reflow stay unchanged.
+   Viewports wider than 900px keep live layout-F, plus a targeted desktop
+   fix so the 7-item trend legend stays on one line (tray bottom ~16px).
+*/
+
+/* —— Clock only on the homepage (all widths; t1466u).
+      Hide the entire .datetime block on login, gate, and area —
+      not only .time, so weekday, date, and 「香港時間」 do not remain.
+      After the login clock is gone the absolute header is empty,
+      so hide #view-login .header as well. Login card stays centred;
+      title/icon remain hidden (live already hides .header-left).
+      Do not restyle gate/area titles. Do not restyle #view-home .datetime.
+      Under html:not(.is-briefing-fullscreen) so typography briefing
+      canvas, directory, and is-briefing-reflow stay unchanged. —— */
+html:not(.is-briefing-fullscreen) #view-login .datetime,
+html:not(.is-briefing-fullscreen) #view-gate .datetime,
+html:not(.is-briefing-fullscreen) #view-area .datetime {
+  display: none;
+}
+
+html:not(.is-briefing-fullscreen) #view-login .header {
+  display: none;
+}
+
+/* —— Narrow widths (≤ 900px): lift the 1440 lock, follow the viewport.
+      Covers phone portrait and typical phone landscape (~667–932px).
+      Viewports 901px and above keep live min-width: 1440px.
+      This is conservative wrapping, not the full portrait homepage stack. —— */
+@media (max-width: 900px) {
+  html:not(.is-briefing-fullscreen),
+  html:not(.is-briefing-fullscreen) body {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #app {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) .stage,
+  html:not(.is-briefing-fullscreen) .shell,
+  html:not(.is-briefing-fullscreen) .cover {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) .shell.is-inner {
+    height: auto;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) .main {
+    padding: 20px 20px 24px;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) .session-tools {
+    position: static;
+    right: auto;
+    bottom: auto;
+    margin-top: 16px;
+    align-self: flex-end;
+  }
+
+  html:not(.is-briefing-fullscreen) .kpis,
+  html:not(.is-briefing-fullscreen) .mid {
+    flex-wrap: wrap;
+  }
+
+  html:not(.is-briefing-fullscreen) .kpis .card:first-child,
+  html:not(.is-briefing-fullscreen) .kpis .card.kpi-slim,
+  html:not(.is-briefing-fullscreen) .regions,
+  html:not(.is-briefing-fullscreen) .region-trend {
+    flex: 1 1 280px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) .todos {
+    flex: 1 1 200px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) .tray {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+  }
+
+  html:not(.is-briefing-fullscreen) .cards-row {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    justify-content: center;
+  }
+
+  /* Login: stay centred; title/icon remain hidden; clock keeps a usable inset. */
+  html:not(.is-briefing-fullscreen) #view-login .header {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .login-card {
+    width: min(400px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .shell {
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .main {
+    min-height: 0;
+  }
+}
+
+/* —— Phone portrait (≤ 700px and height ≥ width): true homepage reflow.
+      Content stacks to the screen width and the page scrolls.
+      Do not scale the 1440×900 canvas. —— */
+@media (max-width: 700px) and (orientation: portrait) {
+  html:not(.is-briefing-fullscreen) #view-home .cover {
+    height: 100px;
+    flex: 0 0 100px;
+    overflow: hidden;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .main {
+    padding: 16px 16px 28px;
+    gap: 16px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .datetime {
+    width: 100%;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .time {
+    font-size: 40px;
+    line-height: 0.95;
+    color: #E25B45;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .latest {
+    max-width: none;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .kpis,
+  html:not(.is-briefing-fullscreen) #view-home .mid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card,
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card:first-child,
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card.kpi-slim,
+  html:not(.is-briefing-fullscreen) #view-home .regions,
+  html:not(.is-briefing-fullscreen) #view-home .region-trend,
+  html:not(.is-briefing-fullscreen) #view-home .todos {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 360px;
+    align-self: center;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .tray {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+    margin-top: 4px;
+    padding: 22px 16px 16px;
+    box-sizing: border-box;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .cards-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding-top: 18px;
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .cat {
+    width: 100%;
+    max-width: 360px;
+    flex: 0 0 auto;
+    border-radius: 20px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .nobr {
+    white-space: normal;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .session-tools {
+    align-self: center;
+    width: 100%;
+    max-width: 360px;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .time {
+    font-size: 36px;
+    color: #E25B45;
+  }
+}
+
+/* —— Desktop layout-F (≥ 901px): keep the 7-item trend legend on one line
+      so the gray tray still has ~16px of white below it (tray bottom ≈ y=884).
+      Live .trend-legend wraps; with 7 labels that adds a second line and
+      eats the bottom padding. Do not change cover, time 52px, card 208px,
+      radii, the 16px gap above the tray, or colours. —— */
+@media (min-width: 901px) {
+  html:not(.is-briefing-fullscreen) #view-home .region-trend {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .region-trend .trend-legend {
+    flex-wrap: nowrap;
+    gap: 0 3px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .region-trend .trend-legend span {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+    gap: 3px;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .region-trend .trend-legend i {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .region-trend .trend-legend i.dash {
+    width: 10px;
+    flex: 0 0 10px;
+  }
+}
+
+/* —— Phone landscape (≤ 900px, not portrait): time must stay fully visible
+      and #E25B45. Do not use the portrait one-column stack. Desktop 52px
+      is unchanged (this query does not apply at ≥ 901px). —— */
+@media (max-width: 900px) and (orientation: landscape) {
+  html:not(.is-briefing-fullscreen) #view-home .time,
+  html:not(.is-briefing-fullscreen) #view-login .time {
+    font-size: 40px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #E25B45;
+    flex-shrink: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .header,
+  html:not(.is-briefing-fullscreen) #view-login .header {
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .datetime,
+  html:not(.is-briefing-fullscreen) #view-login .datetime {
+    min-width: 0;
+    flex-shrink: 0;
+    gap: 12px;
+  }
+}
