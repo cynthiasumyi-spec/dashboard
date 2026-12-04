@@ -3636,6 +3636,7 @@ html.is-briefing-fullscreen.is-briefing-reflow #view-area .briefing-dir-list {
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .pos-band.is-tight {
@@ -4282,6 +4283,8 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-close {
   flex: 0 0 auto;
   padding: 16px;
   gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
 }
 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-quote .line {
@@ -4417,6 +4420,11 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row .t
   margin-top: 6px;
 }
 
+.briefing-viewer .pos-10 .slide-body,
+.briefing-viewer .pos-10 .pos-close {
+  justify-content: flex-start;
+}
+
 
 /* ===== Premium typography briefing (appended; do not edit viewing stack or positioning block above) ===== */
 
@@ -4436,6 +4444,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row .t
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .prm-band.is-tight {
@@ -4935,6 +4944,11 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .pos-diff-row .t
 
 .briefing-viewer .prm-07 .slide-lead { margin-top: 6px; }
 
+.briefing-viewer .prm-07 .slide-body,
+.briefing-viewer .prm-07 .prm-close {
+  justify-content: flex-start;
+}
+
 /* —— Portrait phone reflow —— */
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm .slide-body {
   padding-bottom: 12px;
@@ -5386,6 +5400,7 @@ html:not(.is-briefing-fullscreen) #view-login .header {
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .prc-band.is-tight {
@@ -5934,6 +5949,11 @@ html:not(.is-briefing-fullscreen) #view-login .header {
 }
 
 .briefing-viewer .prc-07 .slide-lead { margin-top: 6px; }
+
+.briefing-viewer .prc-07 .slide-body,
+.briefing-viewer .prc-07 .prc-close {
+  justify-content: flex-start;
+}
 
 .briefing-viewer .prc-02 .slide-lead,
 .briefing-viewer .prc-03 .slide-lead,
@@ -6500,6 +6520,7 @@ html:not(.is-briefing-fullscreen) #view-area .area-dir-head {
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .mkt-band.is-tight {
@@ -6996,6 +7017,11 @@ html:not(.is-briefing-fullscreen) #view-area .area-dir-head {
 
 .briefing-viewer .mkt-09 .slide-lead { margin-top: 6px; }
 
+.briefing-viewer .mkt-09 .slide-body,
+.briefing-viewer .mkt-09 .mkt-close {
+  justify-content: flex-start;
+}
+
 /* —— Portrait phone reflow —— */
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .mkt .slide-body {
   padding-bottom: 12px;
@@ -7137,6 +7163,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .mkt-table-row .
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .mc-band.is-tight {
@@ -7720,6 +7747,11 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .mkt-table-row .
 
 .briefing-viewer .mc-11 .slide-lead { margin-top: 6px; }
 
+.briefing-viewer .mc-11 .slide-body,
+.briefing-viewer .mc-11 .mc-close {
+  justify-content: flex-start;
+}
+
 .briefing-viewer .mc-split {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -7874,6 +7906,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .mc-log-row {
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 22px;
+  justify-content: center;
 }
 
 .briefing-viewer .ml-band.is-tight {
@@ -8667,10 +8700,12 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ml .chrome-titl
    keep higher specificity on .ml-close padding/gap and stay start-aligned. */
 .briefing-viewer .ml-10 .slide-body {
   padding-bottom: 8px;
+  justify-content: flex-start;
 }
 .briefing-viewer .ml-10 .ml-close {
   gap: 6px;
   padding: 8px 22px 6px;
+  justify-content: flex-start;
 }
 .briefing-viewer .ml-10 .ml-close-list {
   gap: 8px 12px;
@@ -8719,4 +8754,643 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ml .chrome-titl
 .briefing-viewer .ml-10 .ml-log-row .ver,
 .briefing-viewer .ml-10 .ml-log-row .what {
   line-height: 1.3;
+}
+
+
+/* ===== Structured typography briefing (appended; do not edit viewing stack, typography briefing, homepage phone, pricing, area-phone, market, MiniCal, or MiniCal-likes blocks above) ===== */
+
+/* Structured briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .st .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .st-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: if the beige band is not filled, center the unstretched cluster
+     vertically (and horizontally via equal side padding / full-width children).
+     Cards keep their natural height; they are not stretched to fill leftover
+     space. Applied to every Structured st-band (slides 1–9). */
+  justify-content: center;
+}
+
+.briefing-viewer .st-band.is-tight {
+  gap: 8px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .st-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .st-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .st-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .st-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .st-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .st-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .st-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .st-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .st-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .st-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .st-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .st-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .st-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .st-grid-2 .st-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .st-grid-2 .st-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .st-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .st-grid-3 .st-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .st-grid-3 .st-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .st-grid-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 12px;
+  width: 100%;
+}
+
+.briefing-viewer .st-grid-6 .st-card {
+  padding: 12px 14px 14px;
+}
+
+.briefing-viewer .st-grid-6 .st-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .st-grid-6 .st-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .st-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.briefing-viewer .st-note + .st-note { margin-top: 4px; }
+
+.briefing-viewer .st-note.is-after { margin-top: 8px; }
+
+.briefing-viewer .st-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .st-type { min-width: 0; }
+
+/* Numbered typography rows (not cards) */
+.briefing-viewer .st-dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  width: 100%;
+}
+
+.briefing-viewer .st-dim {
+  min-width: 0;
+}
+
+.briefing-viewer .st-dim h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent, #E25B45);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .st-dim h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent, #E25B45);
+  border-radius: 2px;
+}
+
+.briefing-viewer .st-dim.is-d1 { --title-accent: #E25B45; }
+.briefing-viewer .st-dim.is-d2 { --title-accent: #F39357; }
+.briefing-viewer .st-dim.is-d3 { --title-accent: #FAC172; }
+.briefing-viewer .st-dim.is-d4 { --title-accent: #80D5C8; }
+.briefing-viewer .st-dim.is-d5 { --title-accent: #A8DC65; }
+.briefing-viewer .st-dim.is-d6 { --title-accent: #E25B45; }
+.briefing-viewer .st-dim.is-d7 { --title-accent: #F39357; }
+
+.briefing-viewer .st-dim .body {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .st-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px 10px;
+  align-items: start;
+}
+
+.briefing-viewer .st-rule + .st-rule {
+  margin-top: 6px;
+}
+
+.briefing-viewer .st-rule .idx {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  line-height: 1.45;
+}
+
+.briefing-viewer .st-rule .txt {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .st-rule .txt strong { font-weight: 700; }
+
+/* Tables */
+.briefing-viewer .st-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .st-table-head,
+.briefing-viewer .st-table-row {
+  display: grid;
+  gap: 6px 8px;
+  align-items: start;
+}
+
+.briefing-viewer .st-table-head { padding-bottom: 6px; }
+
+.briefing-viewer .st-table-head span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  line-height: 1.3;
+}
+
+.briefing-viewer .st-table-row { padding: 5px 0; }
+
+.briefing-viewer .st-table-row + .st-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .st-table-row .name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.briefing-viewer .st-table-row .cell {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .st-table-row .cell.strong { font-weight: 700; }
+
+.briefing-viewer .st-table-row .cell.is-high {
+  font-weight: 700;
+  color: #E25B45;
+}
+
+.briefing-viewer .st-table-row .cell.is-mid {
+  font-weight: 700;
+  color: #F39357;
+}
+
+.briefing-viewer .st-table-row .cell.is-low {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .st-table.is-actions .st-table-head,
+.briefing-viewer .st-table.is-actions .st-table-row {
+  grid-template-columns: 0.42fr 1.05fr 2.15fr 2.05fr 0.38fr;
+}
+
+.briefing-viewer .st-table.is-actions .st-table-head span,
+.briefing-viewer .st-table.is-actions .st-table-row .name,
+.briefing-viewer .st-table.is-actions .st-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .st-table.is-actions .st-table-row { padding: 4px 0; }
+
+.briefing-viewer .st-table.is-timeline .st-table-head,
+.briefing-viewer .st-table.is-timeline .st-table-row {
+  grid-template-columns: 0.85fr 1.45fr 2.1fr 0.45fr;
+}
+
+.briefing-viewer .st-table.is-timeline .st-table-head span,
+.briefing-viewer .st-table.is-timeline .st-table-row .name,
+.briefing-viewer .st-table.is-timeline .st-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .st-table.is-timeline .st-table-row { padding: 4px 0; }
+
+.briefing-viewer .st-table.is-price .st-table-head,
+.briefing-viewer .st-table.is-price .st-table-row {
+  grid-template-columns: 0.7fr 1fr 1.05fr 0.9fr 1.05fr;
+}
+
+.briefing-viewer .st-table.is-price .st-table-head span,
+.briefing-viewer .st-table.is-price .st-table-row .name,
+.briefing-viewer .st-table.is-price .st-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .st-table.is-price .st-table-row { padding: 4px 0; }
+
+.briefing-viewer .st-table.is-store .st-table-head,
+.briefing-viewer .st-table.is-store .st-table-row {
+  grid-template-columns: 0.7fr 1.5fr 1.7fr 0.55fr;
+}
+
+.briefing-viewer .st-table.is-store .st-table-head span,
+.briefing-viewer .st-table.is-store .st-table-row .name,
+.briefing-viewer .st-table.is-store .st-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .st-table.is-store .st-table-row { padding: 4px 0; }
+
+.briefing-viewer .st-table.is-compact .st-table-row { padding: 3px 0; }
+
+.briefing-viewer .st-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.briefing-viewer .st-split.is-even {
+  grid-template-columns: 1fr 1fr;
+}
+
+.briefing-viewer .st-subh {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+/* Last page */
+.briefing-viewer .st-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 22px 6px;
+}
+
+.briefing-viewer .st-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .st-close-list .st-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .st-close-list .st-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .st-close-list .st-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .st-close-list .st-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .st-extra {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .st-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .st-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .st-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .st-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .st-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .st-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .st-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .st-extra-cols .support {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.briefing-viewer .st-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .st-log-row {
+  display: grid;
+  grid-template-columns: 150px 70px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .st-log-row + .st-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .st-log-row .when,
+.briefing-viewer .st-log-row .ver,
+.briefing-viewer .st-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .st-log-row .when,
+.briefing-viewer .st-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .st-02 .slide-lead,
+.briefing-viewer .st-03 .slide-lead,
+.briefing-viewer .st-04 .slide-lead,
+.briefing-viewer .st-05 .slide-lead,
+.briefing-viewer .st-06 .slide-lead,
+.briefing-viewer .st-07 .slide-lead,
+.briefing-viewer .st-08 .slide-lead,
+.briefing-viewer .st-09 .slide-lead,
+.briefing-viewer .st-10 .slide-lead {
+  margin-top: 4px;
+}
+
+/* Last-slide footer clearance (D3): keep changelog above the 856–900 footer.
+   Do not shrink-center this already-full page. */
+.briefing-viewer .st-10 .slide-body,
+.briefing-viewer .st-10 .st-close {
+  justify-content: flex-start;
+}
+.briefing-viewer .st-10 .slide-body {
+  padding-bottom: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st .slide-body {
+  padding-bottom: 12px;
+}
+
+/* §13 / §11: phone portrait must not force vertical centering.
+   Dense pages must still scroll from the top; the band shrinks to content
+   (flex: 0 0 auto) and stays start-aligned. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  padding: 16px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-6,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-dim-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-split,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-extra-cols {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-2 .st-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-3 .st-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-grid-6 .st-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-close-list .st-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-split > div,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-type,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-dim,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table {
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-row .cell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-row .name,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-dim .body {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-table-row .cell::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .st-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
 }
