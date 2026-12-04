@@ -6078,3 +6078,405 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prc-pay-row .id
   content: " · ";
   font-weight: 700;
 }
+
+
+/* ===== Area / other-page phone reflow (appended; do not edit viewing stack, typography briefing, homepage phone, or pricing blocks above) ===== */
+
+/* ===== Area / login / gate phone reflow (appended; do not edit viewing stack
+   or typography briefing blocks in the live site.css copy above) =====
+   Preview-only stylesheet, loaded after the live site.css copy.
+   All rules are under html:not(.is-briefing-fullscreen) so typography
+   briefing canvas, 240px directory, and is-briefing-reflow stay unchanged.
+   Do not restyle #view-home. Desktop (≥ 901px) keeps the live left
+   directory + page-card grid; no new stack.
+   The 「目錄」button, backdrop, and panel head are preview-only markup
+   injected by js/preview-state.js. They stay hidden except on phone
+   portrait. Class names are area-dir-*, not briefing-dir-*. Opening
+   the area directory does not set is-briefing-reflow.
+*/
+
+/* Injected chrome is hidden at all widths until the portrait query. */
+html:not(.is-briefing-fullscreen) #view-area .area-dir-toggle,
+html:not(.is-briefing-fullscreen) #view-area .area-dir-backdrop,
+html:not(.is-briefing-fullscreen) #view-area .area-dir-head {
+  display: none;
+}
+
+/* —— Narrow widths (≤ 900px): the 1440 lock is already lifted in live CSS.
+      Follow the viewport. This is conservative wrapping for login, gate,
+      and area pages — not the portrait one-column stack. —— */
+@media (max-width: 900px) {
+  html:not(.is-briefing-fullscreen) #view-login .shell,
+  html:not(.is-briefing-fullscreen) #view-gate .shell {
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .main,
+  html:not(.is-briefing-fullscreen) #view-gate .main {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .login-card {
+    width: min(400px, 100%);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .header {
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .header h1 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .gate-msg {
+    width: min(480px, 100%);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .header {
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .header h1,
+  html:not(.is-briefing-fullscreen) #view-area .header h1 a {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-body {
+    grid-template-columns: minmax(148px, 200px) minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-nav,
+  html:not(.is-briefing-fullscreen) #view-area .area-main {
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-nav a {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-cards {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-card,
+  html:not(.is-briefing-fullscreen) #view-area .page-card-title,
+  html:not(.is-briefing-fullscreen) #view-area .area-main h2 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-break: strict;
+  }
+}
+
+/* —— Phone landscape (≤ 900px, not portrait): keep a side directory +
+      wrapping cards. Do not use the portrait one-column stack or the
+      「目錄」overlay. Titles must wrap, not clip. —— */
+@media (max-width: 900px) and (orientation: landscape) {
+  html:not(.is-briefing-fullscreen) #view-login .main {
+    justify-content: safe center;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-body {
+    grid-template-columns: minmax(148px, 184px) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-cards {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+/* —— Phone portrait (≤ 700px and height ≥ width): true single-column
+      reflow for area, login, and gate. Content follows the screen and
+      the page scrolls. Do not scale the 1440×900 canvas. Do not force
+      vertical centering that would break inner scroll. —— */
+@media (max-width: 700px) and (orientation: portrait) {
+  html:not(.is-briefing-fullscreen) #view-login .cover,
+  html:not(.is-briefing-fullscreen) #view-gate .cover,
+  html:not(.is-briefing-fullscreen) #view-area .cover {
+    height: 100px;
+    flex: 0 0 100px;
+    overflow: hidden;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .main,
+  html:not(.is-briefing-fullscreen) #view-gate .main,
+  html:not(.is-briefing-fullscreen) #view-area .main {
+    padding: 16px 16px 28px;
+    gap: 16px;
+  }
+
+  /* Login: card stays centred; icon and title stay hidden (live +
+     existing clock-off rule already hides the header). Allow the
+     page to scroll if the card is taller than the screen. */
+  html:not(.is-briefing-fullscreen) #view-login .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .main {
+    justify-content: safe center;
+    align-items: center;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-login .login-card {
+    width: 100%;
+    max-width: 360px;
+    margin: 0;
+  }
+
+  /* Gate: title remains; no clock; message stays readable and can scroll. */
+  html:not(.is-briefing-fullscreen) #view-gate .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .header {
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .gate-msg {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 8px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Area directory: no persistent left column. Cards stack. 「目錄」
+     opens the section list as an overlay (same idea as briefings,
+     but this is the area nav — not is-briefing-reflow). */
+  html:not(.is-briefing-fullscreen) #view-area .shell,
+  html:not(.is-briefing-fullscreen) #view-area .shell.is-inner {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .header-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .header h1 {
+    font-size: 22px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+    align-items: stretch;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-main h2 {
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-card {
+    width: 100%;
+    max-width: 360px;
+    flex: 0 0 auto;
+    border-radius: 20px;
+    box-sizing: border-box;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .page-body,
+  html:not(.is-briefing-fullscreen) #view-area .decision-list,
+  html:not(.is-briefing-fullscreen) #view-area .note,
+  html:not(.is-briefing-fullscreen) #view-area .ext-link {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .session-tools {
+    align-self: center;
+    width: 100%;
+    max-width: 360px;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-gate .session-tools,
+  html:not(.is-briefing-fullscreen) #view-gate .gate-msg .session-tools {
+    justify-content: flex-start;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  /* 「目錄」control — top right, same typography and 28px radius as
+     the briefing portrait control, but scoped to area pages only. */
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+    margin: 0;
+    margin-left: auto;
+    padding: 8px 14px;
+    font-family: var(--font);
+    font-synthesis: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-toggle:hover,
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-toggle:focus-visible {
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-toggle:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 31;
+    background: rgba(40, 40, 36, 0.16);
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* The existing #area-nav becomes the overlay list when open.
+     It is not a persistent left column in this query. */
+  html:not(.is-briefing-fullscreen) #view-area .area-nav {
+    display: none;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area.is-area-dir-open .area-dir-backdrop {
+    display: block;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area.is-area-dir-open .area-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top, 0px));
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    max-height: calc(100% - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    z-index: 32;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 16px 16px 20px;
+    gap: 2px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area.is-area-dir-open .area-dir-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex: 0 0 auto;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-close {
+    font-family: var(--font);
+    font-synthesis: none;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.12s ease;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-close:hover,
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-close:focus-visible {
+    color: var(--ink);
+  }
+
+  html:not(.is-briefing-fullscreen) #view-area .area-dir-close:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
+}
