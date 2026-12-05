@@ -654,8 +654,9 @@
       if (briefingReflowViewport(size)) {
         frame.style.width = "";
         frame.style.height = "";
-        slide.style.transform = "";
+        slide.style.transform = "none";
         slide.style.transformOrigin = "";
+        slide.style.zoom = "1";
         return;
       }
       const stage = briefingStageSize(size);
@@ -663,16 +664,18 @@
       if (!scale || !isFinite(scale)) return;
       frame.style.width = (1440 * scale) + "px";
       frame.style.height = (900 * scale) + "px";
-      slide.style.transform = "scale(" + scale + ")";
-      slide.style.transformOrigin = "top left";
+      slide.style.transform = "none";
+      slide.style.transformOrigin = "";
+      slide.style.zoom = String(scale);
       return;
     }
     frame.style.width = "";
     frame.style.height = "";
     const width = frame.clientWidth;
     if (!width) return;
-    slide.style.transform = "scale(" + (width / 1440) + ")";
-    slide.style.transformOrigin = "top left";
+    slide.style.transform = "none";
+    slide.style.transformOrigin = "";
+    slide.style.zoom = String(width / 1440);
   }
 
   function syncAllNativeBriefingScales() {
