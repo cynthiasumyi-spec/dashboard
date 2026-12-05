@@ -10086,3 +10086,890 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tt-log-row {
   grid-template-columns: 1fr;
   gap: 2px;
 }
+/* Widgets briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .wg .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .wg-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: if the beige band is not filled, center the unstretched cluster
+     vertically (and horizontally via equal side padding / full-width children).
+     Cards keep their natural height; they are not stretched to fill leftover
+     space. Applied to every Widgets wg-band (slides 1–9). */
+  justify-content: center;
+}
+
+.briefing-viewer .wg-band.is-tight {
+  gap: 8px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .wg-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .wg-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .wg-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .wg-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .wg-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .wg-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .wg-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .wg-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .wg-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .wg-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .wg-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .wg-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .wg-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .wg-grid-2 .wg-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .wg-grid-2 .wg-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .wg-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .wg-grid-3 .wg-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .wg-grid-3 .wg-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .wg-grid-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 12px;
+  width: 100%;
+}
+
+.briefing-viewer .wg-grid-6 .wg-card {
+  padding: 12px 14px 14px;
+}
+
+.briefing-viewer .wg-grid-6 .wg-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .wg-grid-6 .wg-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .wg-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.briefing-viewer .wg-note + .wg-note { margin-top: 4px; }
+
+.briefing-viewer .wg-note.is-after { margin-top: 8px; }
+
+.briefing-viewer .wg-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .wg-type { min-width: 0; }
+
+/* Numbered typography rows (not cards) */
+.briefing-viewer .wg-dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  width: 100%;
+}
+
+.briefing-viewer .wg-dim {
+  min-width: 0;
+}
+
+.briefing-viewer .wg-dim h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent, #E25B45);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .wg-dim h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent, #E25B45);
+  border-radius: 2px;
+}
+
+.briefing-viewer .wg-dim.is-d1 { --title-accent: #E25B45; }
+.briefing-viewer .wg-dim.is-d2 { --title-accent: #F39357; }
+.briefing-viewer .wg-dim.is-d3 { --title-accent: #FAC172; }
+.briefing-viewer .wg-dim.is-d4 { --title-accent: #80D5C8; }
+.briefing-viewer .wg-dim.is-d5 { --title-accent: #A8DC65; }
+.briefing-viewer .wg-dim.is-d6 { --title-accent: #E25B45; }
+.briefing-viewer .wg-dim.is-d7 { --title-accent: #F39357; }
+
+.briefing-viewer .wg-dim .body {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .wg-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px 10px;
+  align-items: start;
+}
+
+.briefing-viewer .wg-rule + .wg-rule {
+  margin-top: 6px;
+}
+
+.briefing-viewer .wg-rule .idx {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  line-height: 1.45;
+}
+
+.briefing-viewer .wg-rule .txt {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .wg-rule .txt strong { font-weight: 700; }
+
+/* Tables */
+.briefing-viewer .wg-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .wg-table-head,
+.briefing-viewer .wg-table-row {
+  display: grid;
+  gap: 6px 8px;
+  align-items: start;
+}
+
+.briefing-viewer .wg-table-head { padding-bottom: 6px; }
+
+.briefing-viewer .wg-table-head span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  line-height: 1.3;
+}
+
+.briefing-viewer .wg-table-row { padding: 5px 0; }
+
+.briefing-viewer .wg-table-row + .wg-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .wg-table-row .name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.briefing-viewer .wg-table-row .cell {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .wg-table-row .cell.strong { font-weight: 700; }
+
+.briefing-viewer .wg-table-row .cell.is-high {
+  font-weight: 700;
+  color: #E25B45;
+}
+
+.briefing-viewer .wg-table-row .cell.is-mid {
+  font-weight: 700;
+  color: #F39357;
+}
+
+.briefing-viewer .wg-table-row .cell.is-low {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .wg-table.is-actions .wg-table-head,
+.briefing-viewer .wg-table.is-actions .wg-table-row {
+  grid-template-columns: 0.42fr 1.05fr 2.15fr 2.05fr 0.38fr;
+}
+
+.briefing-viewer .wg-table.is-actions .wg-table-head span,
+.briefing-viewer .wg-table.is-actions .wg-table-row .name,
+.briefing-viewer .wg-table.is-actions .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-actions .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-table.is-timeline .wg-table-head,
+.briefing-viewer .wg-table.is-timeline .wg-table-row {
+  grid-template-columns: 0.85fr 1.45fr 2.1fr 0.45fr;
+}
+
+.briefing-viewer .wg-table.is-timeline .wg-table-head span,
+.briefing-viewer .wg-table.is-timeline .wg-table-row .name,
+.briefing-viewer .wg-table.is-timeline .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-timeline .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-table.is-price .wg-table-head,
+.briefing-viewer .wg-table.is-price .wg-table-row {
+  grid-template-columns: 0.7fr 1fr 1.05fr 0.9fr 1.05fr;
+}
+
+.briefing-viewer .wg-table.is-price .wg-table-head span,
+.briefing-viewer .wg-table.is-price .wg-table-row .name,
+.briefing-viewer .wg-table.is-price .wg-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-price .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-table.is-store .wg-table-head,
+.briefing-viewer .wg-table.is-store .wg-table-row {
+  grid-template-columns: 0.7fr 1.5fr 1.7fr 0.55fr;
+}
+
+.briefing-viewer .wg-table.is-store .wg-table-head span,
+.briefing-viewer .wg-table.is-store .wg-table-row .name,
+.briefing-viewer .wg-table.is-store .wg-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-store .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-table.is-compact .wg-table-row { padding: 3px 0; }
+
+
+.briefing-viewer .wg-table.is-steps .wg-table-head,
+.briefing-viewer .wg-table.is-steps .wg-table-row {
+  grid-template-columns: 0.28fr 0.9fr 2.15fr 1.75fr 0.4fr;
+}
+
+.briefing-viewer .wg-table.is-steps .wg-table-head span,
+.briefing-viewer .wg-table.is-steps .wg-table-row .name,
+.briefing-viewer .wg-table.is-steps .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-steps .wg-table-row { padding: 3px 0; }
+
+.briefing-viewer .wg-table.is-feature .wg-table-head,
+.briefing-viewer .wg-table.is-feature .wg-table-row {
+  grid-template-columns: 1.6fr 0.7fr 0.7fr;
+}
+
+.briefing-viewer .wg-table.is-feature .wg-table-head span,
+.briefing-viewer .wg-table.is-feature .wg-table-row .name,
+.briefing-viewer .wg-table.is-feature .wg-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-compare .wg-table-head,
+.briefing-viewer .wg-table.is-compare .wg-table-row {
+  grid-template-columns: 0.7fr 1.2fr 1.2fr;
+}
+
+.briefing-viewer .wg-table.is-compare .wg-table-head span,
+.briefing-viewer .wg-table.is-compare .wg-table-row .name,
+.briefing-viewer .wg-table.is-compare .wg-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-shots .wg-table-head,
+.briefing-viewer .wg-table.is-shots .wg-table-row {
+  grid-template-columns: 0.28fr 1.4fr 1.4fr;
+}
+
+.briefing-viewer .wg-table.is-shots .wg-table-head span,
+.briefing-viewer .wg-table.is-shots .wg-table-row .name,
+.briefing-viewer .wg-table.is-shots .wg-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+
+
+
+.briefing-viewer .wg-table.is-surface .wg-table-head,
+.briefing-viewer .wg-table.is-surface .wg-table-row {
+  grid-template-columns: 0.85fr 1.35fr 1.15fr 0.8fr 1fr 1fr 0.7fr;
+}
+
+.briefing-viewer .wg-table.is-surface .wg-table-head span,
+.briefing-viewer .wg-table.is-surface .wg-table-row .name,
+.briefing-viewer .wg-table.is-surface .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-surface .wg-table-row { padding: 3px 0; }
+
+.briefing-viewer .wg-table.is-interact .wg-table-head,
+.briefing-viewer .wg-table.is-interact .wg-table-row {
+  grid-template-columns: 0.85fr 1.3fr 1.7fr;
+}
+
+.briefing-viewer .wg-table.is-interact .wg-table-head span,
+.briefing-viewer .wg-table.is-interact .wg-table-row .name,
+.briefing-viewer .wg-table.is-interact .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-interact .wg-table-row { padding: 3px 0; }
+
+.briefing-viewer .wg-table.is-priority .wg-table-head,
+.briefing-viewer .wg-table.is-priority .wg-table-row {
+  grid-template-columns: 0.32fr 0.95fr 1.7fr 1.85fr 0.55fr;
+}
+
+.briefing-viewer .wg-table.is-priority .wg-table-head span,
+.briefing-viewer .wg-table.is-priority .wg-table-row .name,
+.briefing-viewer .wg-table.is-priority .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-priority .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-table.is-inventory .wg-table-head,
+.briefing-viewer .wg-table.is-inventory .wg-table-row {
+  grid-template-columns: 0.9fr 0.85fr 1.6fr 1.15fr 0.95fr;
+}
+
+.briefing-viewer .wg-table.is-inventory .wg-table-head span,
+.briefing-viewer .wg-table.is-inventory .wg-table-row .name,
+.briefing-viewer .wg-table.is-inventory .wg-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-table.is-inventory .wg-table-row { padding: 4px 0; }
+
+.briefing-viewer .wg-log-row.is-plain {
+  grid-template-columns: 150px 1fr;
+}
+
+.briefing-viewer .wg-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.briefing-viewer .wg-split.is-even {
+  grid-template-columns: 1fr 1fr;
+}
+
+.briefing-viewer .wg-subh {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+/* Last page */
+.briefing-viewer .wg-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 22px 6px;
+}
+
+.briefing-viewer .wg-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .wg-close-list .wg-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .wg-close-list .wg-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .wg-close-list .wg-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .wg-close-list .wg-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .wg-extra {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .wg-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .wg-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .wg-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .wg-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .wg-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .wg-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .wg-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .wg-extra-cols .support {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.briefing-viewer .wg-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .wg-log-row {
+  display: grid;
+  grid-template-columns: 150px 70px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .wg-log-row + .wg-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .wg-log-row .when,
+.briefing-viewer .wg-log-row .ver,
+.briefing-viewer .wg-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .wg-log-row .when,
+.briefing-viewer .wg-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .wg-02 .slide-lead,
+.briefing-viewer .wg-03 .slide-lead,
+.briefing-viewer .wg-04 .slide-lead,
+.briefing-viewer .wg-05 .slide-lead,
+.briefing-viewer .wg-06 .slide-lead,
+.briefing-viewer .wg-07 .slide-lead,
+.briefing-viewer .wg-08 .slide-lead,
+.briefing-viewer .wg-09 .slide-lead,
+.briefing-viewer .wg-10 .slide-lead {
+  margin-top: 4px;
+}
+
+/* Slide 05 lead: 15px and 18px both smeared under official
+   transform: scale(7/6), even with 八 and grayscale AA. The 32px
+   title on the same slide stays crisp, so raise this lead to 24px
+   (paints at 28 device pixels, an integer at scale 7/6). Keep
+   源泉圓體 first. font-kerning/palt off in isolation (earlier rounds
+   combined this with letter-spacing, which made ghosting worse).
+   Do not add letter-spacing, per-glyph spans, or an extra transform.
+   Wording stays 必選八款，另加… */
+/* 24px + 源泉圓體 + zoom still left 選 overflowing into 八, and
+   款 counters clogged. letter-spacing is safe now that desktop
+   scale uses zoom, not transform: scale() (earlier letter-spacing
+   under transform caused ghost stems). 0.1em should still fit
+   on one official desktop line. */
+.briefing-viewer .wg-05 .slide-lead {
+  font-family: "源泉圓體", "Nunito", sans-serif;
+  font-size: 24px;
+  font-kerning: none;
+  font-feature-settings: "kern" 0, "palt" 0;
+  letter-spacing: 0.1em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desktop gray-band overflow fix (Cynthia t1472u / rev7):
+   Slide 05 packs two 10-row tables into one fixed 1440×900 band.
+   The band is flex:1 1 auto; min-height:0 inside overflow:hidden slide,
+   so content taller than the remaining beige paints onto page-white.
+   Tighten typography/spacing on .wg-05 only — do not drop rows, split
+   slides, or change copy. Filled table page uses flex-start (not §13
+   shrink-centering). */
+.briefing-viewer .wg-05 .wg-band,
+.briefing-viewer .wg-05 .wg-band.is-tight {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 8px 20px 10px;
+}
+
+.briefing-viewer .wg-05 .wg-subh {
+  font-size: 12px;
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .wg-05 .wg-table.is-surface .wg-table-head,
+.briefing-viewer .wg-05 .wg-table.is-interact .wg-table-head {
+  padding-bottom: 2px;
+}
+
+.briefing-viewer .wg-05 .wg-table.is-surface .wg-table-row,
+.briefing-viewer .wg-05 .wg-table.is-interact .wg-table-row {
+  padding: 1px 0;
+}
+
+.briefing-viewer .wg-05 .wg-table.is-surface .wg-table-head span,
+.briefing-viewer .wg-05 .wg-table.is-surface .wg-table-row .name,
+.briefing-viewer .wg-05 .wg-table.is-surface .wg-table-row .cell,
+.briefing-viewer .wg-05 .wg-table.is-interact .wg-table-head span,
+.briefing-viewer .wg-05 .wg-table.is-interact .wg-table-row .name,
+.briefing-viewer .wg-05 .wg-table.is-interact .wg-table-row .cell {
+  font-size: 10px;
+  line-height: 1.22;
+}
+
+/* Slide 03 / 09: long notes + tables can likewise overrun the beige
+   on the fixed desktop canvas. Tighten only spacing/type — no copy cuts. */
+.briefing-viewer .wg-03 .wg-band.is-tight,
+.briefing-viewer .wg-09 .wg-band.is-tight {
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 10px 20px 10px;
+}
+
+.briefing-viewer .wg-03 .wg-subh {
+  font-size: 12px;
+  margin: 2px 0 2px;
+}
+
+.briefing-viewer .wg-03 .wg-note,
+.briefing-viewer .wg-09 .wg-note {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .wg-03 .wg-note + .wg-note,
+.briefing-viewer .wg-09 .wg-note + .wg-note {
+  margin-top: 2px;
+}
+
+.briefing-viewer .wg-03 .wg-rule + .wg-rule {
+  margin-top: 3px;
+}
+
+.briefing-viewer .wg-03 .wg-table.is-priority .wg-table-row,
+.briefing-viewer .wg-09 .wg-table.is-inventory .wg-table-row {
+  padding: 2px 0;
+}
+
+.briefing-viewer .wg-03 .wg-table.is-priority .wg-table-head span,
+.briefing-viewer .wg-03 .wg-table.is-priority .wg-table-row .name,
+.briefing-viewer .wg-03 .wg-table.is-priority .wg-table-row .cell,
+.briefing-viewer .wg-09 .wg-table.is-inventory .wg-table-head span,
+.briefing-viewer .wg-09 .wg-table.is-inventory .wg-table-row .name,
+.briefing-viewer .wg-09 .wg-table.is-inventory .wg-table-row .cell {
+  font-size: 10px;
+  line-height: 1.28;
+}
+
+
+
+/* Last-slide footer clearance (D3): keep changelog above the 856–900 footer.
+   Do not shrink-center this already-full page. */
+.briefing-viewer .wg-10 .slide-body,
+.briefing-viewer .wg-10 .wg-close {
+  justify-content: flex-start;
+}
+.briefing-viewer .wg-10 .slide-body {
+  padding-bottom: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg .slide-body {
+  padding-bottom: 12px;
+}
+
+/* §13 / §11: phone portrait must not force vertical centering.
+   Dense pages must still scroll from the top; the band shrinks to content
+   (flex: 0 0 auto) and stays start-aligned. */
+/* Phone gray-band growth (Cynthia t1472u / rev7 phone 02):
+   Base .wg-band uses flex:1 1 auto; min-height:0 for desktop §13. On
+   portrait reflow that min-height:0 let the beige box stay viewport-
+   capped while stacked table rows kept painting, so the last lines of
+   P2 sat on page-white below the rounded gray. Force the band (and its
+   tables/rows) to size to content, never shrink, and keep overflow
+   visible; denser pages still scroll on .slide (overflow-y: auto).
+   Extra bottom padding keeps the last ink above the 28px corner curve. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-height: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 16px 22px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-head {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-height: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-6,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-dim-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-split,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-extra-cols {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-2 .wg-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-3 .wg-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-grid-6 .wg-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-close-list .wg-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-split > div,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-type,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-dim,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table {
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-row .cell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-row .name,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-dim .body {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-table-row .cell::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .wg-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
