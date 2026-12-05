@@ -13634,10 +13634,10 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-log-row {
   margin-top: 4px;
 }
 
-/* This pack's slide 04 is 待辦 timeline (is-dense). Do not keep leftover
-   competitor/widget rules that forced a 24px letter-spaced lead or
-   centered a dense band. Default lead sizing and .tl-band.is-dense
-   (flex-start, overflow-y auto) apply. Slide 05 is 其後工作 / flex-start. */
+/* Slide 04 待辦: the gray band is no longer packed as is-dense.
+   Desktop uses default band spacing and §13 centering (t1494u).
+   Rail dots sit fully above the track, not overlapping it (t1493u).
+   Slide 05 is 其後工作 / flex-start. Phone reflow stays top-aligned. */
 
 /* Slide 03 in this pack is two growth cards with leftover beige: keep
    default §13 centering. Last-page .tl-09 tightening (if a band is used)
@@ -13826,10 +13826,10 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 
 /* Dense overview / status pages may scroll inside the beige band on desktop. */
 .briefing-viewer .tl-band.is-dense {
-  justify-content: flex-start;
+  justify-content: center;
   overflow-y: auto;
-  gap: 8px;
-  padding: 12px 22px 12px;
+  gap: 16px;
+  padding: 20px 24px 22px;
 }
 
 .briefing-viewer .tl-01 .slide-lead,
@@ -13960,7 +13960,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 }
 
 .briefing-viewer .tl-band.is-dense {
-  justify-content: flex-start;
+  justify-content: center;
   overflow-y: auto;
 }
 
@@ -13978,7 +13978,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 }
 
 .briefing-viewer .tl-band.is-dense {
-  justify-content: flex-start;
+  justify-content: center;
   overflow-y: auto;
 }
 
@@ -14006,7 +14006,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 .briefing-viewer .tl-rail {
   position: relative;
   width: 100%;
-  padding: 2px 4px 10px;
+  padding: 4px 4px 12px;
   flex: 0 0 auto;
 }
 
@@ -14014,7 +14014,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
   position: absolute;
   left: 6%;
   right: 6%;
-  top: 14px;
+  top: 24px;
   height: 2px;
   background: #ae9d7a;
   border-radius: 2px;
@@ -14046,13 +14046,17 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 .briefing-viewer .tl-rail-step.is-c5 { --title-accent: #A8DC65; }
 
 .briefing-viewer .tl-rail-step .dot {
+  display: block;
   width: 14px;
   height: 14px;
+  flex: 0 0 14px;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
   border-radius: 50%;
   background: var(--title-accent);
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 2px #ae9d7a;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 
 .briefing-viewer .tl-rail-step .num {
@@ -14084,7 +14088,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 .briefing-viewer .tl-stages {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
   width: 100%;
   align-items: start;
 }
@@ -14235,9 +14239,18 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-log-row {
 }
 
 .briefing-viewer .tl-04 .tl-note.is-after {
-  margin-top: 6px;
+  margin-top: 0;
   font-size: 11px;
   line-height: 1.4;
+}
+
+/* t1493u / t1494u: 待辦 gray band is spaced and §13-centered;
+   rail markers sit fully above the track. Phone reflow stays top-aligned. */
+.briefing-viewer .tl-04 .tl-band.is-dense {
+  justify-content: center;
+  overflow-y: auto;
+  gap: 16px;
+  padding: 20px 24px 22px;
 }
 
 .briefing-viewer .tl-05 .slide-body,
@@ -14280,7 +14293,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-rail-step {
 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-rail-step .dot {
   margin-bottom: 0;
-  flex: 0 0 auto;
+  flex: 0 0 14px;
 }
 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .tl-stages .tl-card {
