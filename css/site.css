@@ -2888,7 +2888,17 @@ html.is-briefing-fullscreen #view-area .area-nav,
 html.is-briefing-fullscreen #view-area .session-tools,
 html.is-briefing-fullscreen #view-area .area-main > h2,
 html.is-briefing-fullscreen #view-area .area-main > .ext-link,
-html.is-briefing-fullscreen #view-area .area-main > .page-body {
+html.is-briefing-fullscreen #view-area .area-main > .page-body,
+html.is-briefing-fullscreen #view-area .area-main > .page-cards,
+html.is-briefing-fullscreen #view-area .area-main > .decision-list,
+html.is-briefing-fullscreen #view-area .area-main > .note {
+  display: none;
+}
+/* Parent reports (e.g. 競品) render child .page-cards above the briefing.
+   Hide every area-main sibling except the briefing deck/viewer so the
+   typography briefing can fill the viewport. .briefing-viewer may be
+   nested in .briefing-deck, so do not hide the deck. */
+html.is-briefing-fullscreen #view-area .area-main > :not(.briefing-deck):not(.briefing-viewer) {
   display: none;
 }
 html.is-briefing-fullscreen #view-area .main {
@@ -11943,4 +11953,1037 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ai-log-row {
 .briefing-viewer .ai-strike {
   text-decoration: line-through;
   color: var(--muted);
+}
+/* Competitors parent briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .cp .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .cp-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: if the beige band is not filled, center the unstretched cluster
+     vertically (and horizontally via equal side padding / full-width children).
+     Cards keep their natural height; they are not stretched to fill leftover
+     space. Applied to every competitors cp-band (slides 1–9). */
+  justify-content: center;
+}
+
+.briefing-viewer .cp-band.is-tight {
+  gap: 8px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .cp-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .cp-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .cp-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .cp-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .cp-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .cp-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .cp-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .cp-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .cp-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .cp-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .cp-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .cp-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .cp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .cp-grid-2 .cp-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .cp-grid-2 .cp-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .cp-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .cp-grid-3 .cp-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .cp-grid-3 .cp-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .cp-grid-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 12px;
+  width: 100%;
+}
+
+.briefing-viewer .cp-grid-6 .cp-card {
+  padding: 12px 14px 14px;
+}
+
+.briefing-viewer .cp-grid-6 .cp-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .cp-grid-6 .cp-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .cp-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.briefing-viewer .cp-note + .cp-note { margin-top: 4px; }
+
+.briefing-viewer .cp-note.is-after { margin-top: 8px; }
+
+.briefing-viewer .cp-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .cp-type { min-width: 0; }
+
+/* Numbered typography rows (not cards) */
+.briefing-viewer .cp-dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+  width: 100%;
+}
+
+.briefing-viewer .cp-dim {
+  min-width: 0;
+}
+
+.briefing-viewer .cp-dim h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent, #E25B45);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .cp-dim h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent, #E25B45);
+  border-radius: 2px;
+}
+
+.briefing-viewer .cp-dim.is-d1 { --title-accent: #E25B45; }
+.briefing-viewer .cp-dim.is-d2 { --title-accent: #F39357; }
+.briefing-viewer .cp-dim.is-d3 { --title-accent: #FAC172; }
+.briefing-viewer .cp-dim.is-d4 { --title-accent: #80D5C8; }
+.briefing-viewer .cp-dim.is-d5 { --title-accent: #A8DC65; }
+.briefing-viewer .cp-dim.is-d6 { --title-accent: #E25B45; }
+.briefing-viewer .cp-dim.is-d7 { --title-accent: #F39357; }
+
+.briefing-viewer .cp-dim .body {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .cp-rule {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px 10px;
+  align-items: start;
+}
+
+.briefing-viewer .cp-rule + .cp-rule {
+  margin-top: 6px;
+}
+
+.briefing-viewer .cp-rule .idx {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  line-height: 1.45;
+}
+
+.briefing-viewer .cp-rule .txt {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .cp-rule .txt strong { font-weight: 700; }
+
+/* Tables */
+.briefing-viewer .cp-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.briefing-viewer .cp-table-head,
+.briefing-viewer .cp-table-row {
+  display: grid;
+  gap: 6px 8px;
+  align-items: start;
+}
+
+.briefing-viewer .cp-table-head { padding-bottom: 6px; }
+
+.briefing-viewer .cp-table-head span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  line-height: 1.3;
+}
+
+.briefing-viewer .cp-table-row { padding: 5px 0; }
+
+.briefing-viewer .cp-table-row + .cp-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .cp-table-row .name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.briefing-viewer .cp-table-row .cell {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .cp-table-row .cell.strong { font-weight: 700; }
+
+.briefing-viewer .cp-table-row .cell.is-high {
+  font-weight: 700;
+  color: #E25B45;
+}
+
+.briefing-viewer .cp-table-row .cell.is-mid {
+  font-weight: 700;
+  color: #F39357;
+}
+
+.briefing-viewer .cp-table-row .cell.is-low {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .cp-table.is-actions .cp-table-head,
+.briefing-viewer .cp-table.is-actions .cp-table-row {
+  grid-template-columns: 0.42fr 1.05fr 2.15fr 2.05fr 0.38fr;
+}
+
+.briefing-viewer .cp-table.is-actions .cp-table-head span,
+.briefing-viewer .cp-table.is-actions .cp-table-row .name,
+.briefing-viewer .cp-table.is-actions .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-actions .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-table.is-timeline .cp-table-head,
+.briefing-viewer .cp-table.is-timeline .cp-table-row {
+  grid-template-columns: 0.85fr 1.45fr 2.1fr 0.45fr;
+}
+
+.briefing-viewer .cp-table.is-timeline .cp-table-head span,
+.briefing-viewer .cp-table.is-timeline .cp-table-row .name,
+.briefing-viewer .cp-table.is-timeline .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-timeline .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-table.is-price .cp-table-head,
+.briefing-viewer .cp-table.is-price .cp-table-row {
+  grid-template-columns: 0.7fr 1fr 1.05fr 0.9fr 1.05fr;
+}
+
+.briefing-viewer .cp-table.is-price .cp-table-head span,
+.briefing-viewer .cp-table.is-price .cp-table-row .name,
+.briefing-viewer .cp-table.is-price .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-price .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-table.is-store .cp-table-head,
+.briefing-viewer .cp-table.is-store .cp-table-row {
+  grid-template-columns: 0.7fr 1.5fr 1.7fr 0.55fr;
+}
+
+.briefing-viewer .cp-table.is-store .cp-table-head span,
+.briefing-viewer .cp-table.is-store .cp-table-row .name,
+.briefing-viewer .cp-table.is-store .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-store .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-table.is-compact .cp-table-row { padding: 3px 0; }
+
+
+.briefing-viewer .cp-table.is-steps .cp-table-head,
+.briefing-viewer .cp-table.is-steps .cp-table-row {
+  grid-template-columns: 0.28fr 0.9fr 2.15fr 1.75fr 0.4fr;
+}
+
+.briefing-viewer .cp-table.is-steps .cp-table-head span,
+.briefing-viewer .cp-table.is-steps .cp-table-row .name,
+.briefing-viewer .cp-table.is-steps .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-steps .cp-table-row { padding: 3px 0; }
+
+.briefing-viewer .cp-table.is-feature .cp-table-head,
+.briefing-viewer .cp-table.is-feature .cp-table-row {
+  grid-template-columns: 1.6fr 0.7fr 0.7fr;
+}
+
+.briefing-viewer .cp-table.is-feature .cp-table-head span,
+.briefing-viewer .cp-table.is-feature .cp-table-row .name,
+.briefing-viewer .cp-table.is-feature .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-compare .cp-table-head,
+.briefing-viewer .cp-table.is-compare .cp-table-row {
+  grid-template-columns: 0.7fr 1.2fr 1.2fr;
+}
+
+.briefing-viewer .cp-table.is-compare .cp-table-head span,
+.briefing-viewer .cp-table.is-compare .cp-table-row .name,
+.briefing-viewer .cp-table.is-compare .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-shots .cp-table-head,
+.briefing-viewer .cp-table.is-shots .cp-table-row {
+  grid-template-columns: 0.28fr 1.4fr 1.4fr;
+}
+
+.briefing-viewer .cp-table.is-shots .cp-table-head span,
+.briefing-viewer .cp-table.is-shots .cp-table-row .name,
+.briefing-viewer .cp-table.is-shots .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+
+
+
+.briefing-viewer .cp-table.is-surface .cp-table-head,
+.briefing-viewer .cp-table.is-surface .cp-table-row {
+  grid-template-columns: 0.85fr 1.35fr 1.15fr 0.8fr 1fr 1fr 0.7fr;
+}
+
+.briefing-viewer .cp-table.is-surface .cp-table-head span,
+.briefing-viewer .cp-table.is-surface .cp-table-row .name,
+.briefing-viewer .cp-table.is-surface .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-surface .cp-table-row { padding: 3px 0; }
+
+.briefing-viewer .cp-table.is-interact .cp-table-head,
+.briefing-viewer .cp-table.is-interact .cp-table-row {
+  grid-template-columns: 0.85fr 1.3fr 1.7fr;
+}
+
+.briefing-viewer .cp-table.is-interact .cp-table-head span,
+.briefing-viewer .cp-table.is-interact .cp-table-row .name,
+.briefing-viewer .cp-table.is-interact .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-interact .cp-table-row { padding: 3px 0; }
+
+.briefing-viewer .cp-table.is-priority .cp-table-head,
+.briefing-viewer .cp-table.is-priority .cp-table-row {
+  grid-template-columns: 0.32fr 0.95fr 1.7fr 1.85fr 0.55fr;
+}
+
+.briefing-viewer .cp-table.is-priority .cp-table-head span,
+.briefing-viewer .cp-table.is-priority .cp-table-row .name,
+.briefing-viewer .cp-table.is-priority .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-priority .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-table.is-inventory .cp-table-head,
+.briefing-viewer .cp-table.is-inventory .cp-table-row {
+  grid-template-columns: 0.9fr 0.85fr 1.6fr 1.15fr 0.95fr;
+}
+
+.briefing-viewer .cp-table.is-inventory .cp-table-head span,
+.briefing-viewer .cp-table.is-inventory .cp-table-row .name,
+.briefing-viewer .cp-table.is-inventory .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-inventory .cp-table-row { padding: 4px 0; }
+
+.briefing-viewer .cp-log-row.is-plain {
+  grid-template-columns: 150px 1fr;
+}
+
+.briefing-viewer .cp-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 12px 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.briefing-viewer .cp-split.is-even {
+  grid-template-columns: 1fr 1fr;
+}
+
+.briefing-viewer .cp-subh {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+/* Last page */
+.briefing-viewer .cp-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 22px 6px;
+}
+
+.briefing-viewer .cp-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .cp-close-list .cp-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .cp-close-list .cp-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .cp-close-list .cp-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .cp-close-list .cp-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .cp-extra {
+  flex: 0 0 auto;
+  padding-top: 4px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .cp-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .cp-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .cp-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .cp-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .cp-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .cp-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .cp-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .cp-extra-cols .support {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.briefing-viewer .cp-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .cp-log-row {
+  display: grid;
+  grid-template-columns: 150px 70px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .cp-log-row + .cp-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .cp-log-row .when,
+.briefing-viewer .cp-log-row .ver,
+.briefing-viewer .cp-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .cp-log-row .when,
+.briefing-viewer .cp-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .cp-02 .slide-lead,
+.briefing-viewer .cp-03 .slide-lead,
+.briefing-viewer .cp-04 .slide-lead,
+.briefing-viewer .cp-05 .slide-lead,
+.briefing-viewer .cp-06 .slide-lead,
+.briefing-viewer .cp-07 .slide-lead,
+.briefing-viewer .cp-08 .slide-lead,
+.briefing-viewer .cp-09 .slide-lead,
+.briefing-viewer .cp-10 .slide-lead {
+  margin-top: 4px;
+}
+
+/* Slide 05 lead: 15px and 18px both smeared under official
+   transform: scale(7/6), even with 八 and grayscale AA. The 32px
+   title on the same slide stays crisp, so raise this lead to 24px
+   (paints at 28 device pixels, an integer at scale 7/6). Keep
+   源泉圓體 first. font-kerning/palt off in isolation (earlier rounds
+   combined this with letter-spacing, which made ghosting worse).
+   Do not add letter-spacing, per-glyph spans, or an extra transform.
+   Wording stays 必選八款，另加… */
+/* 24px + 源泉圓體 + zoom still left 選 overflowing into 八, and
+   款 counters clogged. letter-spacing is safe now that desktop
+   scale uses zoom, not transform: scale() (earlier letter-spacing
+   under transform caused ghost stems). 0.1em should still fit
+   on one official desktop line. */
+.briefing-viewer .cp-05 .slide-lead {
+  font-family: "源泉圓體", "Nunito", sans-serif;
+  font-size: 24px;
+  font-kerning: none;
+  font-feature-settings: "kern" 0, "palt" 0;
+  letter-spacing: 0.1em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* This pack's slide 05 is a six-card 子頁導覽, not packed tables.
+   Do not force flex-start: leftover beige must stay §13-centered. */
+.briefing-viewer .cp-05 .cp-band,
+.briefing-viewer .cp-05 .cp-band.is-tight {
+  justify-content: center;
+}
+
+.briefing-viewer .cp-05 .cp-subh {
+  font-size: 12px;
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-head,
+.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-head {
+  padding-bottom: 2px;
+}
+
+.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row,
+.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row {
+  padding: 1px 0;
+}
+
+.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-head span,
+.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row .name,
+.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row .cell,
+.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-head span,
+.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row .name,
+.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row .cell {
+  font-size: 10px;
+  line-height: 1.22;
+}
+
+/* Slide 03 in this pack is two growth cards with leftover beige: keep
+   default §13 centering. Last-page .cp-09 tightening (if a band is used)
+   stays flex-start. */
+.briefing-viewer .cp-03 .cp-band.is-tight {
+  justify-content: center;
+}
+.briefing-viewer .cp-09 .cp-band.is-tight {
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 10px 20px 10px;
+}
+
+.briefing-viewer .cp-03 .cp-subh {
+  font-size: 12px;
+  margin: 2px 0 2px;
+}
+
+.briefing-viewer .cp-03 .cp-note,
+.briefing-viewer .cp-09 .cp-note {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-03 .cp-note + .cp-note,
+.briefing-viewer .cp-09 .cp-note + .cp-note {
+  margin-top: 2px;
+}
+
+.briefing-viewer .cp-03 .cp-rule + .cp-rule {
+  margin-top: 3px;
+}
+
+.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row,
+.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row {
+  padding: 2px 0;
+}
+
+.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-head span,
+.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row .name,
+.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row .cell,
+.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-head span,
+.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row .name,
+.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row .cell {
+  font-size: 10px;
+  line-height: 1.28;
+}
+
+
+
+/* Last-slide footer clearance (D3): keep changelog above the 856–900 footer.
+   Do not shrink-center this already-full page. */
+.briefing-viewer .cp-10 .slide-body,
+.briefing-viewer .cp-10 .cp-close {
+  justify-content: flex-start;
+}
+.briefing-viewer .cp-10 .slide-body {
+  padding-bottom: 8px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp .slide-body {
+  padding-bottom: 12px;
+}
+
+/* §13 / §11: phone portrait must not force vertical centering.
+   Dense pages must still scroll from the top; the band shrinks to content
+   (flex: 0 0 auto) and stays start-aligned. */
+/* Phone gray-band growth (Cynthia t1472u / rev7 phone 02):
+   Base .cp-band uses flex:1 1 auto; min-height:0 for desktop §13. On
+   portrait reflow that min-height:0 let the beige box stay viewport-
+   capped while stacked table rows kept painting, so the last lines of
+   P2 sat on page-white below the rounded gray. Force the band (and its
+   tables/rows) to size to content, never shrink, and keep overflow
+   visible; denser pages still scroll on .slide (overflow-y: auto).
+   Extra bottom padding keeps the last ink above the 28px corner curve. */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-height: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 16px 22px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-head {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-height: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-6,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-dim-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-split,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-extra-cols {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-2 .cp-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-3 .cp-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-grid-6 .cp-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-close-list .cp-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-split > div,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-type,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-dim,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table {
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-card h3 {
+  font-size: 16px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-card .body,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-row .cell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-row .name,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-dim .body {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-table-row .cell::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+
+/* Dense overview / status pages may scroll inside the beige band on desktop. */
+.briefing-viewer .cp-band.is-dense {
+  justify-content: flex-start;
+  overflow-y: auto;
+  gap: 8px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .cp-01 .slide-lead,
+.briefing-viewer .cp-02 .slide-lead,
+.briefing-viewer .cp-03 .slide-lead,
+.briefing-viewer .cp-04 .slide-lead,
+.briefing-viewer .cp-05 .slide-lead,
+.briefing-viewer .cp-06 .slide-lead,
+.briefing-viewer .cp-07 .slide-lead,
+.briefing-viewer .cp-08 .slide-lead,
+.briefing-viewer .cp-09 .slide-lead,
+.briefing-viewer .cp-10 .slide-lead {
+  margin-top: 4px;
+}
+
+.briefing-viewer .cp-10 .slide-body,
+.briefing-viewer .cp-10 .cp-close {
+  justify-content: flex-start;
+}
+
+.briefing-viewer .cp-table.is-apps .cp-table-head,
+.briefing-viewer .cp-table.is-apps .cp-table-row {
+  grid-template-columns: 0.95fr 0.45fr 1.7fr 0.85fr 1.1fr;
+}
+
+.briefing-viewer .cp-table.is-apps .cp-table-head span,
+.briefing-viewer .cp-table.is-apps .cp-table-row .name,
+.briefing-viewer .cp-table.is-apps .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-apps .cp-table-row { padding: 3px 0; }
+
+.briefing-viewer .cp-table.is-status .cp-table-head,
+.briefing-viewer .cp-table.is-status .cp-table-row {
+  grid-template-columns: 1.1fr 2.4fr;
+}
+
+.briefing-viewer .cp-table.is-status .cp-table-head span,
+.briefing-viewer .cp-table.is-status .cp-table-row .name,
+.briefing-viewer .cp-table.is-status .cp-table-row .cell {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .cp-table.is-reco .cp-table-head,
+.briefing-viewer .cp-table.is-reco .cp-table-row {
+  grid-template-columns: 0.28fr 1.6fr 1.2fr 0.7fr 0.55fr;
+}
+
+.briefing-viewer .cp-table.is-reco .cp-table-head span,
+.briefing-viewer .cp-table.is-reco .cp-table-row .name,
+.briefing-viewer .cp-table.is-reco .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-cap {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+
+.briefing-viewer .cp-cap + .cp-cap { margin-top: 6px; }
+
+.briefing-viewer .cp-cap strong { color: var(--ink); font-weight: 700; }
+
+.briefing-viewer .cp-strike {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+
+/* Notes must wrap inside the beige band (avoid edge clipping). */
+.briefing-viewer .cp-note {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.briefing-viewer .cp-card .body {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.briefing-viewer .cp-table-row .cell,
+.briefing-viewer .cp-table-row .name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.briefing-viewer .cp-table.is-cases .cp-table-head,
+.briefing-viewer .cp-table.is-cases .cp-table-row {
+  grid-template-columns: 0.85fr 1.35fr 1.55fr 1.25fr;
+}
+
+.briefing-viewer .cp-table.is-cases .cp-table-head span,
+.briefing-viewer .cp-table.is-cases .cp-table-row .name,
+.briefing-viewer .cp-table.is-cases .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-backlog .cp-table-head,
+.briefing-viewer .cp-table.is-backlog .cp-table-row {
+  grid-template-columns: 0.55fr 1.7fr 1.55fr 0.7fr;
+}
+
+.briefing-viewer .cp-table.is-backlog .cp-table-head span,
+.briefing-viewer .cp-table.is-backlog .cp-table-row .name,
+.briefing-viewer .cp-table.is-backlog .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-table.is-dims .cp-table-head,
+.briefing-viewer .cp-table.is-dims .cp-table-row {
+  grid-template-columns: 0.28fr 1.1fr 1.6fr 1.3fr;
+}
+
+.briefing-viewer .cp-table.is-dims .cp-table-head span,
+.briefing-viewer .cp-table.is-dims .cp-table-row .name,
+.briefing-viewer .cp-table.is-dims .cp-table-row .cell {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.briefing-viewer .cp-band.is-dense {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.briefing-viewer .cp-09 .slide-body,
+.briefing-viewer .cp-09 .cp-close {
+  justify-content: flex-start;
 }
