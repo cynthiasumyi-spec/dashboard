@@ -11973,7 +11973,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ai-log-row {
   /* §13: if the beige band is not filled, center the unstretched cluster
      vertically (and horizontally via equal side padding / full-width children).
      Cards keep their natural height; they are not stretched to fill leftover
-     space. Applied to every competitors cp-band (slides 1–9). */
+     space. Applied to every competitors cp-band (slides 1–8). */
   justify-content: center;
 }
 
@@ -12597,25 +12597,13 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ai-log-row {
 .briefing-viewer .cp-06 .slide-lead,
 .briefing-viewer .cp-07 .slide-lead,
 .briefing-viewer .cp-08 .slide-lead,
-.briefing-viewer .cp-09 .slide-lead,
 .briefing-viewer .cp-10 .slide-lead {
   margin-top: 4px;
 }
 
-/* Slide 05 lead: 15px and 18px both smeared under official
-   transform: scale(7/6), even with 八 and grayscale AA. The 32px
-   title on the same slide stays crisp, so raise this lead to 24px
-   (paints at 28 device pixels, an integer at scale 7/6). Keep
-   源泉圓體 first. font-kerning/palt off in isolation (earlier rounds
-   combined this with letter-spacing, which made ghosting worse).
-   Do not add letter-spacing, per-glyph spans, or an extra transform.
-   Wording stays 必選八款，另加… */
-/* 24px + 源泉圓體 + zoom still left 選 overflowing into 八, and
-   款 counters clogged. letter-spacing is safe now that desktop
-   scale uses zoom, not transform: scale() (earlier letter-spacing
-   under transform caused ghost stems). 0.1em should still fit
-   on one official desktop line. */
-.briefing-viewer .cp-05 .slide-lead {
+/* Slide 04 (was 05) lead: leftover widgets-pack 24px rule kept on 子頁導覽.
+   This pack's 子頁導覽 lead is short; rule retained after renumber. */
+.briefing-viewer .cp-04 .slide-lead {
   font-family: "源泉圓體", "Nunito", sans-serif;
   font-size: 24px;
   font-kerning: none;
@@ -12625,83 +12613,94 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ai-log-row {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* This pack's slide 05 is a six-card 子頁導覽, not packed tables.
+/* This pack's slide 04 is a six-card 子頁導覽, not packed tables.
    Do not force flex-start: leftover beige must stay §13-centered. */
-.briefing-viewer .cp-05 .cp-band,
-.briefing-viewer .cp-05 .cp-band.is-tight {
+.briefing-viewer .cp-04 .cp-band,
+.briefing-viewer .cp-04 .cp-band.is-tight {
   justify-content: center;
 }
 
-.briefing-viewer .cp-05 .cp-subh {
+.briefing-viewer .cp-04 .cp-subh {
   font-size: 12px;
   margin: 0 0 2px;
 }
 
-.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-head,
-.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-head {
+.briefing-viewer .cp-04 .cp-table.is-surface .cp-table-head,
+.briefing-viewer .cp-04 .cp-table.is-interact .cp-table-head {
   padding-bottom: 2px;
 }
 
-.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row,
-.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row {
+.briefing-viewer .cp-04 .cp-table.is-surface .cp-table-row,
+.briefing-viewer .cp-04 .cp-table.is-interact .cp-table-row {
   padding: 1px 0;
 }
 
-.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-head span,
-.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row .name,
-.briefing-viewer .cp-05 .cp-table.is-surface .cp-table-row .cell,
-.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-head span,
-.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row .name,
-.briefing-viewer .cp-05 .cp-table.is-interact .cp-table-row .cell {
+.briefing-viewer .cp-04 .cp-table.is-surface .cp-table-head span,
+.briefing-viewer .cp-04 .cp-table.is-surface .cp-table-row .name,
+.briefing-viewer .cp-04 .cp-table.is-surface .cp-table-row .cell,
+.briefing-viewer .cp-04 .cp-table.is-interact .cp-table-head span,
+.briefing-viewer .cp-04 .cp-table.is-interact .cp-table-row .name,
+.briefing-viewer .cp-04 .cp-table.is-interact .cp-table-row .cell {
   font-size: 10px;
   line-height: 1.22;
 }
 
-/* Slide 03 in this pack is two growth cards with leftover beige: keep
-   default §13 centering. Last-page .cp-09 tightening (if a band is used)
-   stays flex-start. */
-.briefing-viewer .cp-03 .cp-band.is-tight {
+/* Combined slide 02 is four growth cards: keep §13 centering when mid-height.
+   New .cp-03 is 功能對照 (three cards) — default band centering applies; no hollow growth rules.
+   Last-page .cp-08 mid-height is centered on desktop; phone reflow stays flex-start. */
+.briefing-viewer .cp-02 .cp-band.is-tight {
   justify-content: center;
 }
-.briefing-viewer .cp-09 .cp-band.is-tight {
-  justify-content: flex-start;
+.briefing-viewer .cp-08 .cp-band.is-tight {
+  justify-content: center;
   gap: 5px;
   padding: 10px 20px 10px;
 }
 
-.briefing-viewer .cp-03 .cp-subh {
-  font-size: 12px;
-  margin: 2px 0 2px;
-}
-
-.briefing-viewer .cp-03 .cp-note,
-.briefing-viewer .cp-09 .cp-note {
+.briefing-viewer .cp-08 .cp-note {
   font-size: 12px;
   line-height: 1.35;
 }
 
-.briefing-viewer .cp-03 .cp-note + .cp-note,
-.briefing-viewer .cp-09 .cp-note + .cp-note {
+.briefing-viewer .cp-08 .cp-note + .cp-note {
   margin-top: 2px;
 }
 
-.briefing-viewer .cp-03 .cp-rule + .cp-rule {
-  margin-top: 3px;
-}
-
-.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row,
-.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row {
+.briefing-viewer .cp-08 .cp-table.is-inventory .cp-table-row {
   padding: 2px 0;
 }
 
-.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-head span,
-.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row .name,
-.briefing-viewer .cp-03 .cp-table.is-priority .cp-table-row .cell,
-.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-head span,
-.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row .name,
-.briefing-viewer .cp-09 .cp-table.is-inventory .cp-table-row .cell {
+.briefing-viewer .cp-08 .cp-table.is-inventory .cp-table-head span,
+.briefing-viewer .cp-08 .cp-table.is-inventory .cp-table-row .name,
+.briefing-viewer .cp-08 .cp-table.is-inventory .cp-table-row .cell {
   font-size: 10px;
   line-height: 1.28;
+}
+
+/* Combined page 2: tighten spacing so four verbatim cards fit; do not cut wording. */
+.briefing-viewer .cp-02 .cp-grid-2 {
+  gap: 8px 10px;
+}
+.briefing-viewer .cp-02 .cp-grid-2 .cp-card {
+  padding: 10px 12px 11px;
+}
+.briefing-viewer .cp-02 .cp-grid-2 .cp-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.briefing-viewer .cp-02 .cp-grid-2 .cp-card .k {
+  margin-bottom: 2px;
+}
+.briefing-viewer .cp-02 .cp-grid-2 .cp-card .body {
+  font-size: 12px;
+  line-height: 1.38;
+}
+.briefing-viewer .cp-02 .cp-grid-2 .cp-card .body + .body {
+  margin-top: 4px;
+}
+.briefing-viewer .cp-02 .cp-band.is-tight {
+  gap: 6px;
+  padding: 10px 18px 10px;
 }
 
 
@@ -12858,7 +12857,6 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-log-row {
 .briefing-viewer .cp-06 .slide-lead,
 .briefing-viewer .cp-07 .slide-lead,
 .briefing-viewer .cp-08 .slide-lead,
-.briefing-viewer .cp-09 .slide-lead,
 .briefing-viewer .cp-10 .slide-lead {
   margin-top: 4px;
 }
@@ -12983,9 +12981,9 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .cp-log-row {
   overflow-y: auto;
 }
 
-.briefing-viewer .cp-09 .slide-body,
-.briefing-viewer .cp-09 .cp-close {
-  justify-content: flex-start;
+.briefing-viewer .cp-08 .slide-body,
+.briefing-viewer .cp-08 .cp-close {
+  justify-content: center;
 }
 /* Timeline briefing typography only.
    Directory, fullscreen scale, chrome hide/restore, and phone-portrait
