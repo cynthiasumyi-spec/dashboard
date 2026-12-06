@@ -17761,3 +17761,823 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > 
 .briefing-viewer .kw-rank-block > .band-label {
   padding: 6px 0 4px;
 }
+/* Copy (文案) briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .co .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .co-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: unfilled beige band → center the unstretched cluster */
+  justify-content: center;
+}
+
+.briefing-viewer .co-band.is-tight {
+  gap: 10px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .co-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .co-band.is-dense {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.briefing-viewer .co-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.briefing-viewer .co-card:hover {
+  box-shadow: 0 8px 24px rgba(40, 40, 36, 0.10);
+}
+
+.briefing-viewer .co-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .co-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .co-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .co-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .co-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .co-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .co-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .co-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .co-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .co-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .co-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .co-grid-2.is-narrow {
+  flex: 0 0 auto;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .co-grid-2 .co-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .co-grid-2 .co-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .co-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .co-grid-3 .co-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .co-grid-3 .co-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .co-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px 12px;
+  width: 100%;
+}
+
+.briefing-viewer .co-grid-4 .co-card {
+  padding: 12px 14px 14px;
+}
+
+.briefing-viewer .co-grid-4 .co-card h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .co-grid-4 .co-card .body {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Status words */
+.briefing-viewer .co .kicker .is-closed,
+.briefing-viewer .co-st.is-closed {
+  color: #878177;
+  font-weight: 700;
+}
+
+.briefing-viewer .co .kicker .is-progress,
+.briefing-viewer .co-st.is-progress {
+  color: #F39357;
+  font-weight: 700;
+}
+
+.briefing-viewer .co .kicker .is-open,
+.briefing-viewer .co-st.is-open {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+/* Comparison / lock tables */
+.briefing-viewer .co-table-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 10px 16px 12px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .co-table-head,
+.briefing-viewer .co-table-row {
+  display: grid;
+  column-gap: 12px;
+  align-items: start;
+  padding: 6px 0;
+}
+
+.briefing-viewer .co-table-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  border-bottom: 1px solid #ae9d7a;
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .co-table-row + .co-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .co-lock-grid {
+  grid-template-columns: 110px 1.1fr 1.2fr;
+}
+
+.briefing-viewer .co-decided-grid {
+  grid-template-columns: 120px 1fr;
+}
+
+.briefing-viewer .co-promo-grid {
+  grid-template-columns: 88px 1.4fr 72px 1fr;
+}
+
+.briefing-viewer .co-locale-grid {
+  grid-template-columns: 88px 1fr 1fr;
+}
+
+.briefing-viewer .co-t-loc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.briefing-viewer .co-t-loc .code {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.briefing-viewer .co-t-loc .market {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.briefing-viewer .co-t-loc.is-d1 .code { color: #E25B45; }
+.briefing-viewer .co-t-loc.is-d2 .code { color: #F39357; }
+.briefing-viewer .co-t-loc.is-d3 .code { color: #FAC172; }
+.briefing-viewer .co-t-loc.is-d4 .code { color: #80D5C8; }
+.briefing-viewer .co-t-loc.is-d5 .code { color: #A8DC65; }
+
+.briefing-viewer .co-t-text,
+.briefing-viewer .co-t-name,
+.briefing-viewer .co-t-sub,
+.briefing-viewer .co-t-why {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.briefing-viewer .co-t-chars {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+  line-height: 1.45;
+}
+
+.briefing-viewer .co-t-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1.4;
+}
+
+.briefing-viewer .co-t-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: #878177;
+  line-height: 1.4;
+}
+
+.briefing-viewer .co-flow-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 1100px;
+}
+
+.briefing-viewer .co-lock-wrap,
+.briefing-viewer .co-block-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .band-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  line-height: 1.3;
+}
+
+/* Description copy block */
+.briefing-viewer .co-copy-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 12px 14px;
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: start;
+}
+
+.briefing-viewer .co-copy-shell.is-stack {
+  grid-template-columns: 1fr;
+}
+
+.briefing-viewer .co-meta-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .co-meta-card .pair {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-meta-card .pair strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+.briefing-viewer .co-copy-card {
+  padding: 12px 16px 14px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.briefing-viewer .co-copy-card .lead {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-copy-card .para {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-copy-card ul {
+  margin: 0 0 10px;
+  padding-left: 1.15em;
+}
+
+.briefing-viewer .co-copy-card li {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 3px;
+}
+
+.briefing-viewer .co-copy-card .footer-lines {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.briefing-viewer .co-ask {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #ae9d7a;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-ask strong {
+  color: #E25B45;
+}
+
+/* Twin JA/KO */
+.briefing-viewer .co-twin {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: stretch;
+}
+
+.briefing-viewer .co-twin .co-copy-card {
+  max-height: 480px;
+}
+
+/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+.briefing-viewer .co-decision-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .co-decision {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 14px;
+  transition: box-shadow 0.12s ease;
+}
+
+.briefing-viewer .co-decision:hover {
+  box-shadow: 0 8px 24px rgba(40, 40, 36, 0.10);
+}
+
+.briefing-viewer .co-check {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 2px solid #878177;
+  border-radius: 4px;
+  background: #ffffff;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .co-decision-body {
+  min-width: 0;
+}
+
+.briefing-viewer .co-decision-body .num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #E25B45;
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .co-decision-body h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: #E25B45;
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .co-decision-body h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: #E25B45;
+  border-radius: 2px;
+}
+
+.briefing-viewer .co-decision-body .opts {
+  margin: 0 0 8px;
+  padding-left: 1.1em;
+}
+
+.briefing-viewer .co-decision-body .opts li {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .co-decision-body .reason,
+.briefing-viewer .co-decision-body .her-q {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-decision-body .her-q strong {
+  color: #E25B45;
+}
+
+.briefing-viewer .co-decision.is-c2 .num,
+.briefing-viewer .co-decision.is-c2 h3,
+.briefing-viewer .co-decision.is-c2 h3::before {
+  color: #F39357;
+}
+.briefing-viewer .co-decision.is-c2 h3::before {
+  background: #F39357;
+}
+
+/* Scope chips */
+.briefing-viewer .co-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.briefing-viewer .co-chip {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .co-chip .sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Last page */
+.briefing-viewer .co-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 22px 6px;
+  justify-content: center;
+}
+
+.briefing-viewer .co-08 .slide-body,
+.briefing-viewer .co-08 .co-close {
+  justify-content: center;
+}
+
+.briefing-viewer .co-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .co-close-list .co-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .co-close-list .co-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .co-close-list .co-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .co-close-list .co-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .co-extra {
+  flex: 0 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .co-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .co-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .co-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .co-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .co-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .co-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .co-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .co-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .co-log-row {
+  display: grid;
+  grid-template-columns: 150px 56px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .co-log-row + .co-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .co-log-row .when,
+.briefing-viewer .co-log-row .ver,
+.briefing-viewer .co-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .co-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .co .is-caution {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+/* Phone portrait */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co .slide-body {
+  justify-content: flex-start;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-band.is-dense,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-close {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  overflow: visible;
+  zoom: 1;
+  transform: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-4,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-extra-cols,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-copy-shell,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-twin {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-2 .co-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-3 .co-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-grid-4 .co-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-close-list .co-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-copy-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-twin .co-copy-card {
+  max-height: none;
+  overflow: visible;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-table-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-lock-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-decided-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-locale-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-log-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-chip-row {
+  flex-direction: column;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-chip {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-card h3 {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-t-chars {
+  text-align: left;
+}
+
+
+
+/* Phone: keep comparison labels visible when stacked */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-loc::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-text:nth-child(2)::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-chars::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-text:nth-child(4)::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-decided-grid > .co-t-label::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-decided-grid > .co-t-text::before {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-loc::before {
+  content: "語言";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-text:nth-child(2)::before {
+  content: "promotional text";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-chars::before {
+  content: "字元";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-promo-grid > .co-t-text:nth-child(4)::before {
+  content: "狀態／說明";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-decided-grid > .co-t-label::before {
+  content: "日期／項目";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .co-decided-grid > .co-t-text::before {
+  content: "已定內容";
+}
+
+/* Long store-copy wrap: keep-all CJK; break at spaces/ZWSP only for Latin */
+.briefing-viewer .co-copy-card .lead,
+.briefing-viewer .co-copy-card .para,
+.briefing-viewer .co-copy-card li,
+.briefing-viewer .co-t-text {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
