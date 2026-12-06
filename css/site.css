@@ -19288,3 +19288,615 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .sc-chat-grid > 
   overflow-wrap: break-word;
   word-break: keep-all;
 }
+/* ASC checklist briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .ak .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .ak-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: unfilled beige band → center the unstretched cluster */
+  justify-content: center;
+}
+
+.briefing-viewer .ak-band.is-tight {
+  gap: 10px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .ak-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .ak-band.is-dense {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.briefing-viewer .ak-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.briefing-viewer .ak-card:hover {
+  box-shadow: 0 8px 24px rgba(40, 40, 36, 0.10);
+}
+
+.briefing-viewer .ak-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .ak-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .ak-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .ak-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .ak-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .ak-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .ak-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .ak-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .ak-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .ak-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .ak-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .ak-grid-2.is-narrow {
+  flex: 0 0 auto;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ak-grid-2 .ak-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .ak-grid-2 .ak-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .ak-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .ak-grid-3 .ak-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .ak-grid-3 .ak-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .ak-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .ak-stack .ak-card {
+  width: 100%;
+}
+
+/* Status words */
+.briefing-viewer .ak .kicker .is-closed,
+.briefing-viewer .ak-st.is-closed {
+  color: #878177;
+  font-weight: 700;
+}
+
+.briefing-viewer .ak .kicker .is-progress,
+.briefing-viewer .ak-st.is-progress {
+  color: #F39357;
+  font-weight: 700;
+}
+
+.briefing-viewer .ak .kicker .is-open,
+.briefing-viewer .ak-st.is-open,
+.briefing-viewer .ak .is-caution {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+.briefing-viewer .ak .kicker .is-pending,
+.briefing-viewer .ak-st.is-pending {
+  color: #FAC172;
+  font-weight: 700;
+}
+
+/* Comparison / lock tables */
+.briefing-viewer .ak-table-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 10px 16px 12px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .ak-table-head,
+.briefing-viewer .ak-table-row {
+  display: grid;
+  column-gap: 12px;
+  align-items: start;
+  padding: 6px 0;
+}
+
+.briefing-viewer .ak-table-head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  border-bottom: 1px solid #ae9d7a;
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .ak-table-row + .ak-table-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .ak-decided-grid {
+  grid-template-columns: 150px 1fr;
+}
+
+.briefing-viewer .ak-skip-grid {
+  grid-template-columns: 1.1fr 1.4fr;
+}
+
+.briefing-viewer .ak-t-text,
+.briefing-viewer .ak-t-title {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.briefing-viewer .ak-t-title {
+  font-weight: 700;
+}
+
+.briefing-viewer .ak-t-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1.4;
+}
+
+.briefing-viewer .ak-t-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: #878177;
+  line-height: 1.4;
+}
+
+.briefing-viewer .ak-t-num {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ae9d7a;
+  line-height: 1.4;
+}
+
+.briefing-viewer .ak-flow-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 1100px;
+}
+
+.briefing-viewer .ak-lock-wrap,
+.briefing-viewer .ak-block-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .band-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  line-height: 1.3;
+}
+
+.briefing-viewer .ak-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.briefing-viewer .ak-chip {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .ak-chip .sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.briefing-viewer .ak-order-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.briefing-viewer .ak-order-pill .seg {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #f1eee8;
+  border-radius: 999px;
+  padding: 2px 8px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .ak-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.briefing-viewer .ak-flow .seg {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .ak-flow .arrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ak-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.briefing-viewer .ak-link {
+  color: #E25B45;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Last page */
+.briefing-viewer .ak-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 22px 6px;
+  justify-content: center;
+}
+
+.briefing-viewer .ak-06 .slide-body,
+.briefing-viewer .ak-06 .ak-close {
+  justify-content: center;
+}
+
+.briefing-viewer .ak-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .ak-close-list .ak-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .ak-close-list .ak-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .ak-close-list .ak-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .ak-close-list .ak-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .ak-landing {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .ak-extra {
+  flex: 0 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .ak-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .ak-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .ak-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ak-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .ak-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .ak-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .ak-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .ak-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .ak-log-row {
+  display: grid;
+  grid-template-columns: 150px 56px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .ak-log-row + .ak-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .ak-log-row .when,
+.briefing-viewer .ak-log-row .ver,
+.briefing-viewer .ak-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .ak-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+/* Phone portrait */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak .slide-body {
+  justify-content: flex-start;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-band.is-dense,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-close {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  overflow: visible;
+  zoom: 1;
+  transform: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-extra-cols,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-grid-2 .ak-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-grid-3 .ak-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-close-list .ak-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-stack .ak-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-table-head,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-table-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-decided-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-skip-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-log-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-chip-row {
+  flex-direction: column;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-chip {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-flow {
+  flex-direction: column;
+  align-items: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-flow .arrow {
+  transform: rotate(90deg);
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-card h3 {
+  font-size: 15px;
+}
+
+/* Phone: stacked ::before labels */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-decided-grid > .ak-t-label::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-decided-grid > .ak-t-text::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-skip-grid > .ak-t-title::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-skip-grid > .ak-t-text::before {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-decided-grid > .ak-t-label::before { content: "項目"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-decided-grid > .ak-t-text::before { content: "已定內容"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-skip-grid > .ak-t-title::before { content: "項目"; }
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ak-skip-grid > .ak-t-text::before { content: "結論"; }
+
+.briefing-viewer .ak-t-text,
+.briefing-viewer .ak-t-title {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
