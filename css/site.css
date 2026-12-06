@@ -16507,3 +16507,1257 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .nm-card h3 {
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .nm-t-loc .market {
   white-space: normal;
 }
+/* Keywords briefing typography only.
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .kw .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .kw-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 22px;
+  /* §13: unfilled beige band → center the unstretched cluster */
+  justify-content: center;
+}
+
+.briefing-viewer .kw-band.is-tight {
+  gap: 10px;
+  padding: 12px 22px 12px;
+}
+
+.briefing-viewer .kw-band.is-sparse {
+  justify-content: center;
+}
+
+.briefing-viewer .kw-band.is-dense {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.briefing-viewer .kw-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.briefing-viewer .kw-card:hover {
+  box-shadow: 0 8px 24px rgba(40, 40, 36, 0.10);
+}
+
+.briefing-viewer .kw-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .kw-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .kw-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .kw-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .kw-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .kw-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .kw-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .kw-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .kw-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .kw-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .kw-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .kw-grid-2.is-narrow {
+  flex: 0 0 auto;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .kw-grid-2 .kw-card {
+  padding: 12px 16px 14px;
+}
+
+.briefing-viewer .kw-grid-2 .kw-card .body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.briefing-viewer .kw-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px 14px;
+  width: 100%;
+}
+
+.briefing-viewer .kw-grid-3 .kw-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .kw-grid-3 .kw-card .body {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .kw-grid-3.is-narrow {
+  flex: 0 0 auto;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .kw-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px 12px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .kw-grid-5 .kw-card {
+  padding: 12px 14px 14px;
+}
+
+.briefing-viewer .kw-grid-5 .kw-card h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .kw-grid-5 .kw-card .body {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.briefing-viewer .kw-grid-5 .kw-card .meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+/* —— Shared comparison table chrome —— */
+.briefing-viewer .kw-table-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 8px 20px 10px;
+  width: 100%;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.briefing-viewer .kw-table-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 8px 0 6px;
+}
+
+.briefing-viewer .kw-table-head .is-right {
+  text-align: right;
+}
+
+.briefing-viewer .kw-table-row {
+  padding: 9px 0;
+  border-top: 1px solid #ae9d7a;
+  align-items: start;
+}
+
+.briefing-viewer .kw-table-why {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  margin: 0;
+  padding: 0 0 8px 0;
+  border-top: none;
+}
+
+.briefing-viewer .kw-table-why strong {
+  font-weight: 700;
+}
+
+.briefing-viewer .kw-t-loc {
+  --title-accent: #E25B45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  color: var(--title-accent);
+}
+
+.briefing-viewer .kw-t-loc.is-d1 { --title-accent: #E25B45; }
+.briefing-viewer .kw-t-loc.is-d2 { --title-accent: #F39357; }
+.briefing-viewer .kw-t-loc.is-d3 { --title-accent: #FAC172; }
+.briefing-viewer .kw-t-loc.is-d4 { --title-accent: #80D5C8; }
+.briefing-viewer .kw-t-loc.is-d5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .kw-t-loc .code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.briefing-viewer .kw-t-loc .code::before {
+  content: "";
+  width: 5px;
+  height: 1em;
+  background: var(--title-accent);
+  border-radius: 2px;
+  flex: 0 0 5px;
+}
+
+.briefing-viewer .kw-t-loc .market {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  padding-left: 13px; /* align under code text after 5px bar + 8px gap */
+}
+
+.briefing-viewer .kw-t-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-chars {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.briefing-viewer .kw-t-chars .unit {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: normal;
+}
+
+.briefing-viewer .kw-t-pair .name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-pair .sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-pair .zh {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-kw {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-kw.is-ban {
+  color: #E25B45;
+}
+
+.briefing-viewer .kw-t-map {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.briefing-viewer .kw-t-map strong {
+  font-weight: 700;
+}
+
+/* Page 1: locked-name comparison table */
+.briefing-viewer .kw-lock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 2px 0 4px;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.briefing-viewer .kw-lock-wrap .kw-table-card {
+  text-align: left;
+}
+
+.briefing-viewer .kw-lock-grid {
+  display: grid;
+  grid-template-columns: 118px 1.15fr 1.35fr 72px;
+  column-gap: 16px;
+  align-items: baseline;
+}
+
+.briefing-viewer .kw-flow-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+  max-width: 980px;
+  text-align: center;
+}
+
+/* Hierarchy: 個人行程 ＞ 共享 — short title bar, not full-height rail */
+.briefing-viewer .kw-hier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 2px 0 4px;
+}
+
+.briefing-viewer .kw-hier .tier {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 12px 22px 12px 20px;
+  min-width: 280px;
+  max-width: 520px;
+  width: auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.briefing-viewer .kw-hier .tier .tier-title {
+  display: block;
+  position: relative;
+  padding-left: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .kw-hier .tier .tier-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  border-radius: 2px;
+  background: #E25B45;
+}
+
+.briefing-viewer .kw-hier .tier.is-secondary .tier-title::before {
+  background: #80D5C8;
+}
+
+.briefing-viewer .kw-hier .tier .sub {
+  display: block;
+  margin-top: 4px;
+  padding-left: 14px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.briefing-viewer .kw-hier .arrow {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ae9d7a;
+  line-height: 1;
+}
+
+/* Before / After comparison grids */
+.briefing-viewer .kw-ba-grid {
+  display: grid;
+  grid-template-columns: 118px 1fr 1fr 78px;
+  column-gap: 14px;
+  align-items: start;
+}
+
+.briefing-viewer .kw-table-why {
+  padding-left: calc(118px + 14px);
+  padding-right: 4px;
+  margin-bottom: 2px;
+}
+
+/* Shared allow / forbid comparison */
+.briefing-viewer .kw-rule-table {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .kw-rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  align-items: start;
+}
+
+.briefing-viewer .kw-rule-col {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.briefing-viewer .kw-rule-col.is-allow {
+  color: #80D5C8;
+}
+
+.briefing-viewer .kw-rule-col.is-forbid {
+  color: #E25B45;
+}
+
+.briefing-viewer .kw-rule-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.briefing-viewer .kw-rule-body {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.briefing-viewer .kw-rule-body + .kw-rule-body {
+  margin-top: 6px;
+}
+
+.briefing-viewer .kw-note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.briefing-viewer .kw-note + .kw-note { margin-top: 4px; }
+
+.briefing-viewer .kw-note strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .kw-note .is-caution {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+.briefing-viewer .kw-note.is-center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .kw-note.is-after {
+  margin-top: 4px;
+}
+
+.briefing-viewer .kw-note.is-sources {
+  max-width: 920px;
+}
+
+/* Keyword comparison table */
+.briefing-viewer .kw-kw-grid {
+  display: grid;
+  grid-template-columns: 88px 1.35fr 1fr 0.95fr;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.briefing-viewer .kw-kw-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .kw-kw-legend .chip {
+  --chip-accent: #ae9d7a;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 8px 14px 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .kw-kw-legend .chip.is-up { --chip-accent: #E25B45; }
+.briefing-viewer .kw-kw-legend .chip.is-mid { --chip-accent: #F39357; }
+.briefing-viewer .kw-kw-legend .chip.is-down { --chip-accent: #878177; }
+
+.briefing-viewer .kw-kw-legend .chip {
+  position: relative;
+  padding-left: 22px;
+}
+
+.briefing-viewer .kw-kw-legend .chip::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0.55em;
+  width: 5px;
+  height: 1em;
+  background: var(--chip-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .kw-kw-legend .chip .sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Hard-wall mapping table */
+.briefing-viewer .kw-map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  column-gap: 18px;
+  align-items: start;
+}
+
+/* Status words: muted gray, never green */
+.briefing-viewer .kw .kicker .is-closed,
+.briefing-viewer .kw-st.is-closed {
+  color: #878177;
+  font-weight: 700;
+}
+
+/* Last page */
+.briefing-viewer .kw-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 22px 6px;
+  justify-content: center;
+}
+
+.briefing-viewer .kw-08 .slide-body,
+.briefing-viewer .kw-08 .kw-close {
+  justify-content: center;
+}
+
+.briefing-viewer .kw-close-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  justify-content: center;
+}
+
+.briefing-viewer .kw-close-list.is-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.briefing-viewer .kw-close-list .kw-card {
+  padding: 10px 14px 10px;
+}
+
+.briefing-viewer .kw-close-list .kw-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--title-accent);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .kw-close-list .kw-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .kw-close-list .kw-card .body {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.briefing-viewer .kw-extra {
+  flex: 0 0 auto;
+  padding-top: 12px;
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .kw-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 3px;
+}
+
+.briefing-viewer .kw-extra-head .close-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.briefing-viewer .kw-extra-head .extra-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .kw-extra-sub {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .kw-extra-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .kw-extra-cols h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.briefing-viewer .kw-extra-cols .point {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .kw-log .band-label { margin-bottom: 3px; }
+
+.briefing-viewer .kw-log-row {
+  display: grid;
+  grid-template-columns: 150px 56px 1fr;
+  gap: 6px 12px;
+  padding: 2px 0;
+  align-items: start;
+}
+
+.briefing-viewer .kw-log-row + .kw-log-row {
+  border-top: 1px solid #ae9d7a;
+}
+
+.briefing-viewer .kw-log-row .when,
+.briefing-viewer .kw-log-row .ver,
+.briefing-viewer .kw-log-row .what {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .kw-log-row .when,
+.briefing-viewer .kw-log-row .ver {
+  font-weight: 700;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .kw-02 .slide-lead,
+.briefing-viewer .kw-03 .slide-lead,
+.briefing-viewer .kw-04 .slide-lead,
+.briefing-viewer .kw-05 .slide-lead,
+.briefing-viewer .kw-06 .slide-lead,
+.briefing-viewer .kw-07 .slide-lead,
+.briefing-viewer .kw-08 .slide-lead {
+  margin-top: 4px;
+}
+
+.briefing-viewer .kw-08 .slide-body {
+  padding-bottom: 8px;
+}
+
+/* —— Portrait phone reflow —— */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw .slide-body {
+  padding-bottom: 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-band,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-band.is-tight,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-band.is-sparse,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-band.is-dense,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-close {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  flex: 0 0 auto;
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-height: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 16px 22px;
+  gap: 14px;
+  justify-content: flex-start;
+  align-items: stretch;
+  box-sizing: border-box;
+  transform: none;
+  zoom: 1;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-5,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-extra-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-2.is-narrow,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rule-table,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-3.is-narrow {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-2 .kw-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-grid-3 .kw-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-close-list .kw-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+/* Stack each locale / comparison row into a full-width readable block */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-table-card {
+  padding: 10px 14px 12px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-ba-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-kw-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-map-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rule-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-table-row {
+  padding: 12px 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-t-chars,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-table-head .is-right {
+  text-align: left;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-table-why {
+  padding-left: 0;
+  padding-right: 0;
+  margin-bottom: 4px;
+}
+
+/* Phone: keep comparison labels visible when stacked */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-t-pair::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-ba-grid > .kw-t-pair:nth-child(2)::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-ba-grid > .kw-t-pair:nth-child(3)::before {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-ba-grid > .kw-t-pair:nth-child(2)::before {
+  content: "現行";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-ba-grid > .kw-t-pair:nth-child(3)::before {
+  content: "定稿（選 A）";
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > .kw-t-name::before {
+  content: "Name";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > .kw-t-sub::before {
+  content: "Subtitle";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > .kw-t-chars::before {
+  content: "字元";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-kw-grid > .kw-t-kw:nth-child(2)::before {
+  content: "提升";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-kw-grid > .kw-t-kw:nth-child(3)::before {
+  content: "次要";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-kw-grid > .kw-t-kw:nth-child(4)::before {
+  content: "降級／禁用";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-map-grid > .kw-t-map:nth-child(1)::before {
+  content: "本頁做法";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-map-grid > .kw-t-map:nth-child(2)::before {
+  content: "對齊／銜接";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rule-grid > .kw-rule-cell:nth-child(1)::before {
+  content: "可留";
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #80D5C8;
+  margin-bottom: 4px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rule-grid > .kw-rule-cell:nth-child(2)::before {
+  content: "禁用";
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #E25B45;
+  margin-bottom: 4px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-hier .tier {
+  min-width: 0;
+  max-width: 320px;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-log-row {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-card h3 {
+  font-size: 15px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-t-loc .market {
+  white-space: normal;
+}
+
+/* —— Keywords-specific grids (beyond naming template) —— */
+
+/* Slide 1 overview: 語言／Name／Subtitle／keywords 字元 */
+.briefing-viewer .kw-lock-grid {
+  grid-template-columns: 118px 1.1fr 1.25fr 88px;
+}
+
+/* Slide 3 rank comparison */
+.briefing-viewer .kw-rank-grid {
+  display: grid;
+  grid-template-columns: 72px 1.4fr 64px 64px 88px;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.briefing-viewer .kw-t-rank {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .kw-t-rank.is-muted {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.briefing-viewer .kw-t-chg {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.briefing-viewer .kw-t-chg.is-down {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+.briefing-viewer .kw-t-chg.is-up {
+  color: var(--ink);
+}
+
+.briefing-viewer .kw-rank-block + .kw-rank-block {
+  margin-top: 10px;
+}
+
+.briefing-viewer .kw-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 12px;
+  width: 100%;
+  flex: 0 0 auto;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .kw-stat-row .kw-card {
+  padding: 10px 14px 12px;
+}
+
+.briefing-viewer .kw-stat-row .kw-card .stat {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.briefing-viewer .kw-stat-row .kw-card .stat .unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.briefing-viewer .kw-stat-row .kw-card .stat.is-alert {
+  color: #E25B45;
+}
+
+/* Slide 4 gap mapping */
+.briefing-viewer .kw-gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  column-gap: 18px;
+  align-items: start;
+}
+
+/* Slides 5–6 keyword string delivery */
+.briefing-viewer .kw-str-grid {
+  display: grid;
+  grid-template-columns: 100px 1.05fr 1.55fr 72px;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.briefing-viewer .kw-t-kwstr {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.briefing-viewer .kw-str-why {
+  padding-left: calc(100px + 12px);
+  padding-right: 4px;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  border-top: none;
+}
+
+.briefing-viewer .kw-str-why strong {
+  font-weight: 700;
+}
+
+.briefing-viewer .kw-defer {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Phone: rank / gap / string labels */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rank-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-gap-grid,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-stat-row .kw-card {
+  width: 100%;
+  max-width: 400px;
+  align-self: center;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-why {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-grid > .kw-t-name::before,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-grid > .kw-t-pair::before {
+  content: "Name／Subtitle";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-t-kwstr {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-grid > .kw-t-kwstr::before {
+  content: "keywords";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-str-grid > .kw-t-chars::before {
+  content: "字元";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-rank-grid > .kw-t-kw::before {
+  content: "關鍵字";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-gap-grid > .kw-t-map:nth-child(1)::before {
+  content: "現況";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-gap-grid > .kw-t-map:nth-child(2)::before {
+  content: "定稿做法";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > .kw-t-chars::before {
+  content: "keywords 字元";
+}
+
+.briefing-viewer .kw-card .body .is-caution,
+.briefing-viewer .kw .is-caution {
+  color: #E25B45;
+  font-weight: 700;
+}
+
+.briefing-viewer .kw-rank-block > .band-label {
+  padding: 6px 0 4px;
+}
