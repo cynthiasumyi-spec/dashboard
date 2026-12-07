@@ -29074,3 +29074,152 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .se-band,
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .se-close {
   justify-content: flex-start;
 }
+
+/* ===== Checkable task lists (團隊任務追蹤、個人待辦完整列表).
+   Appended. Prefix .nl is unused above. Does not restyle briefing slides,
+   the area directory, or the homepage todo card. ===== */
+#view-area .area-main > h2.nl-heading {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+#view-area .nl-page-note {
+  font-size: 13.5px;
+  color: #878177;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  max-width: 40rem;
+  word-break: keep-all;
+  line-break: strict;
+}
+#view-area .nl-panel {
+  background: #f1eee8;
+  border-radius: 28px;
+  padding: 18px 18px 14px;
+  min-width: 0;
+}
+#view-area .nl-panel-white {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 6px 8px;
+  min-width: 0;
+}
+#view-area .nl-section { margin-bottom: 22px; }
+#view-area .nl-section:last-child { margin-bottom: 0; }
+#view-area .nl-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 6px 8px;
+}
+#view-area .nl-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+#view-area .nl-section-title.is-open { color: #F39357; }
+#view-area .nl-section-title.is-done { color: #878177; }
+#view-area .nl-section-count {
+  font-size: 12px;
+  color: #989898;
+  font-variant-numeric: tabular-nums;
+}
+#view-area .nl-list {
+  display: flex;
+  flex-direction: column;
+}
+#view-area .nl-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 10px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+#view-area .nl-row:hover { background: rgba(40, 41, 39, 0.04); }
+#view-area .nl-row:focus-within { background: rgba(40, 41, 39, 0.05); }
+#view-area .nl-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid #cfc9bd;
+  background: #fff;
+  margin-top: 2px;
+  cursor: pointer;
+  padding: 0;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+}
+#view-area .nl-check:checked {
+  background: #80D5C8;
+  border-color: #80D5C8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 8.5 7 11.5 12 5'/%3E%3C/svg%3E");
+  background-size: 12px 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#view-area .nl-check:focus-visible {
+  outline: 2px solid #80D5C8;
+  outline-offset: 2px;
+}
+#view-area .nl-check:disabled { cursor: default; }
+#view-area .nl-body { min-width: 0; }
+#view-area .nl-title {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #282927;
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+#view-area .nl-row.is-done .nl-title {
+  color: #878177;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #c8c2b6;
+}
+#view-area .nl-meta {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #989898;
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+#view-area .nl-status { font-weight: 700; }
+#view-area .nl-status.is-open { color: #F39357; }
+#view-area .nl-status.is-done { color: #878177; font-weight: 400; }
+#view-area .nl-empty {
+  padding: 14px 10px;
+  font-size: 13.5px;
+  color: #878177;
+  word-break: keep-all;
+  line-break: strict;
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-area .nl-row { transition: none; }
+}
+@media (max-width: 900px) {
+  #view-area .area-main > h2.nl-heading { font-size: 20px; }
+  #view-area .nl-title { font-size: 14.5px; }
+  #view-area .nl-panel { border-radius: 22px; padding: 14px 12px 12px; }
+  #view-area .nl-panel-white { border-radius: 18px; }
+}

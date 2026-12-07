@@ -87,6 +87,9 @@
 
   const FALLBACK_ICON = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>';
 
+  const NOTION_TEAM_PAGE_ID = "2487d11b-f286-5557-894d-d86bb321a2b6";
+  const NOTION_PERSONAL_PAGE_ID = "d6cb2fac-a879-55ea-8b66-5d25a250b48c";
+
   const views = {
     login: document.getElementById("view-login"),
     gate: document.getElementById("view-gate"),
@@ -1037,7 +1040,205 @@
     if (typeof window.AccCalendarMount === "function") window.AccCalendarMount(root);
   }
 
+  function notionKind(page) {
+    if (!page || page.area !== "tasks") return "";
+    if (page.id === NOTION_TEAM_PAGE_ID) {
+      if (page.slug && page.slug !== "team-tasks") return "";
+      return "team";
+    }
+    if (page.id === NOTION_PERSONAL_PAGE_ID) {
+      if (page.slug && page.slug !== "personal-todos-full") return "";
+      return "personal";
+    }
+    return "";
+  }
+
+  function sortedPersonalTodos() {
+    return ((state && state.todos) || []).slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    });
+  }
+
+  function normalizeTeamTask(raw) {
+    const date = raw && raw.date ? String(raw.date) : "";
+    return {
+      id: raw && raw.id != null ? String(raw.id) : "",
+      title: raw && raw.title ? String(raw.title) : "",
+      owner: raw && raw.owner ? String(raw.owner) : "",
+      date: date.length >= 10 ? date.slice(0, 10) : date,
+      note: raw && raw.note ? String(raw.note) : "",
+      sort_order: raw && raw.sort_order != null ? Number(raw.sort_order) : 0,
+      is_done: !!(raw && raw.is_done)
+    };
+  }
+
+  async function loadTeamTasks() {
+    const { data, error } = await supabaseClient().rpc("workspace_get_team_tasks");
+    if (error) throw error;
+    if (!data || data.allowed === false || !Array.isArray(data.tasks)) throw new Error("not_allowed");
+    return data.tasks.map(normalizeTeamTask).filter(function (task) {
+      return task.id;
+    }).sort(function (a, b) {
+      return a.sort_order - b.sort_order;
+    });
+  }
+
+  function notionMeta(parent, text, className) {
+    if (!text) return;
+    if (parent.childNodes.length) {
+      const dot = document.createElement("span");
+      dot.setAttribute("aria-hidden", "true");
+      dot.textContent = "·";
+      parent.appendChild(dot);
+    }
+    const span = document.createElement("span");
+    if (className) span.className = className;
+    span.textContent = text;
+    parent.appendChild(span);
+  }
+
+  function notionRow(item, kind) {
+    const done = !!item.is_done;
+    const row = document.createElement("label");
+    row.className = "nl-row" + (done ? " is-done" : "");
+    row.setAttribute("data-id", item.id);
+
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.className = "nl-check";
+    box.checked = done;
+    box.setAttribute("aria-label", item.title || "項目");
+    box.addEventListener("change", function () {
+      const next = box.checked;
+      box.disabled = true;
+      if (kind === "team") tickTeamTask(item.id, next, box);
+      else tickTodo(item.id, next, box);
+    });
+
+    const body = document.createElement("span");
+    body.className = "nl-body";
+    const title = document.createElement("span");
+    title.className = "nl-title";
+    title.textContent = item.title || "";
+    const meta = document.createElement("span");
+    meta.className = "nl-meta";
+    if (kind === "team") {
+      notionMeta(meta, item.owner, "");
+      notionMeta(meta, item.date, "");
+      notionMeta(meta, item.note, "");
+    }
+    notionMeta(
+      meta,
+      done ? "已完成" : (kind === "team" ? "未開始" : "未完成"),
+      "nl-status " + (done ? "is-done" : "is-open")
+    );
+    body.appendChild(title);
+    body.appendChild(meta);
+    row.appendChild(box);
+    row.appendChild(body);
+    return row;
+  }
+
+  function notionSection(kind, items, open) {
+    const section = document.createElement("section");
+    section.className = "nl-section";
+    const head = document.createElement("div");
+    head.className = "nl-section-head";
+    const title = document.createElement("h3");
+    title.className = "nl-section-title " + (open ? "is-open" : "is-done");
+    title.textContent = open ? (kind === "team" ? "未開始" : "未完成") : "已完成";
+    const count = document.createElement("span");
+    count.className = "nl-section-count";
+    count.textContent = items.length + " 項";
+    head.appendChild(title);
+    head.appendChild(count);
+
+    const white = document.createElement("div");
+    white.className = "nl-panel-white";
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "nl-empty";
+      empty.textContent = open
+        ? (kind === "team" ? "目前沒有未開始項目" : "目前沒有未完成事項")
+        : "尚無已完成項";
+      white.appendChild(empty);
+    } else {
+      const list = document.createElement("div");
+      list.className = "nl-list";
+      items.forEach(function (item) {
+        list.appendChild(notionRow(item, kind));
+      });
+      white.appendChild(list);
+    }
+    section.appendChild(head);
+    section.appendChild(white);
+    return section;
+  }
+
+  function fillNotionPanel(panel, kind, items, keepScroll) {
+    const open = items.filter(function (item) { return !item.is_done; });
+    const done = items.filter(function (item) { return item.is_done; });
+    const y = keepScroll ? (window.scrollY || document.documentElement.scrollTop || 0) : 0;
+    panel.innerHTML = "";
+    panel.appendChild(notionSection(kind, open, true));
+    panel.appendChild(notionSection(kind, done, false));
+    if (keepScroll) window.scrollTo(0, y);
+  }
+
+  function repaintPersonalNotion() {
+    const panel = document.querySelector("#view-area .nl-panel[data-nl-kind='personal']");
+    if (!panel || !panel.isConnected) return;
+    fillNotionPanel(panel, "personal", sortedPersonalTodos(), true);
+  }
+
+  function repaintTeamNotion() {
+    const panel = document.querySelector("#view-area .nl-panel[data-nl-kind='team']");
+    if (!panel || !panel.isConnected || !state || !Array.isArray(state.teamTasks)) return;
+    fillNotionPanel(panel, "team", state.teamTasks, true);
+  }
+
+  function appendNotionList(card, page) {
+    const kind = notionKind(page);
+    const note = document.createElement("p");
+    note.className = "nl-page-note";
+    note.textContent = kind === "team"
+      ? "未開始與已完成在同一頁，可直接勾選。狀態會保留到下次打開。"
+      : "與主頁「任務與行事」同一批項目，可直接勾選。狀態會保留到下次打開。";
+    card.appendChild(note);
+
+    const panel = document.createElement("div");
+    panel.className = "nl-panel";
+    panel.setAttribute("data-nl-kind", kind);
+    card.appendChild(panel);
+
+    if (kind === "personal") {
+      fillNotionPanel(panel, "personal", sortedPersonalTodos());
+      return;
+    }
+
+    const loading = document.createElement("p");
+    loading.className = "nl-empty";
+    loading.textContent = "正在載入…";
+    panel.appendChild(loading);
+    loadTeamTasks().then(function (tasks) {
+      if (!panel.isConnected) return;
+      if (state) state.teamTasks = tasks;
+      fillNotionPanel(panel, "team", tasks);
+    }).catch(function () {
+      if (!panel.isConnected) return;
+      panel.innerHTML = "";
+      const fail = document.createElement("p");
+      fail.className = "nl-empty";
+      fail.textContent = "清單暫時無法載入。請稍後再打開。";
+      panel.appendChild(fail);
+    });
+  }
+
   function appendPageBody(card, area, page) {
+    if (notionKind(page)) {
+      appendNotionList(card, page);
+      return;
+    }
     const html = pageBodyHtml(page);
     if (html) {
       const body = document.createElement("div");
@@ -1096,11 +1297,13 @@
         card.appendChild(p);
         return;
       }
-      setNativeBriefingMode(pageHasNativeBriefing(page));
+      const notion = notionKind(page);
+      setNativeBriefingMode(!notion && pageHasNativeBriefing(page));
       const h = document.createElement("h2");
+      if (notion) h.className = "nl-heading";
       h.textContent = page.title || "";
       card.appendChild(h);
-      if (page.link_url && !pageHasNativeBriefing(page)) {
+      if (page.link_url && !notion && !pageHasNativeBriefing(page)) {
         const a = document.createElement("a");
         a.className = "ext-link";
         a.href = page.link_url;
@@ -1113,7 +1316,7 @@
       if (children.length) card.appendChild(renderPageCardGrid(area, children));
       appendPageBody(card, area, page);
       const hasBriefing = Array.isArray(page.briefing_slides) && page.briefing_slides.length > 0;
-      if (!page.body_text && !page.link_url && !children.length && !hasBriefing && !pageBodyHtml(page)) {
+      if (!notion && !page.body_text && !page.link_url && !children.length && !hasBriefing && !pageBodyHtml(page)) {
         const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
         if (!decisions.length) {
           const p = document.createElement("p");
@@ -1138,6 +1341,7 @@
   }
 
   async function tickTodo(id, isDone, box) {
+    if (box) box.disabled = true;
     try {
       const { error } = await supabaseClient().rpc("workspace_set_todo_tick", {
         p_todo_id: id,
@@ -1146,10 +1350,32 @@
       if (error) throw error;
       const todo = ((state && state.todos) || []).find((t) => t.id === id);
       if (todo) todo.is_done = isDone;
-      const route = parseRoute();
-      if (route.name === "home") renderHomeTodos((state && state.todos) || []);
+      renderHomeTodos((state && state.todos) || []);
+      repaintPersonalNotion();
     } catch (err) {
-      box.checked = !isDone;
+      if (box) {
+        box.checked = !isDone;
+        box.disabled = false;
+      }
+    }
+  }
+
+  async function tickTeamTask(id, isDone, box) {
+    if (box) box.disabled = true;
+    try {
+      const { error } = await supabaseClient().rpc("workspace_set_team_task_tick", {
+        p_task_id: id,
+        p_is_done: isDone
+      });
+      if (error) throw error;
+      const task = ((state && state.teamTasks) || []).find((t) => t.id === id);
+      if (task) task.is_done = isDone;
+      repaintTeamNotion();
+    } catch (err) {
+      if (box) {
+        box.checked = !isDone;
+        box.disabled = false;
+      }
     }
   }
 
