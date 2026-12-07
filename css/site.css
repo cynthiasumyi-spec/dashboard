@@ -27723,3 +27723,814 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-06 .dr-band.
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-06 .dr-06-spacer {
   display: none;
 }
+/* App Store Brief Period 3 typography only (.ab).
+   Directory, fullscreen scale, chrome hide/restore, and phone-portrait
+   viewing behaviour stay in the typography viewing-stack site.css / app.js. */
+
+.briefing-viewer .ab .slide-body {
+  padding-bottom: 8px;
+}
+
+.briefing-viewer .ab-band {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 22px 18px;
+  justify-content: center;
+}
+
+.briefing-viewer .ab-band.is-tight {
+  gap: 10px;
+  padding: 10px 18px 12px;
+}
+
+.briefing-viewer .ab-band.is-top {
+  justify-content: flex-start;
+}
+
+.briefing-viewer .ab-card {
+  --title-accent: #E25B45;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.briefing-viewer .ab-card.is-c1 { --title-accent: #E25B45; }
+.briefing-viewer .ab-card.is-c2 { --title-accent: #F39357; }
+.briefing-viewer .ab-card.is-c3 { --title-accent: #FAC172; }
+.briefing-viewer .ab-card.is-c4 { --title-accent: #80D5C8; }
+.briefing-viewer .ab-card.is-c5 { --title-accent: #A8DC65; }
+
+.briefing-viewer .ab-card .k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--title-accent);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .ab-card h3 {
+  position: relative;
+  padding-left: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--title-accent);
+  margin: 0 0 8px;
+}
+
+.briefing-viewer .ab-card h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  height: 1em;
+  width: 5px;
+  background: var(--title-accent);
+  border-radius: 2px;
+}
+
+.briefing-viewer .ab-card .body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+}
+
+.briefing-viewer .ab-card .body + .body { margin-top: 6px; }
+
+.briefing-viewer .ab-card .num {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 4px;
+}
+
+.briefing-viewer .ab-st {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ab-st.is-done,
+.briefing-viewer .ab-st.is-closed {
+  color: #878177;
+}
+
+.briefing-viewer .ab-st.is-todo,
+.briefing-viewer .ab-st.is-mid {
+  color: #F39357;
+}
+
+.briefing-viewer .ab-st.is-warn {
+  color: #E25B45;
+}
+
+.briefing-viewer .ab .band-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+/* —— overview —— */
+.briefing-viewer .ab-01 .ab-01-purpose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 0 auto;
+  padding: 0 2px;
+}
+
+.briefing-viewer .ab-01 .ab-01-purpose-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+  line-height: 1.3;
+  flex: 0 0 auto;
+}
+
+.briefing-viewer .ab-01 .ab-01-purpose-label::after {
+  content: "—";
+  margin-left: 8px;
+  color: #ae9d7a;
+  font-weight: 700;
+}
+
+.briefing-viewer .ab-01 .ab-01-purpose-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.briefing-viewer .ab-01 .ab-01-purpose-note {
+  flex: 1 1 100%;
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-01 .ab-01-pending {
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 0 auto;
+  padding: 0 2px;
+}
+
+.briefing-viewer .ab-01 .ab-01-pending-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #F39357;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .ab-01 .ab-01-pending-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.briefing-viewer .ab-01 .ab-01-pending-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-01 .ab-01-pending-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F39357;
+}
+
+.briefing-viewer .ab-01 .ab-01-decided-row {
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-01 .ab-01-decided-text {
+  min-width: 0;
+  flex: 1 1 240px;
+  color: #878177;
+}
+
+.briefing-viewer .ab-lock-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-table-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 6px 18px 10px;
+}
+
+.briefing-viewer .ab-table-head,
+.briefing-viewer .ab-table-row {
+  display: grid;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.briefing-viewer .ab-cols-4 {
+  grid-template-columns: 1.15fr 1.1fr 0.9fr 1.35fr;
+}
+
+.briefing-viewer .ab-cols-5 {
+  grid-template-columns: 1.1fr 0.85fr 0.85fr 0.85fr 1.4fr;
+}
+
+.briefing-viewer .ab-table-head {
+  padding: 10px 4px 8px;
+  border-bottom: 1px solid #ebe7df;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ab-table-row {
+  padding: 11px 4px;
+  border-bottom: 1px solid #f0ece4;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-table-row:last-child {
+  border-bottom: none;
+}
+
+.briefing-viewer .ab-t-date {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.briefing-viewer .ab-t-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .ab-t-num.is-zero {
+  color: #E25B45;
+}
+
+.briefing-viewer .ab-t-note {
+  color: #878177;
+  font-size: 13px;
+}
+
+/* —— metric strip —— */
+.briefing-viewer .ab-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-metrics.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 920px;
+}
+
+.briefing-viewer .ab-metric {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 14px 16px 16px;
+  min-width: 0;
+}
+
+.briefing-viewer .ab-metric .lab {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-bottom: 6px;
+}
+
+.briefing-viewer .ab-metric .val {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .ab-metric .val.is-zero {
+  color: #E25B45;
+}
+
+.briefing-viewer .ab-metric .sub {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #878177;
+}
+
+.briefing-viewer .ab-metric .sub strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* —— split layouts —— */
+.briefing-viewer .ab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.briefing-viewer .ab-split.is-chart-left {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.briefing-viewer .ab-split.is-chart-wide {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+}
+
+.briefing-viewer .ab-chart-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.06);
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.briefing-viewer .ab-chart-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.briefing-viewer .ab-chart-cap {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #878177;
+}
+
+.briefing-viewer .ab-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.briefing-viewer .ab-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-note {
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  padding: 0 2px;
+}
+
+.briefing-viewer .ab-note.is-muted {
+  color: #878177;
+}
+
+.briefing-viewer .ab-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.briefing-viewer .ab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f7f4ee;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-chip .n {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .ab-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+/* —— agenda list —— */
+.briefing-viewer .ab-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-agenda .ab-card {
+  padding: 14px 18px 16px;
+}
+
+.briefing-viewer .ab-agenda .ab-card h3 {
+  margin-bottom: 6px;
+}
+
+/* —— close page —— */
+.briefing-viewer .ab-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 18px 14px;
+}
+
+.briefing-viewer .ab-close-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.briefing-viewer .ab-close-list.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+}
+
+.briefing-viewer .ab-close-list .ab-card .num {
+  margin-bottom: 2px;
+}
+
+.briefing-viewer .ab-extra {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #e4ddd0;
+}
+
+.briefing-viewer .ab-extra-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.briefing-viewer .ab-extra .close-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ab-extra .extra-kicker {
+  font-size: 12px;
+  color: #ae9d7a;
+}
+
+.briefing-viewer .ab-extra-sub {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-extra-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.briefing-viewer .ab-extra-cols h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-extra-cols .point {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab a.briefing-link {
+  color: #E25B45;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* —— phone reflow —— */
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-01 .ab-01-purpose,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-01 .ab-01-pending,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-01 .ab-01-decided-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-lock-wrap,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-metrics,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-note,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-agenda {
+  max-width: none;
+  width: 100%;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-01 .ab-01-purpose {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-01 .ab-01-purpose-text {
+  font-size: 26px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-break: auto;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-metrics,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-metrics.is-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-split,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-split.is-chart-left,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-split.is-chart-wide,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-close-list,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-close-list.is-two,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-extra-cols {
+  grid-template-columns: 1fr;
+  max-width: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-cols-4,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-cols-5 {
+  grid-template-columns: 1fr;
+  gap: 6px 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-table-head {
+  display: none;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-table-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-table-row [data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ae9d7a;
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-metric,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-close-list .ab-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-2 .ab-card,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-3 .ab-card {
+  width: 100%;
+  max-width: 326px;
+  align-self: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-metrics,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-2,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grid-3,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-close-list {
+  justify-items: center;
+}
+
+/* —— CSS charts (IMG stripped by viewing-stack sanitizer) —— */
+.briefing-viewer .ab-chart-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.briefing-viewer .ab-bar-row,
+.briefing-viewer .ab-dual-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+}
+
+.briefing-viewer .ab-bar-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.briefing-viewer .ab-bar-track {
+  height: 18px;
+  border-radius: 999px;
+  background: #f1eee8;
+  overflow: hidden;
+}
+
+.briefing-viewer .ab-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #F39357;
+  min-width: 0;
+}
+
+.briefing-viewer .ab-bar-fill.is-kr { background: #E25B45; }
+.briefing-viewer .ab-bar-fill.is-us { background: #F39357; }
+.briefing-viewer .ab-bar-fill.is-jp { background: #80D5C8; }
+.briefing-viewer .ab-bar-fill.is-tw { background: #A8DC65; }
+.briefing-viewer .ab-bar-fill.is-de,
+.briefing-viewer .ab-bar-fill.is-eu { background: #FAC172; }
+.briefing-viewer .ab-bar-fill.is-hk { background: #c4a574; }
+.briefing-viewer .ab-bar-fill.is-ot { background: #989898; }
+.briefing-viewer .ab-bar-fill.is-p2 { background: #d9d2c5; }
+
+.briefing-viewer .ab-bar-n {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+.briefing-viewer .ab-dual-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #878177;
+}
+
+.briefing-viewer .ab-dual-legend .sw {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.briefing-viewer .ab-dual-legend .sw.is-p2 { background: #d9d2c5; }
+.briefing-viewer .ab-dual-legend .sw.is-p3 { background: #F39357; }
+
+.briefing-viewer .ab-dual-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.briefing-viewer .ab-dual-row {
+  grid-template-columns: 52px 1fr;
+}
+
+.briefing-viewer .ab-dual-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.briefing-viewer .ab-dual-pair {
+  display: grid;
+  grid-template-columns: 1fr 22px;
+  gap: 6px;
+  align-items: center;
+}
+
+.briefing-viewer .ab-dual-pair .ab-bar-fill {
+  height: 14px;
+}
+
+.briefing-viewer .ab-dual-pair span {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-bar-row,
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-dual-row {
+  grid-template-columns: 48px 1fr 24px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-dual-row {
+  grid-template-columns: 48px 1fr;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-dual-tracks {
+  grid-template-columns: 1fr;
+}
