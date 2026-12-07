@@ -1,0 +1,652 @@
+/* Action calendar calendar-preview — prefix .acc (not .ac). Local only. */
+.page-body:has(.acc),
+.page-body:has([data-acc-mount]) {
+  margin-top: 12px;
+}
+
+.acc {
+  --acc-ink: #282927;
+  --acc-muted: #878177;
+  --acc-beige: #f1eee8;
+  --acc-line: #e4e4e4;
+  --acc-red: #E25B45;
+  --acc-orange: #F39357;
+  --acc-gold: #FAC172;
+  --acc-sage: #80D5C8;
+  --acc-lime: #A8DC65;
+  --acc-radius: 28px;
+  color: var(--acc-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  line-break: strict;
+}
+
+.acc-purpose {
+  background: var(--acc-beige);
+  border-radius: var(--acc-radius);
+  padding: 16px 20px 14px;
+  margin-bottom: 14px;
+}
+.acc-purpose-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ae9d7a;
+  margin-right: 10px;
+  vertical-align: baseline;
+}
+.acc-purpose-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--acc-ink);
+}
+.acc-purpose-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--acc-muted);
+}
+
+.acc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+}
+
+.acc-main {
+  background: var(--acc-beige);
+  border-radius: var(--acc-radius);
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+
+.acc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.acc-month-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--acc-ink);
+  flex: 1 1 auto;
+  min-width: 140px;
+}
+.acc-tz {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--acc-muted);
+  margin-left: 6px;
+}
+.acc-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(40, 41, 39, 0.12);
+  background: #fff;
+  color: var(--acc-ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.acc-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(40, 41, 39, 0.08);
+}
+.acc-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.acc-month-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.acc-month-pill {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fff;
+  color: var(--acc-muted);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.acc-month-pill:hover {
+  transform: translateY(-1px);
+  color: var(--acc-ink);
+}
+.acc-month-pill.is-current {
+  background: var(--acc-red);
+  color: #fff;
+}
+
+.acc-grid-wrap {
+  background: #fff;
+  border-radius: calc(var(--acc-radius) - 4px);
+  padding: 10px;
+  border: 1px solid rgba(40, 41, 39, 0.06);
+}
+.acc-weekdays,
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.acc-weekdays {
+  margin-bottom: 4px;
+}
+.acc-wd {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--acc-muted);
+  padding: 4px 0;
+}
+.acc-cell {
+  min-height: 78px;
+  border-radius: 12px;
+  background: #faf9f7;
+  padding: 6px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid transparent;
+}
+.acc-cell.is-empty {
+  background: transparent;
+  min-height: 0;
+}
+.acc-cell.has-events {
+  background: #fff;
+  border-color: rgba(40, 41, 39, 0.08);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.acc-cell.has-events:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(40, 41, 39, 0.07);
+}
+.acc-cell.is-today {
+  box-shadow: inset 0 0 0 2px var(--acc-orange);
+}
+.acc-daynum {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc-ink);
+  line-height: 1.2;
+}
+.acc-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+}
+.acc-chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(135, 129, 119, 0.14);
+  color: #5c574f;
+  transition: transform 0.12s ease;
+}
+.acc-chip:hover {
+  transform: translateY(-0.5px);
+}
+.acc-chip.is-done {
+  background: rgba(135, 129, 119, 0.16);
+  color: #5c574f;
+}
+.acc-chip.is-todo {
+  background: rgba(243, 147, 87, 0.2);
+  color: #b85a1e;
+}
+.acc-chip.is-warn {
+  background: rgba(226, 91, 69, 0.16);
+  color: #b33a28;
+}
+
+.acc-st {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.acc-st.is-done {
+  color: #878177;
+}
+.acc-st.is-todo {
+  color: #F39357; /* 計劃中／待後續 — orange on beige, not gold */
+}
+.acc-st.is-warn {
+  color: #E25B45;
+}
+
+.acc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 10px 2px 0;
+  font-size: 11px;
+}
+.acc-legend .acc-st {
+  font-size: 11px;
+}
+
+.acc-detail-panel {
+  margin-top: 12px;
+  background: #fff;
+  border-radius: calc(var(--acc-radius) - 4px);
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(40, 41, 39, 0.08);
+}
+.acc-detail-panel[hidden] {
+  display: none !important;
+}
+.acc-detail-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--acc-ink);
+  margin-bottom: 6px;
+}
+.acc-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.acc-detail-date {
+  font-size: 12px;
+  color: var(--acc-muted);
+  font-weight: 600;
+}
+.acc-detail-scope {
+  font-size: 12px;
+  color: var(--acc-muted);
+  margin-bottom: 6px;
+}
+.acc-detail-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--acc-ink);
+  line-height: 1.55;
+}
+.acc-detail-close,
+.acc-multi-pick {
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--acc-beige);
+  color: var(--acc-ink);
+  transition: transform 0.12s ease;
+}
+.acc-detail-close:hover,
+.acc-multi-pick:hover {
+  transform: translateY(-1px);
+}
+.acc-multi-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #faf9f7;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+.acc-detail.is-multi .acc-detail-close {
+  margin-top: 12px;
+}
+
+.acc-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.acc-side-sec {
+  background: #fff;
+  border-radius: var(--acc-radius);
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(40, 41, 39, 0.06);
+  box-shadow: 0 1px 0 rgba(40, 41, 39, 0.03);
+  position: relative;
+}
+.acc-side-sec::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 5px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--acc-red);
+}
+.acc-side-sec.is-c1::before { background: var(--acc-red); }
+.acc-side-sec.is-c2::before { background: var(--acc-orange); }
+.acc-side-sec.is-c3::before { background: var(--acc-gold); }
+.acc-side-h {
+  margin: 0 0 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.acc-side-sec.is-c1 .acc-side-h { color: var(--acc-red); }
+.acc-side-sec.is-c2 .acc-side-h { color: var(--acc-orange); }
+.acc-side-sec.is-c3 .acc-side-h { color: var(--acc-gold); }
+.acc-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.acc-side-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: var(--acc-beige);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.acc-side-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(40, 41, 39, 0.06);
+}
+.acc-side-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: baseline;
+}
+.acc-side-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc-ink);
+}
+.acc-side-scope {
+  font-size: 11px;
+  color: var(--acc-muted);
+}
+
+.acc-foot {
+  margin-top: 14px;
+  padding: 10px 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--acc-muted);
+  border-top: 1px solid var(--acc-line);
+}
+
+/* Phone: stack calendar then lists; same column width; beige full width */
+@media (max-width: 900px) {
+  .acc-layout {
+    grid-template-columns: 1fr;
+  }
+  .acc-side {
+    width: 100%;
+  }
+  .acc-side-sec {
+    width: 100%;
+  }
+  .acc-cell {
+    min-height: 64px;
+  }
+  .acc-chip {
+    font-size: 9px;
+    padding: 2px 3px;
+  }
+}
+
+@media (max-width: 700px) {
+  .acc-purpose,
+  .acc-main {
+    border-radius: var(--acc-radius);
+  }
+  .acc-month-title {
+    font-size: 16px;
+    min-width: 0;
+    flex: 1 1 100%;
+    order: -1;
+    width: 100%;
+  }
+  .acc-toolbar {
+    gap: 8px;
+  }
+  .acc-cell {
+    min-height: 56px;
+    padding: 4px 3px;
+  }
+  .acc-daynum {
+    font-size: 11px;
+  }
+  .acc-chip {
+    font-size: 9px;
+  }
+  .acc-grid-wrap {
+    padding: 6px;
+  }
+  .acc-weekdays,
+  .acc-grid {
+    gap: 3px;
+  }
+}
+
+
+/* =====================================================================
+   Fluid site chrome — calendar PAGE only (preview pack).
+   Pack site.css hard-locks a 1440 canvas (body/stage/shell/cover). This
+   route keeps hero + header + 分頁 nav, so it must shrink to the viewport
+   instead of scaling like a fullscreen typography briefing.
+   Scoped with :has(.acc) / :has([data-acc-mount]) so other pack pages are
+   untouched. Do not copy into live css/site.css without an explicit ask.
+   ===================================================================== */
+
+body:has(.acc),
+body:has([data-acc-mount]) {
+  min-width: 0;
+  width: 100%;
+}
+
+body:has(.acc) .stage,
+body:has(.acc) .shell,
+body:has(.acc) .cover,
+body:has([data-acc-mount]) .stage,
+body:has([data-acc-mount]) .shell,
+body:has([data-acc-mount]) .cover {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+body:has(.acc) #view-area,
+body:has([data-acc-mount]) #view-area {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Computer widths below the old 1440 lock */
+@media (max-width: 1439px) {
+  body:has(.acc) .main,
+  body:has([data-acc-mount]) .main {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  body:has(.acc) .area-body,
+  body:has([data-acc-mount]) .area-body {
+    grid-template-columns: minmax(160px, 200px) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  body:has(.acc) .time,
+  body:has([data-acc-mount]) .time {
+    font-size: 44px;
+  }
+
+  body:has(.acc) .date-line,
+  body:has([data-acc-mount]) .date-line {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1100px) {
+  body:has(.acc) .main,
+  body:has([data-acc-mount]) .main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  body:has(.acc) .area-body,
+  body:has([data-acc-mount]) .area-body {
+    grid-template-columns: minmax(140px, 176px) minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Phone: collapse left 分頁 nav; shrink banner; use full width */
+@media (max-width: 700px) {
+  body:has(.acc) .main,
+  body:has([data-acc-mount]) .main {
+    padding: 16px 12px 12px;
+  }
+
+  body:has(.acc) .cover,
+  body:has([data-acc-mount]) .cover {
+    height: 96px;
+    flex-basis: 96px;
+  }
+
+  body:has(.acc) .header,
+  body:has([data-acc-mount]) .header {
+    align-items: center;
+    gap: 10px;
+  }
+
+  body:has(.acc) .header h1,
+  body:has([data-acc-mount]) .header h1 {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  body:has(.acc) .header h1 img,
+  body:has([data-acc-mount]) .header h1 img {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  body:has(.acc) .datetime,
+  body:has([data-acc-mount]) .datetime {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  body:has(.acc) .dow,
+  body:has([data-acc-mount]) .dow {
+    font-size: 11px;
+  }
+
+  body:has(.acc) .date-line,
+  body:has([data-acc-mount]) .date-line {
+    font-size: 13px;
+  }
+
+  body:has(.acc) .tz,
+  body:has([data-acc-mount]) .tz {
+    font-size: 10px;
+  }
+
+  body:has(.acc) .time,
+  body:has([data-acc-mount]) .time {
+    font-size: 28px;
+  }
+
+  body:has(.acc) .area-body,
+  body:has([data-acc-mount]) .area-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  body:has(.acc) .area-nav,
+  body:has([data-acc-mount]) .area-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 2px;
+    padding-bottom: 6px;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body:has(.acc) .area-nav a,
+  body:has([data-acc-mount]) .area-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 10px 10px;
+    font-size: 13px;
+  }
+
+  body:has(.acc) .area-nav a.area-nav-home,
+  body:has([data-acc-mount]) .area-nav a.area-nav-home {
+    margin-bottom: 0;
+  }
+
+  body:has(.acc) .area-nav a.is-current::before,
+  body:has([data-acc-mount]) .area-nav a.is-current::before {
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: 2px;
+    width: auto;
+    height: 3px;
+    transform: none;
+  }
+
+  body:has(.acc) .area-main,
+  body:has([data-acc-mount]) .area-main {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body:has(.acc) .area-main h2,
+  body:has([data-acc-mount]) .area-main h2 {
+    font-size: 16px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

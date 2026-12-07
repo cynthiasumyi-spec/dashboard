@@ -122,7 +122,12 @@
       el.hidden = !on;
       el.setAttribute("aria-hidden", on ? "false" : "true");
     });
-    if (name !== "area") setNativeBriefingMode(false);
+    if (name !== "area") {
+      setNativeBriefingMode(false);
+      /* Drop the calendar mount so body:has(.acc) does not restyle other views. */
+      const card = document.getElementById("area-card");
+      if (card) card.innerHTML = "";
+    }
     const shell = document.querySelector("#view-" + name + " .shell");
     if (shell) {
       shell.classList.toggle("is-inner", name === "area");
@@ -552,6 +557,10 @@
           const name = attr.name.toLowerCase();
           if (name === "class" || name === "id" || name === "title" || name === "aria-label") {
             el.setAttribute(name, attr.value);
+            return;
+          }
+          if (name === "data-acc-mount") {
+            el.setAttribute("data-acc-mount", "");
             return;
           }
           if (name === "data-label") {
@@ -1018,8 +1027,25 @@
       .catch(() => {});
   }
 
+  function pageBodyHtml(page) {
+    if (!page || pageHasNativeBriefing(page)) return "";
+    return typeof page.body_html === "string" ? page.body_html.trim() : "";
+  }
+
+  function mountActionCalendar(root) {
+    if (!root || !root.querySelector("[data-acc-mount]")) return;
+    if (typeof window.AccCalendarMount === "function") window.AccCalendarMount(root);
+  }
+
   function appendPageBody(card, area, page) {
-    if (page.body_text && !pageHasNativeBriefing(page)) {
+    const html = pageBodyHtml(page);
+    if (html) {
+      const body = document.createElement("div");
+      body.className = "page-body";
+      body.innerHTML = sanitizeBriefingHtml(html);
+      card.appendChild(body);
+      mountActionCalendar(body);
+    } else if (page.body_text && !pageHasNativeBriefing(page)) {
       const body = document.createElement("div");
       body.className = "page-body";
       body.textContent = page.body_text;
@@ -1087,7 +1113,7 @@
       if (children.length) card.appendChild(renderPageCardGrid(area, children));
       appendPageBody(card, area, page);
       const hasBriefing = Array.isArray(page.briefing_slides) && page.briefing_slides.length > 0;
-      if (!page.body_text && !page.link_url && !children.length && !hasBriefing) {
+      if (!page.body_text && !page.link_url && !children.length && !hasBriefing && !pageBodyHtml(page)) {
         const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
         if (!decisions.length) {
           const p = document.createElement("p");

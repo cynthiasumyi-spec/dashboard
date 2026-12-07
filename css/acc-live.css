@@ -1,0 +1,59 @@
+/* Live-site integration for the action calendar page only.
+   css/acc.css is the approved sheet and is loaded unchanged. Two rules
+   on current main outrank it:
+   - .area-main h2 sets every heading on an area page to 15px, including
+     the calendar month title.
+   - Phone portrait hides #area-nav and shows 「目錄」. The approved phone
+     page keeps a horizontal nav, with 「其他」one swipe away.
+   Scoped to the calendar mount. Other pages and briefing fullscreen
+   are unchanged. */
+
+body:has(.acc) .area-main h2.acc-month-title,
+body:has([data-acc-mount]) .area-main h2.acc-month-title {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+  body:has(.acc) .area-main h2.acc-month-title,
+  body:has([data-acc-mount]) .area-main h2.acc-month-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  html:not(.is-briefing-fullscreen) body:has(.acc) #view-area .area-nav,
+  html:not(.is-briefing-fullscreen) body:has([data-acc-mount]) #view-area .area-nav {
+    display: flex;
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    z-index: auto;
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 2px;
+    padding: 0 0 6px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html:not(.is-briefing-fullscreen) body:has(.acc) #view-area .area-nav a,
+  html:not(.is-briefing-fullscreen) body:has([data-acc-mount]) #view-area .area-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  html:not(.is-briefing-fullscreen) body:has(.acc) #view-area .area-dir-toggle,
+  html:not(.is-briefing-fullscreen) body:has([data-acc-mount]) #view-area .area-dir-toggle,
+  html:not(.is-briefing-fullscreen) body:has(.acc) #view-area .area-dir-head,
+  html:not(.is-briefing-fullscreen) body:has([data-acc-mount]) #view-area .area-dir-head,
+  html:not(.is-briefing-fullscreen) body:has(.acc) #view-area .area-dir-backdrop,
+  html:not(.is-briefing-fullscreen) body:has([data-acc-mount]) #view-area .area-dir-backdrop {
+    display: none;
+  }
+}
