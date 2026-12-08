@@ -81,12 +81,14 @@
   function renderTrend(svg, data) {
     const weeks = (data && data.weeks) || [];
     const series = (data && data.series) || [];
+    /* Homepage one-screen chart: viewBox 328×110 (plot compressed vertically). */
     const vbW = 328;
-    const vbH = 200;
+    const vbH = 110;
     const x0 = 24;
     const x1 = 300;
-    const y0 = 20;
-    const y1 = 174;
+    const y0 = 14;
+    const y1 = 84;
+    const xLabelY = 102;
     const font = "Nunito, 源泉圓體, sans-serif";
 
     const values = [];
@@ -118,7 +120,7 @@
         let anchor = "middle";
         if (i === 0) anchor = "start";
         if (i === weeks.length - 1) anchor = "end";
-        parts.push(`<text x="${x.toFixed(1)}" y="192" text-anchor="${anchor}" font-size="10" fill="#878177" font-family="${font}">${escapeXml(label)}</text>`);
+        parts.push(`<text x="${x.toFixed(1)}" y="${xLabelY}" text-anchor="${anchor}" font-size="10" fill="#878177" font-family="${font}">${escapeXml(label)}</text>`);
       });
 
       /* Draw lower series first so the later / higher-contrast lines sit on top; KR last if present. */
