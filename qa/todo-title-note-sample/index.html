@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>樣本 · 短標題與備註（未上線）</title>
+  <link rel="stylesheet" href="sample.css" />
+</head>
+<body>
+  <header class="review-head">
+    <h1>短標題與備註（樣本，未上線）</h1>
+    <p class="review-lead">標題是事情的短意。備註是實際要做的內容，放在標題底下，字較小、顏色較靜。此頁只用示範資料，不接入正式資料庫，也不會改到已上線的網站。</p>
+  </header>
+
+  <section class="shot" id="shot-personal">
+    <p class="shot-caption">樣本 · 主頁右側個人待辦 · 未上線</p>
+    <div class="frame-home">
+      <article class="todos" aria-label="個人待辦">
+        <div class="todos-head">
+          <h2 class="accent-title">個人待辦</h2>
+          <p class="todos-status">未完成 2 項</p>
+        </div>
+        <ul class="todo-list">
+          <li class="todo is-open">
+            <span class="check" aria-hidden="true"></span>
+            <div class="todo-copy">
+              <p class="todo-title">更新商店名稱／關鍵字</p>
+              <p class="todo-note">隨下一版。已批准（10/3）；五語商店文案已寫好，貼上日期未記錄；德國名稱待德語母語審稿。</p>
+            </div>
+          </li>
+          <li class="todo is-open">
+            <span class="check" aria-hidden="true"></span>
+            <div class="todo-copy">
+              <p class="todo-title">日本截圖重拍</p>
+              <p class="todo-note">隨下一版。日本 → 韓國；待 Cynthia 批准 07。</p>
+            </div>
+          </li>
+          <li class="todo is-add">
+            <button type="button" class="todo-add">
+              <span class="check" aria-hidden="true"></span>
+              <span class="todo-title">新增待辦</span>
+            </button>
+          </li>
+        </ul>
+        <p class="todo-more">已完成 3 項。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="shot" id="shot-team">
+    <p class="shot-caption">樣本 · 任務與行事／團隊任務 · 未上線</p>
+    <div class="frame-team">
+      <header class="team-header">
+        <div class="brand">
+          <img src="../../assets/bricks-app-icon.png" alt="" width="28" height="28" />
+          <span>Bricks工作空間</span>
+        </div>
+        <div class="datetime">
+          <div class="date-block">
+            <div class="dow">星期二</div>
+            <div class="date-line">12月8日</div>
+            <div class="tz">香港時間</div>
+          </div>
+          <div class="time">10:03</div>
+        </div>
+      </header>
+
+      <div class="area-body">
+        <nav class="area-nav" aria-label="分頁">
+          <a class="area-nav-home" href="#shot-personal">主頁</a>
+          <a href="#shot-team">現行主線與 ASO</a>
+          <a href="#shot-team">報告</a>
+          <a class="is-current" href="#shot-team" aria-current="page">任務與行事</a>
+          <a href="#shot-team">社群</a>
+          <a href="#shot-team">其他</a>
+        </nav>
+
+        <div class="area-main">
+          <h2 class="accent-title page-title">團隊任務追蹤</h2>
+          <p class="page-note">標題是短意，下一行是實際要做的事。負責人與日期仍在更下面。此頁不會儲存勾選。</p>
+
+          <div class="nl-panel">
+            <section class="nl-section" aria-label="未開始">
+              <div class="nl-section-head">
+                <h3 class="accent-title nl-section-title is-open">未開始</h3>
+                <span class="nl-section-count">1 項</span>
+              </div>
+              <div class="nl-panel-white">
+                <div class="nl-list">
+                  <label class="nl-row">
+                    <input class="nl-check" type="checkbox" />
+                    <span class="nl-body">
+                      <span class="nl-title">template／brick 摘要</span>
+                      <span class="nl-note">待 Cynthia 批准後開始</span>
+                      <span class="nl-meta">
+                        <span>Leo</span>
+                        <span aria-hidden="true">·</span>
+                        <span>2026-10-04</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="nl-status is-open">未開始</span>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="nl-section" aria-label="已完成">
+              <div class="nl-section-head">
+                <h3 class="accent-title nl-section-title is-done">已完成</h3>
+                <span class="nl-section-count">1 項</span>
+              </div>
+              <div class="nl-panel-white">
+                <div class="nl-list">
+                  <label class="nl-row is-done">
+                    <input class="nl-check" type="checkbox" checked />
+                    <span class="nl-body">
+                      <span class="nl-title">日韓截圖本土化</span>
+                      <span class="nl-note">10/6 已合併到「App Store 截圖（本土化及重新設計）」，改由 Chloe 負責</span>
+                      <span class="nl-meta">
+                        <span>Ella</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="nl-status is-done">已完成</span>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
