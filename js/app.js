@@ -274,28 +274,126 @@
     more.textContent = doneCount > 0 ? "已完成 " + doneCount + " 項。" : "";
   }
 
+  let detachTodoConfirm = function () {};
+  let todoConfirmButton = null;
+  let todoRemoveArmedAt = 0;
+
+  function todoRemoveIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M4.5 4.5l7 7M11.5 4.5l-7 7");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.5");
+    path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function disarmTodoConfirm() {
+    detachTodoConfirm();
+    const button = todoConfirmButton;
+    todoConfirmButton = null;
+    todoRemoveArmedAt = 0;
+    if (!button || !button.isConnected || button.dataset.confirm !== "1") return;
+    const label = button.getAttribute("data-title") || "待辦";
+    button.dataset.confirm = "";
+    button.classList.remove("is-confirm");
+    button.disabled = false;
+    button.textContent = "";
+    button.setAttribute("aria-label", "刪除「" + label + "」");
+    button.appendChild(todoRemoveIcon());
+  }
+
   function todoRow(todo, showDoneStyle) {
     const row = document.createElement("div");
     row.className = "todo" + (todo.is_done ? "" : " is-open");
+    row.setAttribute("data-id", String(todo.id));
+    const label = todo.title || "待辦";
     const box = document.createElement("input");
     box.type = "checkbox";
     box.className = "check";
     box.checked = !!todo.is_done;
-    box.setAttribute("aria-label", todo.title || "待辦");
+    box.setAttribute("aria-label", label);
     box.addEventListener("change", () => tickTodo(todo.id, box.checked, box));
-    const main = document.createElement("div");
-    main.className = "todo-main";
     const title = document.createElement("button");
     title.type = "button";
     title.className = "todo-title";
     title.textContent = todo.title || "";
-    title.addEventListener("click", () => beginEditTodo(row, todo));
-    main.appendChild(title);
+    title.setAttribute("aria-label", "編輯「" + label + "」");
+    title.addEventListener("mousedown", function (event) {
+      if (document.querySelector("#todo-list .todo-title-input")) event.preventDefault();
+    });
+    title.addEventListener("click", function () {
+      const open = document.querySelector("#todo-list .todo-title-input");
+      if (open) {
+        pendingEditId = String(todo.id);
+        open.blur();
+        return;
+      }
+      beginEditTodo(row, todo);
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "todo-remove";
+    remove.setAttribute("data-title", label);
+    remove.setAttribute("aria-label", "刪除「" + label + "」");
+    remove.appendChild(todoRemoveIcon());
+    remove.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    remove.addEventListener("click", function () { onTodoRemove(remove, row, todo); });
     row.appendChild(box);
-    row.appendChild(main);
-    row.appendChild(todoActions(row, todo));
+    row.appendChild(title);
+    row.appendChild(remove);
     if (showDoneStyle && todo.is_done) box.classList.add("is-done");
     return row;
+  }
+
+  function onTodoRemove(button, row, todo) {
+    if (button.dataset.busy === "1") return;
+    if (button.dataset.confirm !== "1") {
+      disarmTodoConfirm();
+      button.dataset.confirm = "1";
+      button.classList.add("is-confirm");
+      button.textContent = "刪除";
+      button.setAttribute("aria-label", "再按一次刪除「" + (todo.title || "待辦") + "」");
+      todoConfirmButton = button;
+      todoRemoveArmedAt = Date.now();
+      function onDoc(event) {
+        if (row.contains(event.target)) return;
+        disarmTodoConfirm();
+      }
+      function onKey(event) {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        disarmTodoConfirm();
+      }
+      document.addEventListener("click", onDoc, true);
+      document.addEventListener("keydown", onKey, true);
+      detachTodoConfirm = function () {
+        document.removeEventListener("click", onDoc, true);
+        document.removeEventListener("keydown", onKey, true);
+        detachTodoConfirm = function () {};
+      };
+      return;
+    }
+    if (Date.now() - todoRemoveArmedAt < 450) return;
+    button.dataset.busy = "1";
+    button.disabled = true;
+    detachTodoConfirm();
+    todoConfirmButton = null;
+    removeTodo(todo.id).then(function () {
+      setTodoError("");
+      paintTodos();
+    }).catch(function (err) {
+      button.dataset.busy = "";
+      button.disabled = false;
+      setTodoError(todoErrorMessage(err, "delete"));
+    });
   }
 
   function todoTitle(raw) {
@@ -338,134 +436,92 @@
     return action === "delete" ? "無法刪除，請再試一次。" : "無法儲存，請再試一次。";
   }
 
+  let pendingEditId = null;
+
   function paintTodos() {
+    detachTodoConfirm();
+    todoConfirmButton = null;
     renderHomeTodos(todoList());
     repaintPersonalNotion();
+    if (!pendingEditId) return;
+    const id = pendingEditId;
+    pendingEditId = null;
+    const item = todoList().find(function (todo) { return String(todo.id) === id; });
+    let next = null;
+    document.querySelectorAll("#todo-list .todo").forEach(function (el) {
+      if (el.getAttribute("data-id") === id) next = el;
+    });
+    if (next && item) beginEditTodo(next, item);
   }
 
   function beginEditTodo(row, todo) {
     if (!row || row.classList.contains("is-editing")) return;
+    disarmTodoConfirm();
     row.classList.add("is-editing");
     const box = row.querySelector(".check");
     if (box) box.disabled = true;
-    const actions = row.querySelector(".todo-actions");
-    if (actions) actions.hidden = true;
-    const main = row.querySelector(".todo-main");
-    if (!main) return;
-    main.textContent = "";
-    const form = document.createElement("form");
-    form.className = "todo-edit";
-    form.noValidate = true;
-    form.setAttribute("autocomplete", "off");
+    const title = row.querySelector(".todo-title");
+    if (!title) return;
     const input = document.createElement("input");
     input.type = "text";
+    input.className = "todo-title-input";
     input.maxLength = 200;
     input.value = todo.title || "";
     input.setAttribute("aria-label", "待辦標題");
-    const buttons = document.createElement("div");
-    buttons.className = "todo-edit-actions";
-    const save = document.createElement("button");
-    save.type = "submit";
-    save.textContent = "儲存";
-    const cancel = document.createElement("button");
-    cancel.type = "button";
-    cancel.textContent = "取消";
-    buttons.appendChild(save);
-    buttons.appendChild(cancel);
-    form.appendChild(input);
-    form.appendChild(buttons);
-    main.appendChild(form);
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("enterkeyhint", "done");
+    title.replaceWith(input);
     input.focus();
-    input.select();
-    cancel.addEventListener("click", function () {
-      setTodoError("");
-      paintTodos();
-    });
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setTodoError("");
-        paintTodos();
-      }
-    });
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+    const end = input.value.length;
+    input.setSelectionRange(end, end);
+    let settled = false;
+    function finish(commit) {
+      if (settled) return;
       const parsed = todoTitle(input.value);
+      const blank = !String(input.value || "").trim();
       if (parsed.error) {
+        if (!commit || blank || pendingEditId) {
+          if (pendingEditId && !blank && commit) setTodoError("");
+          settled = true;
+          if (!pendingEditId) setTodoError("");
+          paintTodos();
+          return;
+        }
         setTodoError(parsed.error);
         input.focus();
         return;
       }
-      if (parsed.title === (todo.title || "")) {
+      if (!commit || parsed.title === (todo.title || "")) {
+        settled = true;
         setTodoError("");
         paintTodos();
         return;
       }
-      save.disabled = true;
-      cancel.disabled = true;
+      settled = true;
+      input.disabled = true;
       updateTodoTitle(todo.id, parsed.title).then(function () {
         setTodoError("");
         paintTodos();
       }).catch(function (err) {
-        save.disabled = false;
-        cancel.disabled = false;
+        pendingEditId = null;
+        settled = false;
+        input.disabled = false;
         setTodoError(todoErrorMessage(err, "save"));
+        input.focus();
       });
+    }
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        finish(false);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        finish(true);
+      }
     });
-  }
-
-  function todoActions(row, todo) {
-    const actions = document.createElement("div");
-    actions.className = "todo-actions";
-    actions.setAttribute("aria-live", "polite");
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.className = "todo-textbtn";
-    edit.textContent = "編輯";
-    edit.setAttribute("aria-label", "編輯「" + (todo.title || "待辦") + "」");
-    edit.addEventListener("click", function () {
-      beginEditTodo(row, todo);
+    input.addEventListener("blur", function () {
+      finish(true);
     });
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "todo-textbtn";
-    del.textContent = "刪除";
-    del.setAttribute("aria-label", "刪除「" + (todo.title || "待辦") + "」");
-    del.addEventListener("click", function () {
-      if (del.dataset.confirm === "1") return;
-      del.dataset.confirm = "1";
-      const yes = document.createElement("button");
-      yes.type = "button";
-      yes.className = "todo-textbtn is-confirm";
-      yes.textContent = "確定刪除";
-      yes.setAttribute("aria-label", "確定刪除「" + (todo.title || "待辦") + "」");
-      const no = document.createElement("button");
-      no.type = "button";
-      no.className = "todo-textbtn";
-      no.textContent = "取消";
-      no.addEventListener("click", function () {
-        setTodoError("");
-        paintTodos();
-      });
-      yes.addEventListener("click", function () {
-        yes.disabled = true;
-        no.disabled = true;
-        edit.disabled = true;
-        removeTodo(todo.id).then(function () {
-          setTodoError("");
-          paintTodos();
-        }).catch(function (err) {
-          setTodoError(todoErrorMessage(err, "delete"));
-          paintTodos();
-        });
-      });
-      /* 取消 replaces 刪除 in place, so a double-click does not confirm. */
-      del.replaceWith(no);
-      no.after(yes);
-    });
-    actions.appendChild(edit);
-    actions.appendChild(del);
-    return actions;
   }
 
   function bindTodoEditor() {
@@ -475,25 +531,28 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const input = document.getElementById("todo-add-title");
-      const button = form.querySelector("button");
       const parsed = todoTitle(input ? input.value : "");
-      if (parsed.error) {
-        setTodoError(parsed.error);
+      if (!input || !String(input.value || "").trim()) {
+        setTodoError("請寫下待辦。");
         if (input) input.focus();
         return;
       }
+      if (parsed.error) {
+        setTodoError(parsed.error);
+        input.focus();
+        return;
+      }
       setTodoError("");
-      if (button) button.disabled = true;
+      input.disabled = true;
       createTodo(parsed.title).then(function () {
-        if (input) {
-          input.value = "";
-          input.focus();
-        }
+        input.disabled = false;
+        input.value = "";
         paintTodos();
+        input.focus();
       }).catch(function (err) {
+        input.disabled = false;
         setTodoError(todoErrorMessage(err, "save"));
-      }).then(function () {
-        if (button) button.disabled = false;
+        input.focus();
       });
     });
   }

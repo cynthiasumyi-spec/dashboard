@@ -5392,80 +5392,24 @@ html:not(.is-briefing-fullscreen) #view-login .header {
   }
 }
 
-/* Homepage personal-todo editing. Keeps the existing card, type, and 28px radius.
-   Does not restyle the board, KPI cards, or briefing pages. */
-.todo-list:empty { display: none; }
-.todo-add {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+/* Homepage personal todos, Reminders-like: circle and title, a quiet
+   field at the bottom, and a delete mark only while the row is in use.
+   The 200px rail, card radius, and the rest of the board stay as they are. */
+.todos .todo {
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   gap: 6px;
-  min-width: 0;
+  align-items: center;
+  padding: 3px 0;
 }
-.todo-add input,
-.todo-edit input {
-  font-family: var(--font);
-  font-synthesis: none;
-  font-size: 12.5px;
-  font-weight: 400;
+.todo-list:empty { display: none; }
+.todos ::selection {
+  background: #d7f3ee;
   color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 7px 10px;
-  width: 100%;
-  min-width: 0;
 }
-.todo-add input::placeholder { color: var(--faint); }
-.todo-add input:focus,
-.todo-edit input:focus {
-  outline: 2px solid var(--sage);
-  outline-offset: 1px;
-  border-color: var(--sage);
-}
-.todo-add button,
-.todo-edit button[type="submit"] {
-  font-family: var(--font);
-  font-synthesis: none;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--track);
-  border: none;
-  border-radius: 18px;
-  padding: 7px 12px;
-  cursor: pointer;
-  align-self: flex-start;
-}
-.todo-add button:hover,
-.todo-edit button[type="submit"]:hover { background: #e7e2d8; }
-.todo-add button:focus-visible,
-.todo-edit button:focus-visible,
-.todo-textbtn:focus-visible,
-button.todo-title:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: 2px;
-}
-.todo-add button:disabled,
-.todo-edit button:disabled,
-.todo-textbtn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-.todo-form-error {
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--orange);
-  word-break: keep-all;
-  line-break: strict;
-}
-.todo-form-error:empty { display: none; }
 button.todo-title {
   display: block;
   width: 100%;
+  min-width: 0;
   font-family: inherit;
   font-weight: inherit;
   font-size: 12.5px;
@@ -5474,46 +5418,109 @@ button.todo-title {
   white-space: normal;
   background: none;
   border: 0;
+  padding: 1px 0;
+  cursor: text;
+  border-radius: 4px;
+}
+button.todo-title:focus-visible,
+.todo-title-input:focus-visible,
+.todo-add input:focus-visible,
+.todo-remove:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.todo-title-input,
+.todo-add input {
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 1px 0;
+  width: 100%;
+  min-width: 0;
+  caret-color: var(--ink);
+}
+.todo-title-input:focus,
+.todo-add input:focus {
+  outline: none;
+  box-shadow: inset 0 -1px 0 #5c574f;
+}
+.todo-title-input:focus-visible,
+.todo-add input:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.todo-add {
+  margin-top: 2px;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding: 3px 0;
+  min-width: 0;
+}
+.todo-add-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  box-sizing: border-box;
+}
+.todo-add input::placeholder { color: #7a756f; }
+.todo-remove {
+  width: 16px;
+  height: 16px;
+  margin: 0;
   padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5c574f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
 }
-.todo-main { min-width: 0; }
-.todo-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+.todo:hover .todo-remove,
+.todo:focus-within .todo-remove,
+.todo.is-editing .todo-remove,
+.todo-remove.is-confirm,
+.todo-remove:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
 }
-.todo-textbtn,
-.todo-edit button[type="button"] {
+.todo-remove.is-confirm {
+  width: auto;
+  height: auto;
+  padding: 0 1px;
+  color: #9a341f;
   font-family: var(--font);
   font-synthesis: none;
   font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
+  line-height: 1.2;
   white-space: nowrap;
 }
-.todo-textbtn.is-confirm { color: var(--orange); }
-.todo.is-editing {
-  grid-template-columns: 18px minmax(0, 1fr);
+.todo-remove:disabled { cursor: default; }
+.todo-form-error {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #9a341f;
+  word-break: keep-all;
+  line-break: strict;
 }
-.todo.is-editing .todo-edit {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.todo-edit-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.todos .todo-add input { min-width: 132px; }
+.todo-form-error:empty { display: none; }
 
 
 /* ===== Pricing typography briefing (appended; do not edit viewing stack, typography briefing blocks, or homepage phone reflow above) ===== */
