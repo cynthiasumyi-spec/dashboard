@@ -5392,6 +5392,129 @@ html:not(.is-briefing-fullscreen) #view-login .header {
   }
 }
 
+/* Homepage personal-todo editing. Keeps the existing card, type, and 28px radius.
+   Does not restyle the board, KPI cards, or briefing pages. */
+.todo-list:empty { display: none; }
+.todo-add {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+.todo-add input,
+.todo-edit input {
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 7px 10px;
+  width: 100%;
+  min-width: 0;
+}
+.todo-add input::placeholder { color: var(--faint); }
+.todo-add input:focus,
+.todo-edit input:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 1px;
+  border-color: var(--sage);
+}
+.todo-add button,
+.todo-edit button[type="submit"] {
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--track);
+  border: none;
+  border-radius: 18px;
+  padding: 7px 12px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+.todo-add button:hover,
+.todo-edit button[type="submit"]:hover { background: #e7e2d8; }
+.todo-add button:focus-visible,
+.todo-edit button:focus-visible,
+.todo-textbtn:focus-visible,
+button.todo-title:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.todo-add button:disabled,
+.todo-edit button:disabled,
+.todo-textbtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.todo-form-error {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--orange);
+  word-break: keep-all;
+  line-break: strict;
+}
+.todo-form-error:empty { display: none; }
+button.todo-title {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.todo-main { min-width: 0; }
+.todo-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.todo-textbtn,
+.todo-edit button[type="button"] {
+  font-family: var(--font);
+  font-synthesis: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.todo-textbtn.is-confirm { color: var(--orange); }
+.todo.is-editing {
+  grid-template-columns: 18px minmax(0, 1fr);
+}
+.todo.is-editing .todo-edit {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.todo-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.todos .todo-add input { min-width: 132px; }
+
 
 /* ===== Pricing typography briefing (appended; do not edit viewing stack, typography briefing blocks, or homepage phone reflow above) ===== */
 
