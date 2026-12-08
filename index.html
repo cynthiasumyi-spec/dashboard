@@ -98,64 +98,74 @@
               </div>
             </header>
 
-            <section class="kpis" aria-label="現況摘要">
-              <article class="card">
-                <h2>本週首次下載</h2>
-                <div class="window" id="first-window"></div>
-                <div class="kpi-body">
-                  <div class="ring" id="first-ring" aria-hidden="true"></div>
-                  <div class="kpi-copy">
-                    <ul class="legend" id="first-legend"></ul>
-                    <p class="note" id="first-wow"></p>
+            <div class="home-board">
+              <div class="home-board-main">
+                <section class="kpis" aria-label="現況摘要">
+                  <article class="card">
+                    <h2>本週首次下載</h2>
+                    <div class="window" id="first-window"></div>
+                    <div class="kpi-body">
+                      <div class="ring" id="first-ring" aria-hidden="true"></div>
+                      <div class="kpi-copy">
+                        <ul class="legend" id="first-legend"></ul>
+                        <p class="note" id="first-wow"></p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="card kpi-slim">
+                    <h2>真正在使用</h2>
+                    <div class="window" id="active-window"></div>
+                    <div class="kpi-num" id="active-num"></div>
+                    <p class="unknown" id="active-unknown"></p>
+                    <p class="note" id="active-note"></p>
+                  </article>
+
+                  <article class="card kpi-slim">
+                    <h2>總付費人數</h2>
+                    <div class="window" id="paid-window"></div>
+                    <div class="kpi-num" id="paid-num"></div>
+                    <p class="note" id="paid-note"></p>
+                  </article>
+                </section>
+
+                <section class="mid" aria-label="下載與地區">
+                  <article class="card download-bundle">
+                    <h2 class="bundle-title">下載與地區</h2>
+                    <div class="download-bundle-body">
+                      <div class="regions-panel">
+                        <h2>前五地區</h2>
+                        <div class="window" id="top-window"></div>
+                        <div class="bars" id="top-bars"></div>
+                        <p class="note" id="top-note"></p>
+                      </div>
+                      <div class="trend-panel">
+                        <h2>地區首次下載變化</h2>
+                        <div class="window" id="trend-window"></div>
+                        <svg class="trend-chart" id="trend-chart" viewBox="0 0 328 110" role="img" aria-label="地區首次下載變化"></svg>
+                        <div class="trend-legend" id="trend-legend"></div>
+                      </div>
+                    </div>
+                  </article>
+                </section>
+              </div>
+
+              <aside class="todos-rail" aria-label="個人待辦">
+                <article class="card todos">
+                  <div class="todos-head">
+                    <h2>個人待辦</h2>
+                    <span class="todos-status" id="todo-status"></span>
                   </div>
-                </div>
-              </article>
-
-              <article class="card kpi-slim">
-                <h2>真正在使用</h2>
-                <div class="window" id="active-window"></div>
-                <div class="kpi-num" id="active-num"></div>
-                <p class="unknown" id="active-unknown"></p>
-                <p class="note" id="active-note"></p>
-              </article>
-
-              <article class="card kpi-slim">
-                <h2>總付費人數</h2>
-                <div class="window" id="paid-window"></div>
-                <div class="kpi-num" id="paid-num"></div>
-                <p class="note" id="paid-note"></p>
-              </article>
-            </section>
-
-            <section class="mid">
-              <article class="card regions">
-                <h2>前五地區</h2>
-                <div class="window" id="top-window"></div>
-                <div class="bars" id="top-bars"></div>
-                <p class="note" id="top-note"></p>
-              </article>
-
-              <article class="card region-trend">
-                <h2>地區首次下載變化</h2>
-                <div class="window" id="trend-window"></div>
-                <svg class="trend-chart" id="trend-chart" viewBox="0 0 328 200" role="img" aria-label="地區首次下載變化"></svg>
-                <div class="trend-legend" id="trend-legend"></div>
-              </article>
-
-              <article class="card todos">
-                <div class="todos-head">
-                  <h2>個人待辦</h2>
-                  <span class="todos-status" id="todo-status"></span>
-                </div>
-                <div class="todo-list" id="todo-list"></div>
-                <form class="todo-add" id="todo-add" autocomplete="off" novalidate>
-                  <span class="todo-add-mark" aria-hidden="true"></span>
-                  <input id="todo-add-title" name="title" type="text" maxlength="200" placeholder="新的待辦" aria-label="新的待辦" enterkeyhint="done" />
-                </form>
-                <p class="todo-form-error" id="todo-form-error" role="alert"></p>
-                <p class="todo-more" id="todo-more"></p>
-              </article>
-            </section>
+                  <div class="todo-list" id="todo-list"></div>
+                  <form class="todo-add" id="todo-add" autocomplete="off" novalidate>
+                    <span class="todo-add-mark" aria-hidden="true"></span>
+                    <input id="todo-add-title" name="title" type="text" maxlength="200" placeholder="新的待辦" aria-label="新的待辦" enterkeyhint="done" />
+                  </form>
+                  <p class="todo-form-error" id="todo-form-error" role="alert"></p>
+                  <p class="todo-more" id="todo-more"></p>
+                </article>
+              </aside>
+            </div>
 
             <section class="tray" aria-label="分頁">
               <div class="cards-row">
