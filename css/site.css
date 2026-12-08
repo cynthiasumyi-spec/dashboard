@@ -18173,7 +18173,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .kw-lock-grid > 
   max-height: 480px;
 }
 
-/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+/* Decision cards. A data-decision-id mark becomes a real .check in app.js. */
 .briefing-viewer .co-decision-list {
   display: flex;
   flex-direction: column;
@@ -21328,7 +21328,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-beat-grid > 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-beat-grid > .dr-t-suggest::before { content: "對應問題"; }
 
 
-/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+/* Decision cards. A data-decision-id mark becomes a real .check in app.js. */
 .briefing-viewer .dr-decision-list {
   display: flex;
   flex-direction: column;
@@ -22283,7 +22283,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fd-beat-grid > 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fd-beat-grid > .fd-t-suggest::before { content: "對應問題"; }
 
 
-/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+/* Decision cards. A data-decision-id mark becomes a real .check in app.js. */
 .briefing-viewer .fd-decision-list {
   display: flex;
   flex-direction: column;
@@ -23146,7 +23146,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .fd-price-grid >
   max-height: 480px;
 }
 
-/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+/* Decision cards. A data-decision-id mark becomes a real .check in app.js. */
 .briefing-viewer .co-decision-list {
   display: flex;
   flex-direction: column;
@@ -27460,7 +27460,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-beat-grid > 
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .dr-beat-grid > .dr-t-suggest::before { content: "對應問題"; }
 
 
-/* Decision cards — visual site pattern (no INPUT; sanitize strips it) */
+/* Decision cards. A data-decision-id mark becomes a real .check in app.js. */
 .briefing-viewer .dr-decision-list {
   display: flex;
   flex-direction: column;
@@ -28534,6 +28534,78 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-dual-row {
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-dual-tracks {
   grid-template-columns: 1fr;
 }
+
+/* App Store Brief confirmation. One do/don't checkbox, same .check as the
+   decision list. Fullscreen hides that list, so this control has to stay live. */
+.briefing-viewer .ab.ab-ask .ab-band {
+  justify-content: center;
+  align-items: center;
+}
+.briefing-viewer .ab-ask-cluster {
+  width: 100%;
+  max-width: 920px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.briefing-viewer .ab-card.ab-ask-card {
+  width: 100%;
+  flex: 0 0 auto;
+}
+.briefing-viewer .ab-ask-row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+}
+.briefing-viewer .co-decision:has(> .check),
+.briefing-viewer .dr-decision:has(> .check),
+.briefing-viewer .fd-decision:has(> .check) {
+  cursor: pointer;
+}
+.briefing-viewer .co-decision > .check,
+.briefing-viewer .dr-decision > .check,
+.briefing-viewer .fd-decision > .check,
+.briefing-viewer .ab-ask-row > .check {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border-radius: 9px;
+  border: 1.5px solid #878177;
+  background-color: #ffffff;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+  flex: 0 0 18px;
+}
+.briefing-viewer .co-decision > .check:checked,
+.briefing-viewer .dr-decision > .check:checked,
+.briefing-viewer .fd-decision > .check:checked,
+.briefing-viewer .ab-ask-row > .check:checked {
+  border-color: var(--sage);
+  background-color: var(--sage);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 8.5 7 11.5 12 5'/%3E%3C/svg%3E");
+  background-size: 12px 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.briefing-viewer .co-decision > .check:focus-visible,
+.briefing-viewer .dr-decision > .check:focus-visible,
+.briefing-viewer .fd-decision > .check:focus-visible,
+.briefing-viewer .ab-ask-row > .check:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+.briefing-viewer .ab-ask-row h3 {
+  margin: 0;
+}
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-ask-cluster {
+  max-width: none;
+}
+
 /* Website SEO checklist briefing typography only.
    Directory, fullscreen scale, chrome hide/restore, and phone-portrait
    viewing behaviour stay in the typography viewing-stack site.css / app.js. */
