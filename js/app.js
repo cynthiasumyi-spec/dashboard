@@ -538,7 +538,7 @@
     const allowed = {
       SECTION: 1, HEADER: 1, FOOTER: 1, DIV: 1, SPAN: 1, P: 1,
       H1: 1, H2: 1, H3: 1, H4: 1, STRONG: 1, EM: 1, BR: 1, A: 1,
-      ARTICLE: 1, I: 1, UL: 1, OL: 1, LI: 1, TIME: 1
+      ARTICLE: 1, I: 1, UL: 1, OL: 1, LI: 1, TIME: 1, LABEL: 1, INPUT: 1
     };
     const parse = document.implementation.createHTMLDocument("");
     parse.body.innerHTML = raw;
@@ -551,6 +551,10 @@
         }
         if (child.nodeType !== 1) return;
         const tag = child.tagName;
+        if (tag === "INPUT" && (child.getAttribute("type") || "").toLowerCase() !== "checkbox") {
+          walk(child, into);
+          return;
+        }
         if (!allowed[tag]) {
           walk(child, into);
           return;
@@ -560,6 +564,11 @@
           const name = attr.name.toLowerCase();
           if (name === "class" || name === "id" || name === "title" || name === "aria-label") {
             el.setAttribute(name, attr.value);
+            return;
+          }
+          if (name === "data-decision-id") {
+            const id = decisionId(attr.value);
+            if (id) el.setAttribute("data-decision-id", id);
             return;
           }
           if (name === "data-acc-mount") {
@@ -576,6 +585,10 @@
             if (safe) el.setAttribute("style", safe);
             return;
           }
+          if (tag === "INPUT" && name === "type") {
+            el.setAttribute("type", "checkbox");
+            return;
+          }
           if (tag === "A" && name === "href") {
             const href = sanitizeBriefingHref(attr.value);
             if (href) el.setAttribute("href", href);
@@ -589,6 +602,9 @@
         if (tag === "A" && el.getAttribute("target") === "_blank" && !el.getAttribute("rel")) {
           el.setAttribute("rel", "noopener noreferrer");
         }
+        if (tag === "INPUT" && el.getAttribute("type") !== "checkbox") {
+          el.setAttribute("type", "checkbox");
+        }
         walk(child, el);
         into.appendChild(el);
       });
@@ -596,6 +612,208 @@
     const box = document.createElement("div");
     walk(parse.body, box);
     return box.innerHTML;
+  }
+
+  /* App Store Brief page. The live deck still says there is nothing to tick.
+     The confirmation itself lives in workspace.decisions and is drawn here. */
+  const APP_STORE_BRIEF_PAGE_ID = "99009f75-730c-557b-b234-0227e39e91b7";
+  const DECISION_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function decisionId(value) {
+    const id = String(value || "").trim().toLowerCase();
+    return DECISION_ID_RE.test(id) ? id : "";
+  }
+
+  function pageDecisions(pageId) {
+    return ((state && state.decisions) || []).filter((d) => d && d.page_id === pageId && decisionId(d.id));
+  }
+
+  function escapeBriefingText(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function appStoreBriefFeedbackMarkup(decisions) {
+    const cards = decisions.map((d) => {
+      const id = decisionId(d.id);
+      const prompt = escapeBriefingText(d.prompt || "");
+      return (
+        '<article class="ab-card is-c2 ab-ask-card" data-decision-id="' + id + '">' +
+          '<div class="ab-ask-row">' +
+            '<input type="checkbox" class="check" data-decision-id="' + id + '" />' +
+            '<h3>' + prompt + '</h3>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+    return (
+      '<section class="slide ab ab-ask" aria-label="需要你回饋">' +
+        '<header class="slide-chrome">' +
+          '<div class="chrome-left">' +
+            '<span class="chrome-product">Bricks工作空間</span>' +
+            '<span class="chrome-dot"></span>' +
+            '<span class="chrome-area">報告</span>' +
+          '</div>' +
+          '<div class="chrome-title">App Store Brief</div>' +
+          '<div class="chrome-right"></div>' +
+        '</header>' +
+        '<div class="slide-body">' +
+          '<div class="kicker">需要 Cynthia 回饋</div>' +
+          '<h1 class="slide-title">需要你回饋</h1>' +
+          '<p class="slide-lead">這不是新的產品選項。勾選表示同意照下面這句做；不勾表示先不要。</p>' +
+          '<div class="panel is-field ab-band">' +
+            '<div class="ab-ask-cluster">' +
+              '<div class="band-label">需要你回饋</div>' +
+              cards +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<footer class="slide-foot"><span>勾選會保留到下次打開</span><span></span></footer>' +
+      '</section>'
+    );
+  }
+
+  function slidesWithFeedback(page, slides) {
+    const list = Array.isArray(slides) ? slides.slice() : [];
+    if (!page || page.id !== APP_STORE_BRIEF_PAGE_ID) return list;
+    const decisions = pageDecisions(page.id).slice().sort((a, b) => {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    });
+    if (!decisions.length) return list;
+    const html = list.map((slide) => briefingSlideHtml(slide)).join("\n");
+    const missing = decisions.filter((d) => html.indexOf(decisionId(d.id)) === -1);
+    if (!missing.length) return list;
+    list.push({ title: "需要你回饋", html: appStoreBriefFeedbackMarkup(missing), feedback: true });
+    return list;
+  }
+
+  function replaceTextPhrases(root, pairs) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let current = walker.nextNode();
+    while (current) {
+      nodes.push(current);
+      current = walker.nextNode();
+    }
+    nodes.forEach((node) => {
+      let text = node.nodeValue;
+      if (!text) return;
+      pairs.forEach((pair) => {
+        if (text.indexOf(pair[0]) !== -1) text = text.split(pair[0]).join(pair[1]);
+      });
+      if (text !== node.nodeValue) node.nodeValue = text;
+    });
+  }
+
+  function rewriteNothingToTick(viewer) {
+    replaceTextPhrases(viewer, [
+      ["沒有「需要 Cynthia 回饋」表。", "請在最後一頁勾選是否照這樣做。"],
+      ["沒有待勾選項 · Apple 報表日為太平洋時間", "需要你回饋見最後一頁 · Apple 報表日為太平洋時間"],
+      ["已定案 · 不是新的待批事項 · 沒有待勾選項", "已定案 · 確認見需要你回饋"],
+      ["總結 · 例行與觸發 · 沒有待勾選項", "總結 · 例行與觸發"],
+      ["沒有待勾選項", "需要你回饋見最後一頁"]
+    ]);
+  }
+
+  function slideHasAbcOptions(card) {
+    return Array.from(card.querySelectorAll(".opts li")).some((li) => {
+      return /^\s*[ABC][.．、)]/.test(li.textContent || "");
+    });
+  }
+
+  function alignDecisionPrompt(card, decision) {
+    if (!decision || !decision.prompt || !slideHasAbcOptions(card)) return;
+    const heading = card.querySelector("h3");
+    if (heading) heading.textContent = decision.prompt;
+    card.querySelectorAll(".opts").forEach((list) => list.remove());
+    const slide = card.closest("section.slide");
+    if (!slide) return;
+    replaceTextPhrases(slide, [
+      ["若選 B／C 或有修改，請寫在回饋。", "勾選表示同意照這樣做。"],
+      ["若選 B/C 或有修改，請寫在回饋。", "勾選表示同意照這樣做。"],
+      ["線上站上線後可直接勾；本預覽只展示樣式，不會寫入後台。", "勾選會保留到下次打開。"],
+      ["本預覽只展示樣式，不會寫入後台。", "勾選會保留到下次打開。"],
+      ["需要你回饋（未勾選）", "需要你回饋"]
+    ]);
+  }
+
+  function decisionBoxes(id) {
+    return Array.from(document.querySelectorAll('input[type="checkbox"][data-decision-id]')).filter((box) => {
+      return box.getAttribute("data-decision-id") === id;
+    });
+  }
+
+  function ensureBriefingCheckbox(card, id) {
+    if (card.matches && card.matches('input[type="checkbox"]')) {
+      card.classList.add("check");
+      card.setAttribute("data-decision-id", id);
+      return card;
+    }
+    const existing = card.querySelector('input[type="checkbox"]');
+    if (existing) {
+      existing.classList.add("check");
+      existing.setAttribute("data-decision-id", id);
+      return existing;
+    }
+    const stub = card.matches && card.matches(".co-check, .dr-check, .fd-check")
+      ? card
+      : card.querySelector(".co-check, .dr-check, .fd-check");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.className = "check";
+    box.setAttribute("data-decision-id", id);
+    if (stub) stub.replaceWith(box);
+    else card.insertBefore(box, card.firstChild);
+    return box;
+  }
+
+  function mountBriefingDecisions(root, areaId) {
+    if (!root) return;
+    const canTick = areaId !== "community" || !communityIsViewOnly();
+    const seen = new Set();
+    Array.from(root.querySelectorAll("[data-decision-id]")).forEach((node) => {
+      if (!node.isConnected) return;
+      const id = decisionId(node.getAttribute("data-decision-id"));
+      if (!id) return;
+      const card = node.closest(".co-decision, .dr-decision, .fd-decision, .ab-ask-card") || node;
+      if (seen.has(card)) return;
+      seen.add(card);
+      const decision = ((state && state.decisions) || []).find((d) => decisionId(d.id) === id);
+      alignDecisionPrompt(card, decision);
+      const box = ensureBriefingCheckbox(card, id);
+      if (!box) return;
+      const heading = card.querySelector("h3");
+      if (heading) {
+        if (!heading.id) heading.id = "decision-prompt-" + id;
+        box.setAttribute("aria-labelledby", heading.id);
+      } else {
+        box.setAttribute("aria-label", (decision && decision.prompt) || "需要回饋的決定");
+      }
+      box.checked = !!(decision && decision.is_ticked);
+      if (!decision || !canTick) {
+        box.disabled = true;
+        return;
+      }
+      box.disabled = false;
+      if (!box.dataset.tickBound) {
+        box.dataset.tickBound = "1";
+        box.addEventListener("change", () => tickDecision(id, box.checked, box));
+      }
+      if (card !== box && !card.dataset.tickBound) {
+        card.dataset.tickBound = "1";
+        card.addEventListener("click", (event) => {
+          if (box.disabled) return;
+          const hit = event.target.closest("a, button, input, textarea, select, label");
+          if (hit) return;
+          box.checked = !box.checked;
+          box.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      }
+    });
   }
 
 
@@ -987,9 +1205,11 @@
     return slides.some((slide) => briefingSlideHtml(slide));
   }
 
-  function appendBriefingViewer(card, page) {
-    const slides = page && Array.isArray(page.briefing_slides) ? page.briefing_slides : [];
-    if (!slides.length) return;
+  function appendBriefingViewer(card, page, area) {
+    const source = page && Array.isArray(page.briefing_slides) ? page.briefing_slides : [];
+    if (!source.length) return;
+    const slides = slidesWithFeedback(page, source);
+    const addedFeedback = slides.some((slide) => slide && slide.feedback);
     const viewer = document.createElement("div");
     viewer.className = "briefing-viewer";
     const hasNative = slides.some((slide) => briefingSlideHtml(slide));
@@ -1014,6 +1234,8 @@
             .catch(() => {});
         }
       });
+      if (addedFeedback) rewriteNothingToTick(viewer);
+      mountBriefingDecisions(viewer, area && area.id);
       requestAnimationFrame(function () {
         syncAllNativeBriefingScales();
         updateBriefingDirectoryCurrent(deck, viewer);
@@ -1309,7 +1531,7 @@
       body.textContent = page.body_text;
       card.appendChild(body);
     }
-    appendBriefingViewer(card, page);
+    appendBriefingViewer(card, page, area);
     const decisions = ((state && state.decisions) || []).filter((d) => d.page_id === page.id);
     if (decisions.length) {
       const box = document.createElement("div");
@@ -1321,6 +1543,7 @@
         cb.type = "checkbox";
         cb.className = "check";
         cb.checked = !!d.is_ticked;
+        if (decisionId(d.id)) cb.setAttribute("data-decision-id", decisionId(d.id));
         cb.setAttribute("aria-label", d.prompt || "需要回饋的決定");
         const canTick = area.id !== "community" || !communityIsViewOnly();
         if (!canTick) cb.disabled = true;
@@ -1437,16 +1660,27 @@
   }
 
   async function tickDecision(id, isTicked, box) {
+    const key = decisionId(id) || id;
+    const targets = decisionBoxes(key);
+    const boxes = targets.length ? targets : (box ? [box] : []);
+    boxes.forEach((item) => { item.disabled = true; });
     try {
       const { error } = await supabaseClient().rpc("workspace_set_decision_tick", {
-        p_decision_id: id,
+        p_decision_id: key,
         p_is_ticked: isTicked
       });
       if (error) throw error;
-      const item = ((state && state.decisions) || []).find((d) => d.id === id);
+      const item = ((state && state.decisions) || []).find((d) => decisionId(d.id) === key || d.id === key);
       if (item) item.is_ticked = isTicked;
+      boxes.forEach((item) => {
+        item.checked = !!isTicked;
+        item.disabled = false;
+      });
     } catch (err) {
-      box.checked = !isTicked;
+      boxes.forEach((item) => {
+        item.checked = !isTicked;
+        item.disabled = false;
+      });
     }
   }
 
