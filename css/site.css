@@ -5559,15 +5559,29 @@ html:not(.is-briefing-fullscreen) #view-login .header {
     gap: 6px;
   }
 
+  /* Center the body inside the card. Columns stay 1:1; headings, bars,
+     chart, and legend share a centered measure instead of hugging the left. */
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel > h2,
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel > .window,
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel > .bars,
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel > .note,
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel > h2,
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel > .window,
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel > .trend-legend {
+    width: min(100%, 380px);
+    align-self: center;
+  }
+
   html:not(.is-briefing-fullscreen) #view-home .trend-panel .trend-chart {
     margin-top: 4px;
     width: min(100%, 328px);
     max-height: 110px;
     height: auto;
-    align-self: flex-start;
+    align-self: center;
   }
   html:not(.is-briefing-fullscreen) #view-home .trend-panel .trend-legend {
     flex-wrap: nowrap;
+    justify-content: center;
     gap: 0 8px;
     width: min(100%, 380px);
     min-width: 0;
