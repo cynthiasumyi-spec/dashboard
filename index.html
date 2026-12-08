@@ -157,6 +157,11 @@
                     <span class="todos-status" id="todo-status"></span>
                   </div>
                   <div class="todo-list" id="todo-list"></div>
+                  <form class="todo-add" id="todo-add" autocomplete="off" novalidate>
+                    <span class="todo-add-mark" aria-hidden="true"></span>
+                    <input id="todo-add-title" name="title" type="text" maxlength="200" placeholder="新的待辦" aria-label="新的待辦" enterkeyhint="done" />
+                  </form>
+                  <p class="todo-form-error" id="todo-form-error" role="alert"></p>
                   <p class="todo-more" id="todo-more"></p>
                 </article>
               </aside>

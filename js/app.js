@@ -274,22 +274,342 @@
     more.textContent = doneCount > 0 ? "已完成 " + doneCount + " 項。" : "";
   }
 
+  let detachTodoConfirm = function () {};
+  let todoConfirmButton = null;
+  let todoRemoveArmedAt = 0;
+
+  function todoRemoveIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M4.5 4.5l7 7M11.5 4.5l-7 7");
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.5");
+    path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function disarmTodoConfirm() {
+    detachTodoConfirm();
+    const button = todoConfirmButton;
+    todoConfirmButton = null;
+    todoRemoveArmedAt = 0;
+    if (!button || !button.isConnected || button.dataset.confirm !== "1") return;
+    const label = button.getAttribute("data-title") || "待辦";
+    button.dataset.confirm = "";
+    button.classList.remove("is-confirm");
+    button.disabled = false;
+    button.textContent = "";
+    button.setAttribute("aria-label", "刪除「" + label + "」");
+    button.appendChild(todoRemoveIcon());
+  }
+
   function todoRow(todo, showDoneStyle) {
     const row = document.createElement("div");
     row.className = "todo" + (todo.is_done ? "" : " is-open");
+    row.setAttribute("data-id", String(todo.id));
+    const label = todo.title || "待辦";
     const box = document.createElement("input");
     box.type = "checkbox";
     box.className = "check";
     box.checked = !!todo.is_done;
-    box.setAttribute("aria-label", todo.title || "待辦");
+    box.setAttribute("aria-label", label);
     box.addEventListener("change", () => tickTodo(todo.id, box.checked, box));
-    const title = document.createElement("span");
+    const title = document.createElement("button");
+    title.type = "button";
     title.className = "todo-title";
     title.textContent = todo.title || "";
+    title.setAttribute("aria-label", "編輯「" + label + "」");
+    title.addEventListener("mousedown", function (event) {
+      if (document.querySelector("#todo-list .todo-title-input")) event.preventDefault();
+    });
+    title.addEventListener("click", function () {
+      const open = document.querySelector("#todo-list .todo-title-input");
+      if (open) {
+        pendingEditId = String(todo.id);
+        open.blur();
+        return;
+      }
+      beginEditTodo(row, todo);
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "todo-remove";
+    remove.setAttribute("data-title", label);
+    remove.setAttribute("aria-label", "刪除「" + label + "」");
+    remove.appendChild(todoRemoveIcon());
+    remove.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    remove.addEventListener("click", function () { onTodoRemove(remove, row, todo); });
     row.appendChild(box);
     row.appendChild(title);
+    row.appendChild(remove);
     if (showDoneStyle && todo.is_done) box.classList.add("is-done");
     return row;
+  }
+
+  function onTodoRemove(button, row, todo) {
+    if (button.dataset.busy === "1") return;
+    if (button.dataset.confirm !== "1") {
+      disarmTodoConfirm();
+      button.dataset.confirm = "1";
+      button.classList.add("is-confirm");
+      button.textContent = "刪除";
+      button.setAttribute("aria-label", "再按一次刪除「" + (todo.title || "待辦") + "」");
+      todoConfirmButton = button;
+      todoRemoveArmedAt = Date.now();
+      function onDoc(event) {
+        if (row.contains(event.target)) return;
+        disarmTodoConfirm();
+      }
+      function onKey(event) {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        event.stopPropagation();
+        disarmTodoConfirm();
+      }
+      document.addEventListener("click", onDoc, true);
+      document.addEventListener("keydown", onKey, true);
+      detachTodoConfirm = function () {
+        document.removeEventListener("click", onDoc, true);
+        document.removeEventListener("keydown", onKey, true);
+        detachTodoConfirm = function () {};
+      };
+      return;
+    }
+    if (Date.now() - todoRemoveArmedAt < 450) return;
+    button.dataset.busy = "1";
+    button.disabled = true;
+    detachTodoConfirm();
+    todoConfirmButton = null;
+    removeTodo(todo.id).then(function () {
+      setTodoError("");
+      paintTodos();
+    }).catch(function (err) {
+      button.dataset.busy = "";
+      button.disabled = false;
+      setTodoError(todoErrorMessage(err, "delete"));
+    });
+  }
+
+  function todoTitle(raw) {
+    const title = String(raw == null ? "" : raw).trim();
+    if (!title) return { error: "請寫下待辦。" };
+    if (title.length > 200) return { error: "待辦請在 200 字以內。" };
+    return { title: title };
+  }
+
+  function setTodoError(message) {
+    const el = document.getElementById("todo-form-error");
+    if (el) el.textContent = message || "";
+  }
+
+  function previewTodos() {
+    return !!(window.WorkspacePreview && window.WorkspacePreview.enabled);
+  }
+
+  function todoList() {
+    if (!state) state = { home: null, todos: [], pages: [], decisions: [] };
+    if (!Array.isArray(state.todos)) state.todos = [];
+    return state.todos;
+  }
+
+  function nextTodoSort(todos) {
+    return todos.reduce(function (max, todo) {
+      return Math.max(max, Number(todo.sort_order) || 0);
+    }, 0) + 10;
+  }
+
+  function todoErrorMessage(err, action) {
+    const code = err && err.code ? String(err.code) : "";
+    const msg = ((err && (err.message || err.details)) || "").toLowerCase();
+    if (code === "22023" || msg.indexOf("invalid_title") !== -1) {
+      return "請寫下待辦，並保持在 200 字以內。";
+    }
+    if (code === "42501" || msg.indexOf("not_allowed") !== -1 || msg.indexOf("not allowed") !== -1) {
+      return "這個帳號目前不能改待辦。";
+    }
+    return action === "delete" ? "無法刪除，請再試一次。" : "無法儲存，請再試一次。";
+  }
+
+  let pendingEditId = null;
+
+  function paintTodos() {
+    detachTodoConfirm();
+    todoConfirmButton = null;
+    renderHomeTodos(todoList());
+    repaintPersonalNotion();
+    if (!pendingEditId) return;
+    const id = pendingEditId;
+    pendingEditId = null;
+    const item = todoList().find(function (todo) { return String(todo.id) === id; });
+    let next = null;
+    document.querySelectorAll("#todo-list .todo").forEach(function (el) {
+      if (el.getAttribute("data-id") === id) next = el;
+    });
+    if (next && item) beginEditTodo(next, item);
+  }
+
+  function beginEditTodo(row, todo) {
+    if (!row || row.classList.contains("is-editing")) return;
+    disarmTodoConfirm();
+    row.classList.add("is-editing");
+    const box = row.querySelector(".check");
+    if (box) box.disabled = true;
+    const title = row.querySelector(".todo-title");
+    if (!title) return;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "todo-title-input";
+    input.maxLength = 200;
+    input.value = todo.title || "";
+    input.setAttribute("aria-label", "待辦標題");
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("enterkeyhint", "done");
+    title.replaceWith(input);
+    input.focus();
+    const end = input.value.length;
+    input.setSelectionRange(end, end);
+    let settled = false;
+    function finish(commit) {
+      if (settled) return;
+      const parsed = todoTitle(input.value);
+      const blank = !String(input.value || "").trim();
+      if (parsed.error) {
+        if (!commit || blank || pendingEditId) {
+          if (pendingEditId && !blank && commit) setTodoError("");
+          settled = true;
+          if (!pendingEditId) setTodoError("");
+          paintTodos();
+          return;
+        }
+        setTodoError(parsed.error);
+        input.focus();
+        return;
+      }
+      if (!commit || parsed.title === (todo.title || "")) {
+        settled = true;
+        setTodoError("");
+        paintTodos();
+        return;
+      }
+      settled = true;
+      input.disabled = true;
+      updateTodoTitle(todo.id, parsed.title).then(function () {
+        setTodoError("");
+        paintTodos();
+      }).catch(function (err) {
+        pendingEditId = null;
+        settled = false;
+        input.disabled = false;
+        setTodoError(todoErrorMessage(err, "save"));
+        input.focus();
+      });
+    }
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        finish(false);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        finish(true);
+      }
+    });
+    input.addEventListener("blur", function () {
+      finish(true);
+    });
+  }
+
+  function bindTodoEditor() {
+    const form = document.getElementById("todo-add");
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const input = document.getElementById("todo-add-title");
+      const parsed = todoTitle(input ? input.value : "");
+      if (!input || !String(input.value || "").trim()) {
+        setTodoError("請寫下待辦。");
+        if (input) input.focus();
+        return;
+      }
+      if (parsed.error) {
+        setTodoError(parsed.error);
+        input.focus();
+        return;
+      }
+      setTodoError("");
+      input.disabled = true;
+      createTodo(parsed.title).then(function () {
+        input.disabled = false;
+        input.value = "";
+        paintTodos();
+        input.focus();
+      }).catch(function (err) {
+        input.disabled = false;
+        setTodoError(todoErrorMessage(err, "save"));
+        input.focus();
+      });
+    });
+  }
+
+  async function createTodo(title) {
+    const todos = todoList();
+    if (previewTodos()) {
+      const row = {
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+        title: title,
+        sort_order: nextTodoSort(todos),
+        is_done: false
+      };
+      todos.push(row);
+      return row;
+    }
+    const { data, error } = await supabaseClient().rpc("workspace_create_todo", {
+      p_title: title
+    });
+    if (error) throw error;
+    if (!data || data.ok !== true || !data.id) throw new Error("save_failed");
+    todos.push({
+      id: data.id,
+      title: data.title || title,
+      sort_order: data.sort_order,
+      is_done: false
+    });
+    return data;
+  }
+
+  async function updateTodoTitle(id, title) {
+    const todos = todoList();
+    const todo = todos.find(function (item) { return String(item.id) === String(id); });
+    if (previewTodos()) {
+      if (todo) todo.title = title;
+      return { ok: true, id: id, title: title };
+    }
+    const { data, error } = await supabaseClient().rpc("workspace_update_todo_title", {
+      p_todo_id: id,
+      p_title: title
+    });
+    if (error) throw error;
+    if (!data || data.ok !== true) throw new Error("save_failed");
+    if (todo) todo.title = data.title || title;
+    return data;
+  }
+
+  async function removeTodo(id) {
+    const todos = todoList();
+    if (!previewTodos()) {
+      const { data, error } = await supabaseClient().rpc("workspace_delete_todo", {
+        p_todo_id: id
+      });
+      if (error) throw error;
+      if (!data || data.ok !== true) throw new Error("save_failed");
+    }
+    state.todos = todos.filter(function (item) { return String(item.id) !== String(id); });
   }
 
   function areaPages(areaId) {
@@ -1623,11 +1943,13 @@
   async function tickTodo(id, isDone, box) {
     if (box) box.disabled = true;
     try {
-      const { error } = await supabaseClient().rpc("workspace_set_todo_tick", {
-        p_todo_id: id,
-        p_is_done: isDone
-      });
-      if (error) throw error;
+      if (!previewTodos()) {
+        const { error } = await supabaseClient().rpc("workspace_set_todo_tick", {
+          p_todo_id: id,
+          p_is_done: isDone
+        });
+        if (error) throw error;
+      }
       const todo = ((state && state.todos) || []).find((t) => t.id === id);
       if (todo) todo.is_done = isDone;
       renderHomeTodos((state && state.todos) || []);
@@ -1806,6 +2128,7 @@
     document.querySelectorAll("[data-sign-out]").forEach((btn) => {
       btn.addEventListener("click", onSignOut);
     });
+    bindTodoEditor();
     window.addEventListener("hashchange", onHash);
 
     if (window.WorkspacePreviewReady && typeof window.WorkspacePreviewReady.then === "function") {
