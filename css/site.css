@@ -5173,9 +5173,12 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .prm-compare-row
 /* ===== Homepage phone reflow (appended; do not edit viewing stack or typography briefing blocks above) =====
    All rules are under html:not(.is-briefing-fullscreen) so typography
    briefing canvas, 240px directory, and is-briefing-reflow stay unchanged.
-   Viewports 901px and wider use the approved homepage sample 1
-   (beige ground, no cover, one-screen shell). Narrow widths keep the
-   phone reflow below.
+   Viewports 901px and wider keep the desktop homepage sample 1 grid
+   (one KPI row, tall 個人待辦 rail, one-screen shell).
+   Viewports 900px and narrower use that same sample 1 surface on
+   #view-home only: beige #f1eee8, no cover, transparent tray, one
+   「下載與地區」card with the 5px / 2px title accent. KPIs, that card,
+   and 個人待辦 stack. Login, gate, area, and briefing are not restyled.
 */
 
 /* —— Clock only on the homepage (all widths; t1466u).
@@ -5198,9 +5201,10 @@ html:not(.is-briefing-fullscreen) #view-login .header {
 }
 
 /* —— Narrow widths (≤ 900px): lift the 1440 lock, follow the viewport.
-      Covers phone portrait and typical phone landscape (~667–932px).
-      Viewports 901px and above keep live min-width: 1440px.
-      This is conservative wrapping, not the full portrait homepage stack. —— */
+      Covers phone portrait, phone landscape, and iPad widths under 901px.
+      Viewports 901px and above keep the desktop sample 1 grid.
+      #view-home stacks here. Login, gate, and area stay on the
+      conservative wrap until the portrait query. —— */
 @media (max-width: 900px) {
   html:not(.is-briefing-fullscreen),
   html:not(.is-briefing-fullscreen) body {
@@ -5271,42 +5275,109 @@ html:not(.is-briefing-fullscreen) #view-login .header {
     max-width: 100%;
   }
 
-  /* Homepage sample 1 wrappers stack on narrow widths. Desktop rail / bundle
-     grid starts at 901px. Cover, white ground, and tray stay as the phone rules. */
-  html:not(.is-briefing-fullscreen) #view-home .home-board,
-  html:not(.is-briefing-fullscreen) #view-home .home-board-main {
-    display: flex;
-    flex-direction: column;
+  /* Homepage sample 1 surface, stacked. Do not copy the ≥901 grid
+     (KPI row, side-by-side 前五/折線, absolute 個人待辦 rail). */
+  html:not(.is-briefing-fullscreen):has(#view-home:not([hidden])),
+  html:not(.is-briefing-fullscreen):has(#view-home:not([hidden])) body,
+  html:not(.is-briefing-fullscreen) #view-home .stage,
+  html:not(.is-briefing-fullscreen) #view-home .shell,
+  html:not(.is-briefing-fullscreen) #view-home .main {
+    background: #f1eee8;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .cover {
+    display: none;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .main {
     gap: 16px;
-    width: 100%;
-    min-width: 0;
   }
 
-  html:not(.is-briefing-fullscreen) #view-home .download-bundle,
-  html:not(.is-briefing-fullscreen) #view-home .todos-rail {
-    width: 100%;
-    max-width: 100%;
+  html:not(.is-briefing-fullscreen) #view-home .tray {
+    background: transparent;
   }
 
+  html:not(.is-briefing-fullscreen) #view-home .home-board,
+  html:not(.is-briefing-fullscreen) #view-home .home-board-main,
+  html:not(.is-briefing-fullscreen) #view-home .kpis,
+  html:not(.is-briefing-fullscreen) #view-home .mid,
   html:not(.is-briefing-fullscreen) #view-home .download-bundle-body {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
     gap: 16px;
-  }
-
-  html:not(.is-briefing-fullscreen) #view-home .regions-panel,
-  html:not(.is-briefing-fullscreen) #view-home .trend-panel {
-    flex: 1 1 280px;
+    width: 100%;
     min-width: 0;
   }
 
-  html:not(.is-briefing-fullscreen) #view-home .trend-panel::before {
-    content: none;
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card,
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card:first-child,
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card.kpi-slim,
+  html:not(.is-briefing-fullscreen) #view-home .download-bundle,
+  html:not(.is-briefing-fullscreen) #view-home .todos-rail,
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel,
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .todos-rail {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    height: auto;
   }
 
   html:not(.is-briefing-fullscreen) #view-home .todos-rail .todos {
     width: 100%;
     max-width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .download-bundle {
+    padding: 14px 18px 16px;
+    box-sizing: border-box;
+  }
+
+  /* Same coral title accent as desktop sample 1, with 2px rounded ends. */
+  html:not(.is-briefing-fullscreen) #view-home .download-bundle > .bundle-title {
+    position: relative;
+    font-size: 14px;
+    font-weight: 700;
+    color: #E25B45;
+    border-left: 5px solid #E25B45;
+    border-radius: 2px;
+    padding-left: 10px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .regions-panel h2,
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel h2 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #282927;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel {
+    position: static;
+    padding-left: 0;
+  }
+
+  html:not(.is-briefing-fullscreen) #view-home .trend-panel::before {
+    content: none;
   }
 
   html:not(.is-briefing-fullscreen) .tray {
@@ -5347,10 +5418,10 @@ html:not(.is-briefing-fullscreen) #view-login .header {
       Content stacks to the screen width and the page scrolls.
       Do not scale the 1440×900 canvas. —— */
 @media (max-width: 700px) and (orientation: portrait) {
+  /* Sample 1 hides the home cover at every width. Login, gate, and area
+     covers stay in the later area-reflow portrait block. */
   html:not(.is-briefing-fullscreen) #view-home .cover {
-    height: 100px;
-    flex: 0 0 100px;
-    overflow: hidden;
+    display: none;
   }
 
   html:not(.is-briefing-fullscreen) #view-home .main {
@@ -5460,7 +5531,8 @@ html:not(.is-briefing-fullscreen) #view-login .header {
 /* —— Desktop homepage sample 1 (≥ 901px).
       Beige ground, no cover, shell follows the viewport, three KPIs on one
       row, one「下載與地區」card (前五 | 折線 ≈ 1:1), 個人待辦 as a tall right
-      rail. Phone and briefing fullscreen rules above / elsewhere stay put. —— */
+      rail. Narrow home (≤900px) reuses the surface above and stacks;
+      briefing fullscreen rules stay put. —— */
 @media (min-width: 901px) {
   html:not(.is-briefing-fullscreen) #view-home .cover {
     display: none;
