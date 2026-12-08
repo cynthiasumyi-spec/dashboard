@@ -81,7 +81,8 @@
   function renderTrend(svg, data) {
     const weeks = (data && data.weeks) || [];
     const series = (data && data.series) || [];
-    /* Homepage one-screen chart: viewBox 328×110 (plot compressed vertically). */
+    /* Homepage one-screen chart stays 328×110. vbY shifts that same window
+       up so the highest point label is inside the viewport. */
     const vbW = 328;
     const vbH = 110;
     const x0 = 24;
@@ -90,6 +91,15 @@
     const y1 = 84;
     const xLabelY = 102;
     const font = "Nunito, 源泉圓體, sans-serif";
+    /* Point labels use an alphabetic baseline 9px above the dot. Nunito 700
+       digits at font-size 10 rise about 7.2px above that baseline, so a dot
+       on the top gridline (y0) paints ink above y=0. The SVG viewport clips
+       at the viewBox, which cut the peak label on phone, iPad, and desktop.
+       8px covers that rise plus hinting; 2px keeps the antialiased edge
+       inside. The room comes from the empty band under the week labels
+       (their ink ends near y=102; the box ends at 110). Line positions,
+       the 9px gap, and the outer 328×110 size stay as they are. */
+    const vbY = Math.min(0, (y0 - 9) - 8 - 2);
 
     const values = [];
     series.forEach((s) => (s.points || []).forEach((n) => values.push(Number(n))));
@@ -172,7 +182,7 @@
       });
     }
 
-    svg.setAttribute("viewBox", `0 0 ${vbW} ${vbH}`);
+    svg.setAttribute("viewBox", `0 ${vbY} ${vbW} ${vbH}`);
     svg.setAttribute("role", "img");
     svg.innerHTML = parts.join("");
   }
