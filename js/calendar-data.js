@@ -1,7 +1,13 @@
 /* Action calendar status map and RPC → ACC payload.
-   Live rows come from workspace_get_calendar_items. No frozen event list. */
+   Live rows come from workspace_get_calendar_items. Dated rows stay as
+   written. Open-ended series live in the recurrences array and are
+   expanded here through the end of the month 18 months ahead
+   (Asia/Hong_Kong). A stored row with the same series and date wins,
+   so status and note edits stay on that row. */
 window.AccCalendarFromItems = (function () {
   "use strict";
+
+  var HORIZON_MONTHS = 18;
 
   var STATUS_META = {
     "已完成": { key: "done", label: "已完成", cls: "is-done" },
@@ -140,6 +146,142 @@ window.AccCalendarFromItems = (function () {
     return { key: key, label: zh || "待確認", cls: "is-warn" };
   }
 
+  function ymdParts(ymd) {
+    var p = String(ymd || "").split("-");
+    return { y: +p[0], m: +p[1] - 1, d: +p[2] };
+  }
+
+  function addDaysYmd(ymd, days) {
+    var p = ymdParts(ymd);
+    return utcYmd(new Date(Date.UTC(p.y, p.m, p.d + days)));
+  }
+
+  function isoDow(ymd) {
+    var p = ymdParts(ymd);
+    var js = new Date(Date.UTC(p.y, p.m, p.d)).getUTCDay();
+    return js === 0 ? 7 : js;
+  }
+
+  function horizonEndYmd(now) {
+    var today = hktToday(now);
+    var p = ymdParts(today);
+    var index = p.m + HORIZON_MONTHS;
+    var y = p.y + Math.floor(index / 12);
+    var m = ((index % 12) + 12) % 12;
+    var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return y + "-" + pad2(m + 1) + "-" + pad2(dim);
+  }
+
+  function nthWeekdayYmd(year, monthIndex, byday, bysetpos) {
+    var jsDow = byday % 7;
+    var dim = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+    var day;
+    if (bysetpos > 0) {
+      var firstDow = new Date(Date.UTC(year, monthIndex, 1)).getUTCDay();
+      day = 1 + ((jsDow - firstDow + 7) % 7) + (bysetpos - 1) * 7;
+    } else if (bysetpos < 0) {
+      var lastDow = new Date(Date.UTC(year, monthIndex, dim)).getUTCDay();
+      day = dim - ((lastDow - jsDow + 7) % 7) + (bysetpos + 1) * 7;
+    } else {
+      return null;
+    }
+    if (day < 1 || day > dim) return null;
+    return year + "-" + pad2(monthIndex + 1) + "-" + pad2(day);
+  }
+
+  function anchorYmd(rule) {
+    var start = parseInstant(rule && rule.date_start);
+    if (!start) return "";
+    if (isDatetime(rule.is_datetime)) return hktFromInstant(start).ymd;
+    return utcYmd(start);
+  }
+
+  function occurrenceDates(rule, now) {
+    var anchor = anchorYmd(rule);
+    if (!anchor) return [];
+    var freq = String(rule.freq || "").toLowerCase();
+    var interval = Number(rule.interval_n);
+    if (!interval || interval < 1) interval = 1;
+    var byday = Number(rule.byday);
+    if (!(byday >= 1 && byday <= 7)) return [];
+    var until = rule.until_on ? String(rule.until_on).slice(0, 10) : "";
+    if (until && !/^\d{4}-\d{2}-\d{2}$/.test(until)) until = "";
+    var end = horizonEndYmd(now);
+    if (until && until < end) end = until;
+    if (end < anchor) return [];
+    var out = [];
+    var guard;
+    if (freq === "weekly") {
+      var cur = anchor;
+      var shift = (byday - isoDow(cur) + 7) % 7;
+      if (shift) cur = addDaysYmd(cur, shift);
+      guard = 0;
+      while (cur <= end && guard < 500) {
+        if (cur >= anchor) out.push(cur);
+        cur = addDaysYmd(cur, 7 * interval);
+        guard++;
+      }
+      return out;
+    }
+    if (freq === "monthly") {
+      var pos = Number(rule.bysetpos);
+      if (!pos) return [];
+      var ap = ymdParts(anchor);
+      guard = 0;
+      while (guard < 300) {
+        var monthIndex = ap.m + guard * interval;
+        var y = ap.y + Math.floor(monthIndex / 12);
+        var m = ((monthIndex % 12) + 12) % 12;
+        var monthStart = y + "-" + pad2(m + 1) + "-01";
+        if (monthStart > end) break;
+        var ymd = nthWeekdayYmd(y, m, byday, pos);
+        if (ymd && ymd >= anchor && ymd <= end) out.push(ymd);
+        guard++;
+      }
+    }
+    return out;
+  }
+
+  function occurrenceInstantIso(rule, ymd) {
+    if (!isDatetime(rule.is_datetime)) return ymd + "T00:00:00Z";
+    var start = parseInstant(rule.date_start);
+    if (!start) return ymd + "T00:00:00Z";
+    var hkt = new Date(start.getTime() + 8 * 3600 * 1000);
+    var p = ymdParts(ymd);
+    var utc = Date.UTC(p.y, p.m, p.d, hkt.getUTCHours() - 8, hkt.getUTCMinutes(), hkt.getUTCSeconds());
+    return new Date(utc).toISOString();
+  }
+
+  function occurrenceRow(rule, ymd, overrides) {
+    var row = {
+      id: "recur:" + rule.id + ":" + ymd,
+      name: rule.name || "",
+      status: rule.status || "待確認",
+      category: rule.category || "",
+      markets: Array.isArray(rule.markets) ? rule.markets.slice() : rule.markets,
+      note: rule.note == null ? "" : rule.note,
+      source: rule.source || "",
+      notion_url: null,
+      date_start: occurrenceInstantIso(rule, ymd),
+      date_end: null,
+      is_datetime: rule.is_datetime,
+      source_order: rule.source_order || 0,
+      series_id: rule.id,
+      occurrence_on: ymd
+    };
+    var extra = overrides || {};
+    Object.keys(extra).forEach(function (key) {
+      if (extra[key] !== undefined) row[key] = extra[key];
+    });
+    if (!row.series_id) row.series_id = rule.id;
+    if (!row.occurrence_on) row.occurrence_on = ymd;
+    return row;
+  }
+
+  function coverKey(seriesId, ymd) {
+    return String(seriesId).toLowerCase() + "|" + String(ymd).slice(0, 10);
+  }
+
   function toEvent(row, statusMap) {
     var meta = statusFor(row.status, statusMap);
     var event = {
@@ -181,7 +323,9 @@ window.AccCalendarFromItems = (function () {
     return event;
   }
 
-  return function (items, now) {
+  window.AccCalendarOccurrenceRow = occurrenceRow;
+
+  return function (items, now, recurrences) {
     var rows = (Array.isArray(items) ? items : []).filter(function (row) {
       return row && row.id != null && String(row.id) !== "";
     }).slice().sort(function (a, b) {
@@ -189,8 +333,28 @@ window.AccCalendarFromItems = (function () {
       if (order) return order;
       return String(a.id).localeCompare(String(b.id));
     });
-    var status = statusMapFor(rows);
+    var rules = (Array.isArray(recurrences) ? recurrences : []).filter(function (rule) {
+      return rule && rule.id != null && String(rule.id) !== "";
+    }).slice().sort(function (a, b) {
+      var order = (Number(a.source_order) || 0) - (Number(b.source_order) || 0);
+      if (order) return order;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    var covered = {};
+    rows.forEach(function (row) {
+      if (row.series_id == null || row.series_id === "" || row.occurrence_on == null || row.occurrence_on === "") return;
+      covered[coverKey(row.series_id, row.occurrence_on)] = true;
+    });
+    var statusRows = rows.slice();
+    rules.forEach(function (rule) { statusRows.push({ status: rule.status }); });
+    var status = statusMapFor(statusRows);
     var events = rows.map(function (row) { return toEvent(row, status); });
+    rules.forEach(function (rule) {
+      occurrenceDates(rule, now).forEach(function (ymd) {
+        if (covered[coverKey(rule.id, ymd)]) return;
+        events.push(toEvent(occurrenceRow(rule, ymd), status));
+      });
+    });
     var dated = events.filter(function (event) { return !event.undated; });
     var pending = events.filter(function (event) { return event.undated; });
     var monthSet = [];
@@ -208,6 +372,7 @@ window.AccCalendarFromItems = (function () {
       : (monthSet.indexOf("2026-12") !== -1
         ? "2026-12"
         : (monthSet[monthSet.length - 1] || todayYm || "2026-12"));
+    var visible = dated.length + pending.length;
     return {
       STATUS: status,
       statusesZh: STATUSES.slice(),
@@ -218,10 +383,8 @@ window.AccCalendarFromItems = (function () {
       monthsWithEvents: monthSet,
       defaultMonth: defaultMonth,
       today: today,
-      purpose: "只記有來源的日期；不確定者標明待確認。",
-      purposeNote: "每週一 08:58 香港時間的週更新，已換算為香港時間。",
-      footer: "共 " + rows.length + " 項（有日期 " + dated.length + " · 待確認 " + pending.length + "）",
-      count: rows.length,
+      footer: "共 " + visible + " 項（有日期 " + dated.length + " · 待確認 " + pending.length + "）",
+      count: visible,
       datedCount: dated.length,
       pendingCount: pending.length
     };

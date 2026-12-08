@@ -1673,8 +1673,14 @@
     return res.data;
   }
 
-  function calendarWriters() {
+  function previewOccurrenceId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+    return "00000000-0000-4000-8000-" + String(Date.now()).padStart(12, "0").slice(-12);
+  }
+
+  function calendarWriters(recurrences) {
     const preview = window.WorkspacePreview;
+    const rules = Array.isArray(recurrences) ? recurrences : [];
     if (preview && preview.enabled) {
       return {
         setStatus: function (id, status) {
@@ -1682,6 +1688,20 @@
         },
         setNote: function (id, note) {
           return Promise.resolve({ ok: true, id: id, note: note });
+        },
+        saveOccurrence: function (seriesId, ymd, field, value) {
+          let rule = null;
+          for (let i = 0; i < rules.length; i++) {
+            if (String(rules[i].id) === String(seriesId)) rule = rules[i];
+          }
+          if (!rule || typeof window.AccCalendarOccurrenceRow !== "function") {
+            return Promise.reject(new Error("save_failed"));
+          }
+          const overrides = { id: previewOccurrenceId() };
+          if (field === "status") overrides.status = value;
+          if (field === "note") overrides.note = value;
+          const row = window.AccCalendarOccurrenceRow(rule, ymd, overrides);
+          return Promise.resolve({ ok: true, id: row.id, status: row.status, note: row.note, item: row });
         }
       };
     }
@@ -1697,6 +1717,15 @@
           p_id: id,
           p_note: note
         }).then(unwrapCalendarWrite);
+      },
+      saveOccurrence: function (seriesId, ymd, field, value) {
+        return supabaseClient().rpc("workspace_save_calendar_occurrence", {
+          p_series_id: seriesId,
+          p_occurrence_on: ymd,
+          p_status: field === "status" ? value : null,
+          p_note: field === "note" ? value : null,
+          p_touch: field
+        }).then(unwrapCalendarWrite);
       }
     };
   }
@@ -1704,24 +1733,30 @@
   async function loadCalendarItems() {
     const preview = window.WorkspacePreview;
     if (preview && preview.enabled && Array.isArray(preview.calendarItems)) {
-      return preview.calendarItems;
+      return {
+        items: preview.calendarItems,
+        recurrences: Array.isArray(preview.calendarRecurrences) ? preview.calendarRecurrences : []
+      };
     }
     const { data, error } = await supabaseClient().rpc("workspace_get_calendar_items");
     if (error) throw error;
     if (!data || data.allowed === false || !Array.isArray(data.items)) throw new Error("not_allowed");
-    return data.items;
+    return {
+      items: data.items,
+      recurrences: Array.isArray(data.recurrences) ? data.recurrences : []
+    };
   }
 
   function mountActionCalendar(root) {
     if (!root || !root.querySelector("[data-acc-mount]")) return;
     const mount = root.querySelector("[data-acc-mount]");
     mount.innerHTML = '<p class="acc-loading">正在載入…</p>';
-    loadCalendarItems().then(function (items) {
+    loadCalendarItems().then(function (payload) {
       if (!mount.isConnected) return;
       if (typeof window.AccCalendarLoad !== "function" || typeof window.AccCalendarMount !== "function") {
         throw new Error("calendar_missing");
       }
-      window.AccCalendarLoad(items, calendarWriters());
+      window.AccCalendarLoad(payload.items, calendarWriters(payload.recurrences), payload.recurrences);
       window.AccCalendarMount(root);
     }).catch(function () {
       if (!mount.isConnected) return;

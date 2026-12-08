@@ -7,6 +7,7 @@
   var currentYm = null;
   var openDetailId = null;
   var sourceItems = [];
+  var sourceRecurrences = [];
   var persistApi = null;
   var toastTimer = null;
 
@@ -165,6 +166,26 @@
     }, 1600);
   }
 
+  function copyItem(row) {
+    var copy = {};
+    if (!row) return copy;
+    Object.keys(row).forEach(function (key) { copy[key] = row[key]; });
+    if (Array.isArray(row.markets)) copy.markets = row.markets.slice();
+    return copy;
+  }
+
+  function parseRecurId(id) {
+    var match = /^recur:([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}):(\d{4}-\d{2}-\d{2})$/.exec(String(id || ""));
+    if (!match) return null;
+    return { seriesId: match[1], ymd: match[2] };
+  }
+
+  function rebuildFromSource() {
+    if (typeof window.AccCalendarFromItems === "function") {
+      window.AccCalendarData = window.AccCalendarFromItems(sourceItems, undefined, sourceRecurrences);
+    }
+  }
+
   function applyLocal(id, field, value) {
     for (var i = 0; i < sourceItems.length; i++) {
       if (String(sourceItems[i].id) === String(id)) {
@@ -172,9 +193,21 @@
         else sourceItems[i].note = value;
       }
     }
-    if (typeof window.AccCalendarFromItems === "function") {
-      window.AccCalendarData = window.AccCalendarFromItems(sourceItems);
+    rebuildFromSource();
+  }
+
+  function upsertSource(row) {
+    var copy = copyItem(row);
+    var id = String(copy.id);
+    var found = false;
+    for (var i = 0; i < sourceItems.length; i++) {
+      if (String(sourceItems[i].id) === id) {
+        sourceItems[i] = copy;
+        found = true;
+      }
     }
+    if (!found) sourceItems.push(copy);
+    rebuildFromSource();
   }
 
   function reloadKeepView() {
@@ -191,6 +224,17 @@
 
   async function saveField(id, field, value) {
     if (!persistApi) throw new Error("save_failed");
+    var recur = parseRecurId(id);
+    if (recur) {
+      if (typeof persistApi.saveOccurrence !== "function") throw new Error("save_failed");
+      var created = await persistApi.saveOccurrence(recur.seriesId, recur.ymd, field, value);
+      var row = created && created.item;
+      if (!row || row.id == null) throw new Error("save_failed");
+      upsertSource(row);
+      openDetailId = String(row.id);
+      reloadKeepView();
+      return;
+    }
     var fn = field === "status" ? persistApi.setStatus : persistApi.setNote;
     if (typeof fn !== "function") throw new Error("save_failed");
     var saved = await fn(id, value);
@@ -246,24 +290,13 @@
 
     var shell =
       '<div class="acc" data-month="' + escapeHtml(ym) + '">' +
-      '<div class="acc-purpose" aria-label="目的">' +
-      '<span class="acc-purpose-label">目的</span>' +
-      '<span class="acc-purpose-text">' + escapeHtml(d.purpose) + "</span>" +
-      '<p class="acc-purpose-note">' + escapeHtml(d.purposeNote) + "</p></div>" +
       '<div class="acc-layout">' +
       '<div class="acc-main">' +
       '<div class="acc-toolbar">' +
       '<button type="button" class="acc-nav-btn" data-nav="prev"' + (prevYm ? "" : " disabled") + ' aria-label="上一月">‹</button>' +
       '<h2 class="acc-month-title">' + escapeHtml(monthTitle) + ' <span class="acc-tz">香港時間</span></h2>' +
       '<button type="button" class="acc-nav-btn" data-nav="next"' + (nextYm ? "" : " disabled") + ' aria-label="下一月">›</button>' +
-      '<div class="acc-month-switch" role="group" aria-label="有事項的月份">' +
-      months.map(function (m) {
-        var pp = parseYm(m);
-        var lab = pp.y + "/" + (pp.m0 + 1);
-        return '<button type="button" class="acc-month-pill' + (m === ym ? " is-current" : "") +
-          '" data-month="' + m + '">' + lab + "</button>";
-      }).join("") +
-      "</div></div>" +
+      "</div>" +
       '<div class="acc-grid-wrap">' +
       '<div class="acc-weekdays" aria-hidden="true">' + wd + "</div>" +
       '<div class="acc-grid" role="grid" aria-label="' + escapeHtml(monthTitle) + '">' + cells + "</div></div>" +
@@ -353,16 +386,6 @@
       });
     });
 
-    acc.querySelectorAll(".acc-month-pill").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var m = btn.getAttribute("data-month");
-        if (m) {
-          openDetailId = null;
-          renderMonth(root, m);
-        }
-      });
-    });
-
     acc.querySelectorAll(".acc-chip").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -414,20 +437,15 @@
     });
   }
 
-  window.AccCalendarLoad = function (items, persist) {
-    sourceItems = Array.isArray(items) ? items.map(function (row) {
-      var copy = {};
-      if (!row) return copy;
-      Object.keys(row).forEach(function (key) { copy[key] = row[key]; });
-      if (Array.isArray(row.markets)) copy.markets = row.markets.slice();
-      return copy;
-    }).filter(function (row) { return row && row.id != null; }) : [];
+  window.AccCalendarLoad = function (items, persist, recurrences) {
+    sourceItems = Array.isArray(items) ? items.map(copyItem).filter(function (row) {
+      return row && row.id != null;
+    }) : [];
+    sourceRecurrences = Array.isArray(recurrences) ? recurrences.map(copyItem) : [];
     persistApi = persist || null;
     currentYm = null;
     openDetailId = null;
-    if (typeof window.AccCalendarFromItems === "function") {
-      window.AccCalendarData = window.AccCalendarFromItems(sourceItems);
-    }
+    rebuildFromSource();
   };
 
   window.AccCalendarMount = function (bodyEl) {
