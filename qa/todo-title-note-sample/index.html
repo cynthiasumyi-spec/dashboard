@@ -9,11 +9,11 @@
 <body>
   <header class="review-head">
     <h1>短標題與備註（樣本，未上線）</h1>
-    <p class="review-lead">標題是事情的短意。備註只寫要做的動作，放在標題底下，字較小、顏色較靜。批准與進度留在狀態，不寫進備註。此頁只用示範資料，不接入正式資料庫，也不會改到已上線的網站。</p>
+    <p class="review-lead">個人待辦的清單只顯示圓圈和短標題。點一列才打開明細，備註在明細裡，只寫要做的動作。團隊任務這版仍把備註放在標題下。此頁只用示範資料，不接入正式資料庫，也不會改到已上線的網站。</p>
   </header>
 
   <section class="shot" id="shot-personal">
-    <p class="shot-caption">樣本 · 主頁右側個人待辦 · 未上線</p>
+    <p class="shot-caption">樣本 · 個人待辦 · 未點開</p>
     <div class="frame-home">
       <article class="todos" aria-label="個人待辦">
         <div class="todos-head">
@@ -21,19 +21,17 @@
           <p class="todos-status">未完成 2 項</p>
         </div>
         <ul class="todo-list">
-          <li class="todo is-open">
+          <li class="todo">
             <span class="check" aria-hidden="true"></span>
-            <div class="todo-copy">
-              <p class="todo-title">更新商店名稱／關鍵字</p>
-              <p class="todo-note">下一版把五語名稱、副標題、keywords 貼上；德國名稱先請德語母語審稿再貼。</p>
-            </div>
+            <button type="button" class="todo-open" aria-expanded="false" data-title="更新商店名稱／關鍵字" data-note="下一版把五語名稱、副標題、keywords 貼上；德國名稱先請德語母語審稿再貼。">
+              <span class="todo-title">更新商店名稱／關鍵字</span>
+            </button>
           </li>
-          <li class="todo is-open">
+          <li class="todo">
             <span class="check" aria-hidden="true"></span>
-            <div class="todo-copy">
-              <p class="todo-title">日本截圖重拍</p>
-              <p class="todo-note">下一版重拍日本截圖，並做出韓國版。</p>
-            </div>
+            <button type="button" class="todo-open" aria-expanded="false" data-title="日本截圖重拍" data-note="下一版重拍日本截圖，並做出韓國版。">
+              <span class="todo-title">日本截圖重拍</span>
+            </button>
           </li>
           <li class="todo is-add">
             <button type="button" class="todo-add">
@@ -42,6 +40,49 @@
             </button>
           </li>
         </ul>
+        <div class="todo-detail" hidden>
+          <p class="todo-detail-title"></p>
+          <p class="todo-detail-note"></p>
+          <button type="button" class="todo-detail-close">關閉</button>
+        </div>
+        <p class="todo-more">已完成 3 項。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="shot" id="shot-personal-open">
+    <p class="shot-caption">樣本 · 個人待辦 · 點開「更新商店名稱／關鍵字」</p>
+    <div class="frame-home">
+      <article class="todos" aria-label="個人待辦，已打開一項">
+        <div class="todos-head">
+          <h2 class="accent-title">個人待辦</h2>
+          <p class="todos-status">未完成 2 項</p>
+        </div>
+        <ul class="todo-list">
+          <li class="todo is-selected">
+            <span class="check" aria-hidden="true"></span>
+            <button type="button" class="todo-open" aria-expanded="true">
+              <span class="todo-title">更新商店名稱／關鍵字</span>
+            </button>
+          </li>
+          <li class="todo">
+            <span class="check" aria-hidden="true"></span>
+            <button type="button" class="todo-open" aria-expanded="false">
+              <span class="todo-title">日本截圖重拍</span>
+            </button>
+          </li>
+          <li class="todo is-add">
+            <button type="button" class="todo-add">
+              <span class="check" aria-hidden="true"></span>
+              <span class="todo-title">新增待辦</span>
+            </button>
+          </li>
+        </ul>
+        <div class="todo-detail">
+          <p class="todo-detail-title">更新商店名稱／關鍵字</p>
+          <p class="todo-detail-note">下一版把五語名稱、副標題、keywords 貼上；德國名稱先請德語母語審稿再貼。</p>
+          <button type="button" class="todo-detail-close">關閉</button>
+        </div>
         <p class="todo-more">已完成 3 項。</p>
       </article>
     </div>
@@ -132,5 +173,38 @@
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var card = document.querySelector("#shot-personal .todos");
+      if (!card) return;
+      var panel = card.querySelector(".todo-detail");
+      var titleEl = panel.querySelector(".todo-detail-title");
+      var noteEl = panel.querySelector(".todo-detail-note");
+      var buttons = card.querySelectorAll(".todo-open");
+      function closePanel() {
+        panel.hidden = true;
+        titleEl.textContent = "";
+        noteEl.textContent = "";
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          var row = btn.closest(".todo");
+          if (row) row.classList.remove("is-selected");
+        });
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var already = btn.getAttribute("aria-expanded") === "true";
+          closePanel();
+          if (already) return;
+          btn.setAttribute("aria-expanded", "true");
+          btn.closest(".todo").classList.add("is-selected");
+          titleEl.textContent = btn.getAttribute("data-title") || "";
+          noteEl.textContent = btn.getAttribute("data-note") || "";
+          panel.hidden = false;
+        });
+      });
+      panel.querySelector(".todo-detail-close").addEventListener("click", closePanel);
+    })();
+  </script>
 </body>
 </html>
