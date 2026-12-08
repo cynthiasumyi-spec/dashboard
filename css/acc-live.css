@@ -57,3 +57,94 @@ body:has([data-acc-mount]) .area-main h2.acc-month-title {
     display: none;
   }
 }
+
+/* Edit controls for status and notes. The approved acc.css sheet has no
+   .ace rules; these stay on the same beige / ink palette (no green, no gold). */
+.acc-loading {
+  margin: 8px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #878177;
+}
+.ace-edit-row,
+.ace-note-block {
+  margin-top: 10px;
+}
+.ace-status-label,
+.ace-note-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #878177;
+}
+.ace-status-select,
+.ace-note-input {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #282927;
+  background: #fff;
+  border: 1px solid rgba(40, 41, 39, 0.14);
+  border-radius: 12px;
+  padding: 8px 10px;
+  width: min(100%, 240px);
+  accent-color: #282927;
+}
+.ace-note-input {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.ace-status-select:focus,
+.ace-note-input:focus {
+  outline: 2px solid #F39357;
+  outline-offset: 1px;
+}
+.ace-status-select:disabled,
+.ace-note-save:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ace-note-save {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f1eee8;
+  color: #282927;
+}
+.ace-note-save:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.ace-source {
+  margin-top: 10px;
+  color: #878177;
+}
+.ace-toast {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  background: #282927;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: "Nunito", "源泉圓體", sans-serif;
+  box-shadow: 0 6px 20px rgba(40, 40, 36, 0.16);
+}
+.ace-toast[hidden] {
+  display: none !important;
+}

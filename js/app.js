@@ -1035,9 +1035,66 @@
     return typeof page.body_html === "string" ? page.body_html.trim() : "";
   }
 
+  function unwrapCalendarWrite(res) {
+    if (!res || res.error) throw (res && res.error) || new Error("save_failed");
+    if (!res.data || res.data.ok !== true) throw new Error("save_failed");
+    return res.data;
+  }
+
+  function calendarWriters() {
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled) {
+      return {
+        setStatus: function (id, status) {
+          return Promise.resolve({ ok: true, id: id, status: status });
+        },
+        setNote: function (id, note) {
+          return Promise.resolve({ ok: true, id: id, note: note });
+        }
+      };
+    }
+    return {
+      setStatus: function (id, status) {
+        return supabaseClient().rpc("workspace_set_calendar_item_status", {
+          p_id: id,
+          p_status: status
+        }).then(unwrapCalendarWrite);
+      },
+      setNote: function (id, note) {
+        return supabaseClient().rpc("workspace_set_calendar_item_note", {
+          p_id: id,
+          p_note: note
+        }).then(unwrapCalendarWrite);
+      }
+    };
+  }
+
+  async function loadCalendarItems() {
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled && Array.isArray(preview.calendarItems)) {
+      return preview.calendarItems;
+    }
+    const { data, error } = await supabaseClient().rpc("workspace_get_calendar_items");
+    if (error) throw error;
+    if (!data || data.allowed === false || !Array.isArray(data.items)) throw new Error("not_allowed");
+    return data.items;
+  }
+
   function mountActionCalendar(root) {
     if (!root || !root.querySelector("[data-acc-mount]")) return;
-    if (typeof window.AccCalendarMount === "function") window.AccCalendarMount(root);
+    const mount = root.querySelector("[data-acc-mount]");
+    mount.innerHTML = '<p class="acc-loading">正在載入…</p>';
+    loadCalendarItems().then(function (items) {
+      if (!mount.isConnected) return;
+      if (typeof window.AccCalendarLoad !== "function" || typeof window.AccCalendarMount !== "function") {
+        throw new Error("calendar_missing");
+      }
+      window.AccCalendarLoad(items, calendarWriters());
+      window.AccCalendarMount(root);
+    }).catch(function () {
+      if (!mount.isConnected) return;
+      mount.innerHTML = '<p class="acc-loading">日曆暫時無法載入。請稍後再打開。</p>';
+    });
   }
 
   function notionKind(page) {
