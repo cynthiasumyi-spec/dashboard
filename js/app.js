@@ -102,6 +102,7 @@
   let allowed = false;
   let state = null;
   let starting = false;
+  let openPersonalNoteId = null;
 
   function supabaseClient() {
     if (client) return client;
@@ -138,6 +139,7 @@
     if (name === "area" && isNativeBriefingMode()) {
       requestAnimationFrame(syncAllNativeBriefingScales);
     }
+    if (name === "home") syncPersonalNote();
     WorkspaceClock.start(document.getElementById("app"));
   }
 
@@ -272,6 +274,91 @@
       open.forEach((t) => list.appendChild(todoRow(t, false)));
     }
     more.textContent = doneCount > 0 ? "已完成 " + doneCount + " 項。" : "";
+    if (openPersonalNoteId && !todos.some((t) => t.id === openPersonalNoteId)) {
+      openPersonalNoteId = null;
+    }
+    syncPersonalNote();
+  }
+
+  function todoById(id) {
+    if (!id || !state || !Array.isArray(state.todos)) return null;
+    return state.todos.find((t) => t.id === id) || null;
+  }
+
+  function fillTodoDetail(panel, todo) {
+    if (!panel) return;
+    panel.replaceChildren();
+    if (!todo) {
+      panel.hidden = true;
+      return;
+    }
+    const title = document.createElement("p");
+    title.className = "todo-detail-title";
+    title.textContent = todo.title || "";
+    panel.appendChild(title);
+    if (todo.note) {
+      const note = document.createElement("p");
+      note.className = "todo-detail-note";
+      note.textContent = String(todo.note);
+      panel.appendChild(note);
+    }
+    const actions = document.createElement("div");
+    actions.className = "todo-detail-actions";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "todo-detail-close";
+    close.textContent = "關閉";
+    close.addEventListener("click", closePersonalNote);
+    actions.appendChild(close);
+    const homeOn = document.getElementById("view-home") && !document.getElementById("view-home").hidden;
+    const homeRow = homeOn
+      ? document.querySelector("#todo-list .todo[data-id='" + String(todo.id).replace(/'/g, "") + "']")
+      : null;
+    if (homeRow) {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "todo-detail-edit";
+      edit.textContent = "改標題";
+      edit.addEventListener("click", function () {
+        beginEditTodo(homeRow, todo);
+      });
+      actions.appendChild(edit);
+    }
+    panel.appendChild(actions);
+    panel.hidden = false;
+  }
+
+  function syncPersonalNote() {
+    const todo = todoById(openPersonalNoteId);
+    if (openPersonalNoteId && !todo) openPersonalNoteId = null;
+    document.querySelectorAll("#todo-list .todo").forEach((row) => {
+      const on = !!openPersonalNoteId && row.getAttribute("data-id") === String(openPersonalNoteId);
+      row.classList.toggle("is-selected", on);
+      const btn = row.querySelector("button.todo-title");
+      if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    document.querySelectorAll("#view-area .nl-panel[data-nl-kind='personal'] .nl-row").forEach((row) => {
+      const on = !!openPersonalNoteId && row.getAttribute("data-id") === String(openPersonalNoteId);
+      row.classList.toggle("is-selected", on);
+      const btn = row.querySelector(".nl-open");
+      if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    fillTodoDetail(document.getElementById("todo-detail"), todo);
+    fillTodoDetail(
+      document.querySelector("#view-area .nl-panel[data-nl-kind='personal'] .todo-detail"),
+      todo
+    );
+  }
+
+  function openPersonalNote(todo) {
+    if (!todo) return;
+    openPersonalNoteId = todo.id;
+    syncPersonalNote();
+  }
+
+  function closePersonalNote() {
+    openPersonalNoteId = null;
+    syncPersonalNote();
   }
 
   let detachTodoConfirm = function () {};
@@ -311,8 +398,9 @@
 
   function todoRow(todo, showDoneStyle) {
     const row = document.createElement("div");
-    row.className = "todo" + (todo.is_done ? "" : " is-open");
-    row.setAttribute("data-id", String(todo.id));
+    const selected = openPersonalNoteId === todo.id;
+    row.className = "todo" + (todo.is_done ? "" : " is-open") + (selected ? " is-selected" : "");
+    row.setAttribute("data-id", todo.id == null ? "" : String(todo.id));
     const label = todo.title || "待辦";
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -324,18 +412,20 @@
     title.type = "button";
     title.className = "todo-title";
     title.textContent = todo.title || "";
-    title.setAttribute("aria-label", "編輯「" + label + "」");
+    title.setAttribute("aria-expanded", selected ? "true" : "false");
+    title.setAttribute("aria-label", "打開「" + label + "」");
     title.addEventListener("mousedown", function (event) {
       if (document.querySelector("#todo-list .todo-title-input")) event.preventDefault();
     });
     title.addEventListener("click", function () {
-      const open = document.querySelector("#todo-list .todo-title-input");
-      if (open) {
+      const editing = document.querySelector("#todo-list .todo-title-input");
+      if (editing) {
         pendingEditId = String(todo.id);
-        open.blur();
+        editing.blur();
         return;
       }
-      beginEditTodo(row, todo);
+      if (openPersonalNoteId === todo.id) closePersonalNote();
+      else openPersonalNote(todo);
     });
     const remove = document.createElement("button");
     remove.type = "button";
@@ -1672,6 +1762,14 @@
   }
 
   async function loadTeamTasks() {
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled && Array.isArray(preview.teamTasks)) {
+      return preview.teamTasks.map(normalizeTeamTask).filter(function (task) {
+        return task.id;
+      }).sort(function (a, b) {
+        return a.sort_order - b.sort_order;
+      });
+    }
     const { data, error } = await supabaseClient().rpc("workspace_get_team_tasks");
     if (error) throw error;
     if (!data || data.allowed === false || !Array.isArray(data.tasks)) throw new Error("not_allowed");
@@ -1698,9 +1796,11 @@
 
   function notionRow(item, kind) {
     const done = !!item.is_done;
-    const row = document.createElement("label");
-    row.className = "nl-row" + (done ? " is-done" : "");
-    row.setAttribute("data-id", item.id);
+    const personal = kind === "personal";
+    const row = document.createElement(personal ? "div" : "label");
+    const selected = personal && openPersonalNoteId === item.id;
+    row.className = "nl-row" + (done ? " is-done" : "") + (selected ? " is-selected" : "");
+    row.setAttribute("data-id", item.id == null ? "" : String(item.id));
 
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -1724,14 +1824,33 @@
     if (kind === "team") {
       notionMeta(meta, item.owner, "");
       notionMeta(meta, item.date, "");
-      notionMeta(meta, item.note, "");
     }
     notionMeta(
       meta,
       done ? "已完成" : (kind === "team" ? "未開始" : "未完成"),
       "nl-status " + (done ? "is-done" : "is-open")
     );
-    body.appendChild(title);
+    if (personal) {
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "nl-open";
+      open.setAttribute("aria-expanded", selected ? "true" : "false");
+      open.appendChild(title);
+      open.addEventListener("click", function () {
+        const todo = todoById(item.id) || item;
+        if (openPersonalNoteId === item.id) closePersonalNote();
+        else openPersonalNote(todo);
+      });
+      body.appendChild(open);
+    } else {
+      body.appendChild(title);
+      if (item.note) {
+        const note = document.createElement("span");
+        note.className = "nl-note";
+        note.textContent = String(item.note);
+        body.appendChild(note);
+      }
+    }
     body.appendChild(meta);
     row.appendChild(box);
     row.appendChild(body);
@@ -1781,6 +1900,13 @@
     panel.innerHTML = "";
     panel.appendChild(notionSection(kind, open, true));
     panel.appendChild(notionSection(kind, done, false));
+    if (kind === "personal") {
+      const detail = document.createElement("div");
+      detail.className = "todo-detail";
+      detail.hidden = true;
+      panel.appendChild(detail);
+      syncPersonalNote();
+    }
     if (keepScroll) window.scrollTo(0, y);
   }
 
@@ -1942,6 +2068,15 @@
 
   async function tickTodo(id, isDone, box) {
     if (box) box.disabled = true;
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled) {
+      const todo = ((state && state.todos) || []).find((t) => t.id === id);
+      if (todo) todo.is_done = isDone;
+      if (box) box.disabled = false;
+      renderHomeTodos((state && state.todos) || []);
+      repaintPersonalNotion();
+      return;
+    }
     try {
       if (!previewTodos()) {
         const { error } = await supabaseClient().rpc("workspace_set_todo_tick", {
@@ -1964,6 +2099,14 @@
 
   async function tickTeamTask(id, isDone, box) {
     if (box) box.disabled = true;
+    const preview = window.WorkspacePreview;
+    if (preview && preview.enabled) {
+      const task = ((state && state.teamTasks) || []).find((t) => t.id === id);
+      if (task) task.is_done = isDone;
+      if (box) box.disabled = false;
+      repaintTeamNotion();
+      return;
+    }
     try {
       const { error } = await supabaseClient().rpc("workspace_set_team_task_tick", {
         p_task_id: id,
