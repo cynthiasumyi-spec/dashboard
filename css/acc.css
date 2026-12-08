@@ -38,7 +38,7 @@
 
 .acc-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px 10px;
   margin-bottom: 12px;
@@ -76,35 +76,6 @@
 .acc-nav-btn:disabled {
   opacity: 0.35;
   cursor: default;
-}
-.acc-month-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  width: 100%;
-  max-width: 100%;
-  margin-top: 2px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.acc-month-pill {
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  background: #fff;
-  color: var(--acc-muted);
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
-}
-.acc-month-pill:hover {
-  transform: translateY(-1px);
-  color: var(--acc-ink);
-}
-.acc-month-pill.is-current {
-  background: var(--acc-red);
-  color: #fff;
 }
 
 .acc-grid-wrap {
@@ -409,9 +380,6 @@
   .acc-month-title {
     font-size: 16px;
     min-width: 0;
-    flex: 1 1 100%;
-    order: -1;
-    width: 100%;
   }
   .acc-toolbar {
     gap: 8px;

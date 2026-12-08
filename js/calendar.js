@@ -296,14 +296,7 @@
       '<button type="button" class="acc-nav-btn" data-nav="prev"' + (prevYm ? "" : " disabled") + ' aria-label="上一月">‹</button>' +
       '<h2 class="acc-month-title">' + escapeHtml(monthTitle) + ' <span class="acc-tz">香港時間</span></h2>' +
       '<button type="button" class="acc-nav-btn" data-nav="next"' + (nextYm ? "" : " disabled") + ' aria-label="下一月">›</button>' +
-      '<div class="acc-month-switch" role="group" aria-label="有事項的月份">' +
-      months.map(function (m) {
-        var pp = parseYm(m);
-        var lab = pp.y + "/" + (pp.m0 + 1);
-        return '<button type="button" class="acc-month-pill' + (m === ym ? " is-current" : "") +
-          '" data-month="' + m + '">' + lab + "</button>";
-      }).join("") +
-      "</div></div>" +
+      "</div>" +
       '<div class="acc-grid-wrap">' +
       '<div class="acc-weekdays" aria-hidden="true">' + wd + "</div>" +
       '<div class="acc-grid" role="grid" aria-label="' + escapeHtml(monthTitle) + '">' + cells + "</div></div>" +
@@ -389,16 +382,6 @@
         if (target) {
           openDetailId = null;
           renderMonth(root, target);
-        }
-      });
-    });
-
-    acc.querySelectorAll(".acc-month-pill").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var m = btn.getAttribute("data-month");
-        if (m) {
-          openDetailId = null;
-          renderMonth(root, m);
         }
       });
     });
