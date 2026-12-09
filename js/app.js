@@ -344,10 +344,16 @@
       if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
     });
     fillTodoDetail(document.getElementById("todo-detail"), todo);
-    fillTodoDetail(
-      document.querySelector("#view-area .nl-panel[data-nl-kind='personal'] .todo-detail"),
-      todo
-    );
+    const listDetail = document.querySelector("#view-area .nl-panel[data-nl-kind='personal'] .todo-detail");
+    fillTodoDetail(listDetail, todo);
+    placePersonalListDetail(listDetail);
+  }
+
+  function placePersonalListDetail(detail) {
+    if (!detail || detail.hidden) return;
+    const panel = detail.closest(".nl-panel");
+    const row = panel && panel.querySelector(".nl-row.is-selected");
+    if (row) row.after(detail);
   }
 
   function openPersonalNote(todo) {
