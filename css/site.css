@@ -29831,6 +29831,7 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .se-close {
 }
 #view-area .nl-row.is-selected { background: rgba(40, 41, 39, 0.05); }
 #view-area .nl-panel > .todo-detail { margin: 8px 6px 4px; }
+#view-area .nl-list > .todo-detail { margin: 4px 6px 8px; }
 #view-area .nl-row.is-done .nl-title {
   color: #878177;
   text-decoration: line-through;
