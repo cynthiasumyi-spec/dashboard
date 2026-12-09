@@ -31167,3 +31167,97 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .sl-01-purpose {
   margin-left: auto;
   margin-right: auto;
 }
+/* —— slide 03 grouped bars: same left origin, P2 on top (grey), P3 below (orange); right columns P2 / P3 / 新增 —— */
+.briefing-viewer .ab-grp {
+  --grp-name: 52px;
+  --grp-cols: 150px;
+  --grp-gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 0;
+}
+
+.briefing-viewer .ab-grp-head,
+.briefing-viewer .ab-grp-row {
+  display: grid;
+  grid-template-columns: var(--grp-name) minmax(0, 1fr) var(--grp-cols);
+  column-gap: var(--grp-gap);
+  align-items: center;
+}
+
+.briefing-viewer .ab-grp-row {
+  padding: 7px 0;
+}
+
+.briefing-viewer .ab-grp-head .ab-grp-cols span {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a847a;
+}
+
+.briefing-viewer .ab-grp-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.briefing-viewer .ab-grp-bar {
+  display: block;
+  height: 13px;
+  border-radius: 999px;
+  min-width: 6px;
+}
+
+.briefing-viewer .ab-grp-bar.is-p2 { background: #d9d3c8; }
+.briefing-viewer .ab-grp-bar.is-p3 { background: #F39357; }
+
+.briefing-viewer .ab-grp-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-viewer .ab-grp-row .ab-bar-name {
+  font-size: 14px;
+}
+
+.briefing-viewer .ab-grp-row .ab-grp-cols span {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.briefing-viewer .ab-grp-row .ab-grp-cols span.is-p2 {
+  font-weight: 600;
+  color: #6f6a62;
+}
+
+.briefing-viewer .ab-grp-row .ab-grp-cols span.is-up { color: #2F8A4E; }
+.briefing-viewer .ab-grp-row .ab-grp-cols span.is-down { color: #D6453A; }
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp {
+  --grp-name: 40px;
+  --grp-cols: 132px;
+  --grp-gap: 8px;
+  gap: 4px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp-cols {
+  column-gap: 4px;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp-row {
+  padding: 6px 0;
+}
+
+html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp-bar {
+  height: 11px;
+}
