@@ -5637,10 +5637,10 @@ html:not(.is-briefing-fullscreen) #view-login .header {
     padding-top: 12px;
     padding-bottom: 10px;
   }
-  /* The paid card sets the row height. Center this card's own lines
-     and open them slightly so they do not sit in a tight block at the top. */
+  /* Title stays on the shared top line with the cards beside it.
+     The 6px gap only opens the subtitle, number, and country line. */
   html:not(.is-briefing-fullscreen) #view-home .kpis .card:has(#active-num) {
-    justify-content: center;
+    justify-content: flex-start;
     gap: 6px;
   }
 
