@@ -181,6 +181,29 @@
     });
   }
 
+  /* Preview snapshot for 2026-12-14 PT. Not written to workspace.home_weeks.
+     Counts the active yearly trial; the refunded 2026-09-09 purchase stays out.
+     Paid users still come only from paid_users. */
+  const SUBSCRIPTION_PREVIEW = { volume: 1, note: "包括免費試用。" };
+
+  function renderSubscriptionLine(home) {
+    const line = document.getElementById("sub-line");
+    const num = document.getElementById("sub-num");
+    if (!line || !num) return;
+    if (!home) {
+      line.hidden = true;
+      num.textContent = "";
+      setText("#sub-note", "");
+      return;
+    }
+    const fromRow = home.subscription_volume != null && home.subscription_volume !== "";
+    const volume = fromRow ? home.subscription_volume : SUBSCRIPTION_PREVIEW.volume;
+    const note = home.subscription_note ? home.subscription_note : SUBSCRIPTION_PREVIEW.note;
+    num.textContent = String(volume);
+    line.hidden = false;
+    setText("#sub-note", note);
+  }
+
   function renderHome(data) {
     setNativeBriefingMode(false);
     const home = data && data.home ? data.home : null;
@@ -230,6 +253,7 @@
     }
     setText("#paid-window", home && home.paid_users_window ? home.paid_users_window : "");
     setText("#paid-note", home && home.paid_users_note ? home.paid_users_note : "");
+    renderSubscriptionLine(home);
 
     setText("#top-window", home && home.top_regions_window ? home.top_regions_window : "");
     setText("#top-note", home && home.top_regions_note ? home.top_regions_note : "");
