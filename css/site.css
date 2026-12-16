@@ -234,6 +234,9 @@ body {
   margin-top: 8px;
 }
 .kpi-num.is-zero { color: var(--ink); }
+/* Same orange-red as the 本週首次下載 ring (--orange / #E25B45). */
+#active-num,
+#paid-num { color: var(--orange); }
 .kpi-num:empty { display: none; }
 .legend {
   margin-top: 10px;
@@ -5633,6 +5636,12 @@ html:not(.is-briefing-fullscreen) #view-login .header {
   html:not(.is-briefing-fullscreen) #view-home .kpis .card {
     padding-top: 12px;
     padding-bottom: 10px;
+  }
+  /* The paid card sets the row height. Center this card's own lines
+     and open them slightly so they do not sit in a tight block at the top. */
+  html:not(.is-briefing-fullscreen) #view-home .kpis .card:has(#active-num) {
+    justify-content: center;
+    gap: 6px;
   }
 
   /* Right rail: height follows the left column (KPI through 前五/折線),
