@@ -184,7 +184,15 @@
   /* Preview snapshot for 2026-12-14 PT. Not written to workspace.home_weeks.
      Counts the active yearly trial; the refunded 2026-09-09 purchase stays out.
      Paid users still come only from paid_users. */
-  const SUBSCRIPTION_PREVIEW = { volume: 1, note: "包括免費試用。" };
+  const SUBSCRIPTION_PREVIEW = { volume: 1 };
+
+  function previewNote(value) {
+    const text = value == null ? "" : String(value).trim();
+    if (!text) return "";
+    if (text.indexOf("內部誤買") !== -1) return "";
+    if (text.indexOf("包括免費試用") !== -1) return "";
+    return text;
+  }
 
   function renderSubscriptionLine(home) {
     const line = document.getElementById("sub-line");
@@ -198,10 +206,9 @@
     }
     const fromRow = home.subscription_volume != null && home.subscription_volume !== "";
     const volume = fromRow ? home.subscription_volume : SUBSCRIPTION_PREVIEW.volume;
-    const note = home.subscription_note ? home.subscription_note : SUBSCRIPTION_PREVIEW.note;
     num.textContent = String(volume);
     line.hidden = false;
-    setText("#sub-note", note);
+    setText("#sub-note", previewNote(home.subscription_note));
   }
 
   function renderHome(data) {
@@ -252,7 +259,7 @@
       paidNum.classList.remove("is-zero");
     }
     setText("#paid-window", home && home.paid_users_window ? home.paid_users_window : "");
-    setText("#paid-note", home && home.paid_users_note ? home.paid_users_note : "");
+    setText("#paid-note", home ? previewNote(home.paid_users_note) : "");
     renderSubscriptionLine(home);
 
     setText("#top-window", home && home.top_regions_window ? home.top_regions_window : "");
