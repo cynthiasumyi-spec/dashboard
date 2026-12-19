@@ -181,10 +181,12 @@
     });
   }
 
-  /* Preview snapshot for 2026-12-14 PT. Not written to workspace.home_weeks.
-     Counts the active yearly trial; the refunded 2026-09-09 purchase stays out.
+  /* Preview snapshot. Not written to workspace.home_weeks.
+     訂閱量 counts subscriptions that have not been cancelled.
+     The 2026-12-12 yearly Apple free trial had auto-renew turned off
+     and expired on 2026-12-19, so the fallback volume is 0.
      Paid users still come only from paid_users. */
-  const SUBSCRIPTION_PREVIEW = { volume: 1 };
+  const SUBSCRIPTION_PREVIEW = { volume: 0 };
 
   function previewNote(value) {
     const text = value == null ? "" : String(value).trim();
