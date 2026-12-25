@@ -31288,3 +31288,29 @@ html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp-row {
 html.is-briefing-fullscreen.is-briefing-reflow .briefing-viewer .ab-grp-bar {
   height: 11px;
 }
+
+/* KS-35 desktop bar labels stay on one line */
+.briefing-viewer .ab-bars.is-wide-labels .ab-bar-row {
+  grid-template-columns: 138px minmax(0, 1fr) 40px;
+}
+.briefing-viewer .ab-bars.is-week-labels .ab-bar-row {
+  grid-template-columns: 112px minmax(0, 1fr) 28px;
+}
+html:not(.is-briefing-reflow) .briefing-viewer .ab-bars.is-wide-labels .ab-bar-name,
+html:not(.is-briefing-reflow) .briefing-viewer .ab-bars.is-week-labels .ab-bar-name {
+  white-space: nowrap;
+}
+.briefing-viewer .ab-table-card {
+  padding: 10px 22px 14px;
+}
+
+/* KS-35: chart group centered inside its card when the card is taller than the chart */
+.briefing-viewer .ab-chart-card {
+  justify-content: center;
+}
+
+/* KS-35: one remaining summary card stays centered */
+.briefing-viewer .ab-close-list.is-two:has(> .ab-card:only-child) {
+  grid-template-columns: minmax(0, 374px);
+  justify-content: center;
+}
