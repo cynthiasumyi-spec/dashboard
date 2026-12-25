@@ -31308,3 +31308,9 @@ html:not(.is-briefing-reflow) .briefing-viewer .ab-bars.is-week-labels .ab-bar-n
 .briefing-viewer .ab-chart-card {
   justify-content: center;
 }
+
+/* KS-35: one remaining summary card stays centered */
+.briefing-viewer .ab-close-list.is-two:has(> .ab-card:only-child) {
+  grid-template-columns: minmax(0, 374px);
+  justify-content: center;
+}
